@@ -40,3 +40,9 @@
 
 /* Links diretos de streaming: ícones leves, sem dependências externas. */
 .rl-featured{scroll-margin-top:24px}.rl-listen{margin:20px 0 16px}.rl-platforms{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}.rl-platform{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:76px;min-height:72px;padding:5px 3px;color:#f4f1e9;text-decoration:none;text-align:center;font-size:12px;font-weight:600;line-height:1.35}.rl-platform svg{display:block;width:42px;height:42px;flex:none;transition:transform .18s ease}.rl-platform:hover svg{transform:translateY(-2px)}.rl-platform:hover span{text-decoration:underline;text-underline-offset:3px}.rl-other-platforms{display:inline-block;margin-top:12px;color:#d5dfe7;font-size:13px;text-underline-offset:4px}.rl-other-platforms:hover{color:#e8bc78}@media(max-width:600px){.rl-platforms{gap:10px 14px}.rl-platform{min-width:68px}}@media(prefers-reduced-motion:reduce){.rl-platform svg{transition:none}.rl-platform:hover svg{transform:none}}
+
+/* No celular, os atalhos usam também o espaço abaixo do retrato. */
+@media(max-width:600px){
+  .rl-hero .rl-actions{display:grid;grid-template-columns:minmax(0,1fr);width:calc(100% + 104px);max-width:380px;gap:10px}
+  .rl-hero .rl-actions .rl-button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 12px;text-align:center;font-size:clamp(12px,3.7vw,15px);line-height:1.35;overflow-wrap:normal}
+}
