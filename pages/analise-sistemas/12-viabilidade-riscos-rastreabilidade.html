@@ -49,8 +49,18 @@
 <ul><li><strong>Por que isso existe?</strong></li><li><strong>Se isso mudar, o que mais pode ser afetado?</strong></li></ul>
 
 <h2>Quando existem muitas ligações, uma tabela ajuda</h2>
-<div class="table-wrap"><table><thead><tr><th>Origem</th><th>Requisito</th><th>Regra</th><th>História/Caso</th><th>Tela</th><th>Teste</th></tr></thead><tbody><tr><td>Cliente não sabe andamento</td><td>RF04</td><td>—</td><td>Consultar andamento</td><td>Consulta da ordem</td><td>CT08</td></tr><tr><td>Gerência exige aprovação</td><td>RF07</td><td>RN01</td><td>Registrar decisão</td><td>Orçamento</td><td>CT12</td></tr></tbody></table></div>
-<p><strong>CT</strong> significa Caso de Teste. A tabela não existe para criar burocracia; existe para nos ajudar a encontrar origem, cobertura e impacto.</p>
+<div class="table-wrap"><table><thead><tr><th>Origem</th><th>Requisito</th><th>Regra</th><th>História/Caso</th><th>Tela</th><th>Teste</th></tr></thead><tbody><tr><td>Cliente não sabe andamento</td><td>RF04</td><td>—</td><td>Consultar andamento</td><td>Consulta da ordem</td><td><a href="#ct08">CT08</a></td></tr><tr><td>A resposta de Ana pode se perder nas mensagens</td><td>RF07</td><td>RN04</td><td>Registrar decisão do orçamento</td><td>Orçamento e registro da decisão</td><td><a href="#ct-rf07">CT-RF07</a></td></tr><tr><td>Gerência exige aprovação antes do reparo</td><td>—</td><td>RN01</td><td>Iniciar reparo</td><td>Visão Técnico</td><td><a href="#ct12">CT12</a></td></tr></tbody></table></div>
+<p><strong>CT</strong> significa Caso de Teste. Um teste pode verificar uma função, uma regra de negócio ou a combinação dos dois. A tabela não existe para criar burocracia; existe para nos ajudar a encontrar origem, cobertura e impacto.</p>
+
+<div class="card tool-card">
+  <h3>Três casos de teste da OS #1042</h3>
+  <p>Comece cada teste com a ordem em “Aguardando aprovação”. Os resultados abaixo são os esperados. Registre no Caderno da Análise o que você realmente observou.</p>
+  <ul>
+    <li id="ct08"><strong>CT08 · Consultar situação (RF04).</strong> Na Visão do cliente, consulte a OS #1042 com 1042 e Ana Souza. Confira se o resultado mostra a mesma ordem e a situação “Aguardando aprovação”.</li>
+    <li id="ct-rf07"><strong>CT-RF07 · Registrar a decisão recebida (RF07 e RN04).</strong> Na Visão Atendente, registre a aprovação informada por Ana e volte à ordem. Confira se constam a decisão, quem a registrou e a data e hora. Reinicie o cenário e repita com a recusa.</li>
+    <li id="ct12"><strong>CT12 · Bloquear reparo com orçamento pendente (RN01).</strong> Na Visão Técnico, tente iniciar o reparo antes de registrar a aprovação. Confira se a ação é bloqueada, se a mensagem explica o motivo e se a ordem continua “Aguardando aprovação”.</li>
+  </ul>
+</div>
 
 <h2>Premissa, restrição e dependência</h2>
 <p>Essas palavras ficam mais fáceis quando ligadas a perguntas:</p>
