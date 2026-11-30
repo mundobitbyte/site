@@ -11,40 +11,124 @@
 <div class="flow"><span class="node">Ana</span><span class="arrow">envia →</span><span class="node">aprovação do orçamento</span><span class="arrow">para →</span><span class="node">Conecta</span></div>
 <p>Já conseguimos fazer três perguntas: <strong>quem enviou?</strong> <strong>o que foi enviado?</strong> <strong>quem recebeu?</strong></p>
 
-<h2>Quem está dentro da empresa e quem está fora?</h2>
-<p>Ana participa do atendimento, mas não faz parte da Conecta. O fornecedor também não. Mesmo assim, os dois trocam informação com a empresa.</p>
-<p>Quando queremos enxergar apenas essas trocas com o “lado de fora”, usamos um <strong>Diagrama de Contexto</strong>.</p>
-<div class="grid2"><div class="card"><h3>A empresa</h3><svg viewBox="0 0 190 100" role="img" aria-label="Bloco central representando o sistema"><rect x="25" y="17" width="140" height="65" rx="16" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="95" y="55" text-anchor="middle" font-size="14">Conecta</text></svg><p>O bloco representa a Conecta como um todo.</p></div><div class="card"><h3>Quem está fora</h3><svg viewBox="0 0 190 90" role="img" aria-label="Retângulo representando cliente"><rect x="35" y="20" width="120" height="48" fill="#fff" stroke="#334155" stroke-width="2"/><text x="95" y="50" text-anchor="middle" font-size="14">Cliente</text></svg><p>O retângulo representa alguém de fora que troca informação com a empresa.</p></div></div>
+<h2>Onde começa e termina o software?</h2>
+<p>Atendente e Técnico trabalham na Conecta. Neste desenho, ambos ficam fora da caixa porque ela representa <strong>o software que eles usam</strong>. Ana também fica fora da caixa e pode consultar a ordem.</p>
+<p>Para enxergar só o que entra e o que sai do software, usamos um <strong>Diagrama de Contexto</strong>.</p>
+<div class="grid2"><div class="card"><h3>O software da Conecta</h3><svg viewBox="0 0 190 100" role="img" aria-label="Bloco central representando o sistema"><rect x="25" y="17" width="140" height="65" rx="16" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="95" y="55" text-anchor="middle" font-size="14">Conecta</text></svg><p>O bloco representa o software que acompanha a ordem de serviço.</p></div><div class="card"><h3>Quem está fora</h3><svg viewBox="0 0 190 90" role="img" aria-label="Retângulo representando cliente"><rect x="35" y="20" width="120" height="48" fill="#fff" stroke="#334155" stroke-width="2"/><text x="95" y="50" text-anchor="middle" font-size="14">Cliente</text></svg><p>O retângulo representa quem fornece ou recebe dados do software.</p></div></div>
 <p>E a seta só aparece porque existe algo real atravessando essa fronteira:</p>
-<div class="flow"><span class="node">Cliente</span><span class="arrow">aprovação / recusa →</span><span class="node">Conecta</span></div>
+<div class="flow"><span class="node">Atendente</span><span class="arrow">decisão informada por Ana →</span><span class="node">Software da Conecta</span></div>
 
 <h2>Agora veja o contexto completo</h2>
-<div class="visual visual-scroll"><svg viewBox="0 0 920 390" role="img" aria-label="Diagrama de Contexto da Assistência Técnica Conecta"><defs><marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs><g font-family="Segoe UI,Arial" text-anchor="middle"><rect x="325" y="115" width="270" height="150" rx="26" fill="#eaf2ff" stroke="#1967d2" stroke-width="3"/><text x="460" y="180" font-size="22" font-weight="800">Assistência Técnica</text><text x="460" y="210" font-size="22" font-weight="800">Conecta</text><rect x="40" y="55" width="170" height="70" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="125" y="98" font-size="18" font-weight="700">Cliente</text><rect x="40" y="260" width="170" height="70" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="125" y="303" font-size="18" font-weight="700">Fornecedor</text><rect x="710" y="55" width="170" height="70" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="795" y="98" font-size="18" font-weight="700">Pagamento</text><rect x="710" y="260" width="170" height="70" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="795" y="303" font-size="18" font-weight="700">Mensagens</text></g><g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a1)"><path d="M210 85 C270 85 275 145 325 155"/><path d="M325 205 C275 220 265 295 210 295"/><path d="M595 155 C655 140 660 85 710 85"/><path d="M710 295 C655 295 640 230 595 220"/></g><g font-family="Segoe UI,Arial" font-size="13" fill="#334155"><text x="245" y="113">dados / decisão</text><text x="230" y="262">pedido de peça</text><text x="627" y="113">cobrança</text><text x="620" y="270">notificação</text></g></svg></div>
-<div class="card question-card"><h3>Leia como frase</h3><p>Escolha uma seta. Por exemplo: <strong>o cliente envia dados e decisões para a Conecta</strong>. Se você consegue contar a frase, já entendeu o desenho.</p></div>
+<div class="visual visual-scroll">
+<svg viewBox="0 0 790 560" role="img" aria-label="Diagrama de Contexto do software da Conecta">
+  <defs><marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+  <g font-family="Segoe UI,Arial" text-anchor="middle">
+    <rect x="390" y="210" width="340" height="180" rx="28" fill="#eaf2ff" stroke="#1967d2" stroke-width="3"/><text x="560" y="282" font-size="24" font-weight="900">Software</text><text x="560" y="315" font-size="24" font-weight="900">Assistência Técnica Conecta</text><text x="560" y="350" font-size="14" fill="#52657b">acompanhamento da ordem</text>
+    <rect x="40" y="75" width="190" height="72" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="135" y="119" font-size="18" font-weight="800">Atendente</text>
+    <rect x="40" y="445" width="190" height="72" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="135" y="489" font-size="18" font-weight="800">Técnico</text>
+    <rect x="455" y="40" width="210" height="72" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="560" y="84" font-size="18" font-weight="800">Cliente</text>
+  </g>
+  <g stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#a1)">
+    <path d="M230 99 H280 Q311 99 321 130 L365 230 Q371 242 390 242"/><path d="M390 287 Q345 287 331 250 L285 156 Q272 131 230 131"/>
+    <path d="M230 495 Q270 495 288 470 L354 376 Q371 354 390 354"/><path d="M390 316 Q350 316 328 345 L271 427 Q252 454 230 462"/>
+    <path d="M520 112 V210"/><path d="M600 210 V112"/>
+  </g>
+  <g font-family="Segoe UI,Arial" font-size="13" fill="#334155" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+    <text x="171" y="64">abertura, decisão e entrega</text><text x="109" y="222">número da ordem e orçamento</text>
+    <text x="303" y="489">diagnóstico e dados do reparo/teste</text><text x="69" y="362">ordem para diagnóstico e autorização</text>
+    <text x="383" y="165">dados para consulta</text><text x="615" y="165">situação da ordem</text>
+  </g>
+</svg>
+</div>
+<div class="card question-card"><h3>Leia como frase</h3><p>Escolha uma seta. Por exemplo: <strong>o Atendente informa ao software a decisão de Ana</strong>. Se você consegue contar a frase, já entendeu o desenho.</p></div><p>O Fornecedor continua no atendimento quando é preciso pedir uma peça. Neste recorte, a Conecta faz esse contato fora do software. Uma troca direta de dados com o Fornecedor dependeria de investigação e apareceria nos dois diagramas.</p>
 
 <h2>Mas ainda falta enxergar o que acontece lá dentro</h2>
-<p>Sabemos que a aprovação entrou na Conecta. Quem usa essa informação? O que acontece com ela? Onde ela fica depois?</p>
+<p>Ana informa a resposta à Conecta e o Atendente registra a decisão no software. Quem usa essa informação? O que acontece com ela? Onde ela fica depois?</p>
 <p>Agora precisamos abrir a caixa e acompanhar o caminho dos dados. É aí que aparece o <strong>DFD — Diagrama de Fluxo de Dados</strong>.</p>
 
 <h2>Monte só um pedaço primeiro</h2>
 <div class="card context-card"><p>Ana entrega o notebook e informa nome, telefone e defeito. O atendente usa essas informações para abrir o atendimento. Depois, a ordem precisa continuar disponível para o técnico e para as próximas etapas.</p></div>
-<div class="flow"><span class="node">Cliente</span><span class="arrow">dados do equipamento →</span><span class="node">Registrar atendimento</span><span class="arrow">ordem aberta →</span><span class="node">Ordens</span></div>
+<div class="flow"><span class="node">Atendente</span><span class="arrow">dados de abertura →</span><span class="node">Registrar e consultar ordem</span><span class="arrow">ordem aberta →</span><span class="node">Ordens</span></div>
 <p>Agora os nomes técnicos ganham sentido:</p>
-<div class="grid"><div class="card"><h3>Cliente</h3><p>Está fora e envia informação. No DFD, isso é uma <strong>entidade externa</strong>.</p></div><div class="card"><h3>Registrar atendimento</h3><p>Recebe informação e produz um resultado. Isso é um <strong>processo</strong>.</p></div><div class="card"><h3>Dados do equipamento</h3><p>É o que circula entre os pontos. Isso é um <strong>fluxo de dados</strong>.</p></div><div class="card"><h3>Ordens</h3><p>É algo que precisa continuar disponível depois. Isso é um <strong>depósito de dados</strong>.</p></div></div>
+<div class="grid"><div class="card"><h3>Atendente</h3><p>Está fora do software e envia dados. No DFD, isso é uma <strong>entidade externa</strong>.</p></div><div class="card"><h3>Registrar e consultar ordem</h3><p>Recebe informação e produz um resultado. Isso é um <strong>processo</strong>.</p></div><div class="card"><h3>Dados de abertura</h3><p>É o que circula entre os pontos. Isso é um <strong>fluxo de dados</strong>.</p></div><div class="card"><h3>Ordens</h3><p>É algo que precisa continuar disponível depois. Isso é um <strong>depósito de dados</strong>.</p></div></div>
 <p>“Depósito” não quer dizer que já escolhemos banco de dados. Quer dizer apenas: <strong>essa informação precisa ser guardada e recuperada depois</strong>.</p>
 
 <h2>Por que D1, D2, D3?</h2>
 <p>São apenas códigos para identificar depósitos no desenho. <strong>D2 Ordens</strong> significa “depósito número 2: Ordens”.</p>
 
 <h2>Agora amplie sem tentar decorar</h2>
-<div class="visual visual-scroll"><svg viewBox="0 0 1080 570" role="img" aria-label="DFD Nível 0 da Assistência Técnica Conecta"><defs><marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs><g font-family="Segoe UI,Arial" text-anchor="middle"><rect x="30" y="210" width="150" height="65" fill="#fff" stroke="#334155" stroke-width="2"/><text x="105" y="248" font-size="18" font-weight="700">Cliente</text><circle cx="350" cy="130" r="72" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="350" y="125" font-size="16" font-weight="800">1. Registrar</text><text x="350" y="148" font-size="16" font-weight="800">atendimento</text><circle cx="350" cy="355" r="72" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="350" y="350" font-size="16" font-weight="800">2. Realizar</text><text x="350" y="373" font-size="16" font-weight="800">diagnóstico</text><circle cx="680" cy="235" r="72" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="680" y="230" font-size="16" font-weight="800">3. Gerenciar</text><text x="680" y="253" font-size="16" font-weight="800">orçamento</text><circle cx="680" cy="440" r="72" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="680" y="435" font-size="16" font-weight="800">4. Registrar</text><text x="680" y="458" font-size="16" font-weight="800">reparo/entrega</text><rect x="875" y="80" width="165" height="45" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="957" y="108" font-size="15" font-weight="700">D1 Clientes</text><rect x="875" y="190" width="165" height="45" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="957" y="218" font-size="15" font-weight="700">D2 Ordens</text><rect x="875" y="300" width="165" height="45" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="957" y="328" font-size="15" font-weight="700">D3 Orçamentos</text></g><g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a2)"><path d="M180 235 C235 205 270 160 285 145"/><path d="M418 140 C600 110 760 103 875 103"/><path d="M350 202 V283"/><path d="M420 345 C520 315 570 275 612 250"/><path d="M752 225 L875 213"/><path d="M680 307 V368"/><path d="M752 430 C805 400 825 250 875 225"/><path d="M610 455 C480 500 270 480 180 270"/></g><g font-family="Segoe UI,Arial" font-size="12" fill="#334155"><text x="220" y="195">dados do equipamento</text><text x="520" y="116">dados do cliente</text><text x="370" y="250">ordem aberta</text><text x="505" y="308">diagnóstico</text><text x="805" y="202">orçamento</text><text x="695" y="345">decisão</text><text x="505" y="490">situação final</text></g></svg></div>
-<div class="card question-card"><h3>Siga um caminho por vez</h3><p>Comece no Cliente. Siga “dados do equipamento”. Veja qual processo recebe. Depois procure o que esse processo produz. É assim que o diagrama deve ser lido.</p></div>
-<p>Essa visão geral dos principais processos é chamada de <strong>DFD Nível 0</strong>.</p>
+<div class="visual visual-scroll">
+<svg viewBox="0 0 1240 780" role="img" aria-label="DFD Nível 0 do software da Conecta">
+  <defs><marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+  <g font-family="Segoe UI,Arial" text-anchor="middle">
+    <rect x="25" y="80" width="170" height="62" fill="#fff" stroke="#334155" stroke-width="2"/><text x="110" y="118" font-size="17" font-weight="800">Atendente</text>
+    <rect x="25" y="400" width="170" height="62" fill="#fff" stroke="#334155" stroke-width="2"/><text x="110" y="438" font-size="17" font-weight="800">Técnico</text>
+    <rect x="25" y="600" width="170" height="62" fill="#fff" stroke="#334155" stroke-width="2"/><text x="110" y="638" font-size="17" font-weight="800">Cliente</text>
+
+    <circle cx="365" cy="130" r="78" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="365" y="124" font-size="16" font-weight="900">1. Registrar e</text><text x="365" y="148" font-size="16" font-weight="900">consultar ordem</text>
+    <circle cx="365" cy="390" r="78" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="365" y="384" font-size="16" font-weight="900">2. Registrar</text><text x="365" y="408" font-size="16" font-weight="900">diagnóstico</text>
+    <circle cx="690" cy="285" r="82" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="690" y="279" font-size="16" font-weight="900">3. Gerenciar</text><text x="690" y="303" font-size="16" font-weight="900">orçamento</text>
+    <circle cx="690" cy="575" r="82" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="690" y="569" font-size="16" font-weight="900">4. Registrar</text><text x="690" y="593" font-size="16" font-weight="900">reparo e entrega</text>
+
+    <rect x="1010" y="85" width="190" height="48" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="1105" y="115" font-size="15" font-weight="800">D1 Clientes</text>
+    <rect x="1010" y="260" width="190" height="48" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="1105" y="290" font-size="15" font-weight="800">D2 Ordens</text>
+    <rect x="1010" y="435" width="190" height="48" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="1105" y="465" font-size="15" font-weight="800">D3 Orçamentos</text>
+  </g>
+  <g stroke="#334155" stroke-width="2.1" fill="none" marker-end="url(#a2)">
+    <path d="M195 97 H294"/>
+    <path d="M288 140 H195"/>
+    <path d="M178 600 H213 V191 H316"/>
+    <path d="M358 208 V278 H254 V626 H195"/>
+    <path d="M438 105 C650 55 850 75 1010 109"/>
+    <path d="M438 145 C650 173 820 210 1010 278"/>
+    <path d="M1010 265 C850 140 650 122 443 128"/>
+    <path d="M195 418 C242 418 251 379 290 379"/>
+    <path d="M290 404 L195 443"/>
+    <path d="M442 380 C610 380 855 391 1010 292"/>
+    <path d="M1010 300 C868 421 630 410 441 409"/>
+    <path d="M1010 282 H772"/>
+    <path d="M195 113 H247 V234 H626"/>
+    <path d="M624 243 H225 V129 H195"/>
+    <path d="M760 327 Q878 375 1010 449"/>
+    <path d="M1010 471 Q845 468 745 346"/>
+    <path d="M690 367 V497"/>
+    <path d="M648 356 C628 382 592 491 530 491 H239 Q215 491 195 448"/>
+    <path d="M195 459 C350 517 460 573 612 575"/>
+    <path d="M42 142 H12 V735 H690 V656"/>
+    <path d="M767 575 C914 571 950 370 1010 307"/>
+  </g>
+  <g font-family="Segoe UI,Arial" font-size="12.5" fill="#334155" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+    <text x="202" y="83">dados de abertura</text>
+    <text x="201" y="171">número da ordem</text>
+    <text x="225" y="566">dados para consulta</text>
+    <text x="263" y="646">situação da ordem</text>
+    <text x="642" y="72">dados do cliente</text>
+    <text x="762" y="185">ordem aberta</text>
+    <text x="733" y="127">dados para consultar a ordem</text>
+    <text x="199" y="410">diagnóstico</text>
+    <text x="213" y="461">ordem para diagnóstico</text>
+    <text x="494" y="373">diagnóstico registrado</text>
+    <text x="494" y="428">dados para o diagnóstico</text>
+    <text x="831" y="271">dados da ordem</text>
+    <text x="362" y="224">decisão do orçamento</text>
+    <text x="370" y="266">orçamento para o Atendente</text>
+    <text x="846" y="365">orçamento e decisão</text>
+    <text x="854" y="468">orçamento registrado</text>
+    <text x="700" y="393">ordem autorizada</text>
+    <text x="475" y="512">autorização para o Técnico</text>
+    <text x="398" y="540">dados do reparo e do teste</text>
+    <text x="382" y="724">confirmação da entrega</text>
+    <text x="873" y="549">situação atualizada</text>
+  </g>
+</svg>
+</div>
+<div class="card question-card"><h3>Siga um caminho por vez</h3><p>Comece no Atendente. Siga “dados de abertura” até o processo 1. Veja onde fica a ordem aberta. Depois siga “decisão do orçamento” do Atendente até o processo 3 e veja onde ela é registrada. É assim que o diagrama deve ser lido.</p></div>
+<p>Essa visão geral dos principais processos é chamada de <strong>DFD Nível 0</strong>. Ele detalha os processos internos e preserva as trocas do Diagrama de Contexto. Uma seta que resume vários dados no Contexto pode aparecer em mais de uma seta no DFD.</p>
 
 <h2>Quando uma parte ainda está grande demais</h2>
 <p>“Gerenciar orçamento” pode esconder várias ações. Podemos abri-lo em partes menores: receber diagnóstico, preparar proposta, enviar orçamento e registrar decisão.</p>
 <p>Esse ato de abrir um processo em partes menores é chamado de <strong>decomposição</strong>.</p>
-<p>Se abrirmos um processo, as informações que entram e saem precisam continuar coerentes com o nível anterior. Essa coerência é chamada de <strong>balanceamento</strong>.</p>
+<p>Se abrirmos um processo, as informações que entram e saem precisam continuar coerentes com o nível anterior. Essa coerência é chamada de <strong>balanceamento</strong>. Por exemplo, ao detalhar “Gerenciar orçamento”, a decisão continua entrando pelo Atendente e o orçamento para o Atendente continua saindo. Agora podemos mostrar qual parte recebe cada dado.</p>
 
 <h2>Alguns nomes de dados também precisam de acordo</h2>
 <p>Quando alguém diz “situação da ordem”, todos entendem a mesma coisa? E “diagnóstico”? E “decisão do orçamento”?</p>
@@ -54,10 +138,10 @@
 <h2>E quando várias condições mudam a decisão?</h2>
 <p>Imagine: está em garantia? o cliente aprovou? a peça está disponível? Se tentarmos representar tudo com muitos losangos, o desenho começa a ficar confuso.</p>
 <p>Nesse caso podemos usar uma <strong>Árvore de Decisão</strong>, quando a ordem das perguntas importa, ou uma <strong>Tabela de Decisão</strong>, quando queremos conferir combinações.</p>
-<div class="table-wrap"><table><thead><tr><th>Regra</th><th>Garantia?</th><th>Aprovado?</th><th>Peça disponível?</th><th>Ação</th></tr></thead><tbody><tr><td>R1</td><td>Sim</td><td>—</td><td>Sim</td><td>Prosseguir conforme garantia</td></tr><tr><td>R2</td><td>Não</td><td>Sim</td><td>Sim</td><td>Iniciar reparo</td></tr><tr><td>R3</td><td>Não</td><td>Sim</td><td>Não</td><td>Solicitar peça</td></tr><tr><td>R4</td><td>Não</td><td>Não</td><td>—</td><td>Encerrar sem reparo</td></tr></tbody></table></div>
-<p>O “—” quer dizer: <strong>essa condição não faz diferença para aquela regra</strong>. A letra R serve apenas para identificar cada regra na tabela.</p>
+<div class="table-wrap"><table><thead><tr><th>Regra</th><th>Garantia?</th><th>Aprovado?</th><th>Peça disponível?</th><th>Ação</th></tr></thead><tbody><tr><td>R1</td><td>Sim</td><td>—</td><td>Sim</td><td>Prosseguir conforme garantia</td></tr><tr><td>Pendência</td><td>Sim</td><td>?</td><td>Não</td><td>Confirmar com a Conecta como proceder e se a aprovação muda a decisão.</td></tr><tr><td>R2</td><td>Não</td><td>Sim</td><td>Sim</td><td>Iniciar reparo</td></tr><tr><td>R3</td><td>Não</td><td>Sim</td><td>Não</td><td>Solicitar peça</td></tr><tr><td>R4</td><td>Não</td><td>Não</td><td>—</td><td>Encerrar sem reparo</td></tr></tbody></table></div>
+<p>O “—” quer dizer: <strong>essa condição não faz diferença para aquela regra</strong>. A letra R identifica uma regra do exemplo. O “?” indica que ainda não sabemos se a condição muda a ação. A linha de pendência serve para orientar o levantamento.</p>
 
-<div class="card practice-card"><h3>Faça agora</h3><ol><li>Conte a história da aprovação de Ana e diga quem enviou, o que enviou e quem recebeu.</li><li>No Diagrama de Contexto, escolha uma seta e transforme-a numa frase.</li><li>No DFD, identifique uma entidade externa, um processo, um fluxo e um depósito dizendo o que cada um representa no caso.</li><li>Monte um pequeno caminho Cliente → processo → depósito antes de tentar um DFD maior.</li><li>Escolha três dados que precisam ter significado combinado.</li><li>Crie uma pequena tabela de decisão para uma situação com mais de uma condição.</li></ol></div>
+<div class="card practice-card"><h3>Faça agora</h3><ol><li>Conte a história da aprovação de Ana e diga quem enviou, o que enviou e quem recebeu.</li><li>No Diagrama de Contexto, escolha uma seta e transforme-a numa frase.</li><li>No DFD, identifique uma entidade externa, um processo, um fluxo e um depósito dizendo o que cada um representa no caso.</li><li>Monte um pequeno caminho Atendente → processo → depósito antes de tentar um DFD maior. Diga quem forneceu os dados e quem os registrou.</li><li>Escolha três dados que precisam ter significado combinado.</li><li>Crie uma pequena tabela de decisão para uma situação com mais de uma condição. Confira se alguma combinação ficou de fora e marque como pendente o que ainda precisa ser confirmado.</li></ol></div>
 <div class="notebook"><div class="notebook-label">Caderno da Análise · Evidência 05</div><h3>Por onde a informação passa</h3><p>Guarde o Diagrama de Contexto, o DFD e as decisões importantes. Se uma seta não tiver origem clara, volte ao levantamento.</p></div>
 <div class="checkpoint"><h3>Checkpoint 3 — Você consegue contar o desenho?</h3><p>Ao olhar para um símbolo, você consegue dizer <strong>o que ele representa nesta história</strong>, e não apenas repetir o nome técnico?</p></div>
 

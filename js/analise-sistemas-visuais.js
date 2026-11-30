@@ -65,63 +65,11 @@
   }
 
   if (stage === 4) {
-    setVisual(0, 'Diagrama de Contexto — fronteira do sistema', `
-<svg viewBox="0 0 1120 600" role="img" aria-label="Diagrama de Contexto corrigido da Assistência Técnica Conecta">
-  <defs><marker id="ctx-arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
-  <g font-family="Segoe UI,Arial" text-anchor="middle">
-    <rect x="390" y="210" width="340" height="180" rx="28" fill="#eaf2ff" stroke="#1967d2" stroke-width="3"/><text x="560" y="282" font-size="24" font-weight="900">Sistema</text><text x="560" y="315" font-size="24" font-weight="900">Assistência Técnica Conecta</text><text x="560" y="350" font-size="14" fill="#52657b">fronteira em análise</text>
-    <rect x="40" y="75" width="190" height="72" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="135" y="119" font-size="18" font-weight="800">Atendente</text>
-    <rect x="40" y="445" width="190" height="72" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="135" y="489" font-size="18" font-weight="800">Técnico</text>
-    <rect x="455" y="40" width="210" height="72" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="560" y="84" font-size="18" font-weight="800">Cliente</text>
-    <rect x="875" y="260" width="200" height="72" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="975" y="304" font-size="18" font-weight="800">Fornecedor</text>
-  </g>
-  <g stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#ctx-arr)">
-    <path d="M230 105 C305 105 325 230 390 248"/><path d="M390 285 C320 280 300 140 230 132"/>
-    <path d="M230 480 C310 480 325 365 390 352"/><path d="M390 325 C315 340 300 455 230 460"/>
-    <path d="M520 112 V210"/><path d="M600 210 V112"/>
-    <path d="M730 270 C800 260 825 292 875 292"/><path d="M875 318 C820 330 795 352 730 350"/>
-  </g>
-  <g font-family="Segoe UI,Arial" font-size="13" fill="#334155">
-    <text x="255" y="165">cadastro / abertura / entrega</text><text x="250" y="250">dados da ordem / situação</text>
-    <text x="250" y="430">diagnóstico / reparo / teste</text><text x="255" y="380">ordem / autorização</text>
-    <text x="420" y="165">dados / decisão</text><text x="615" y="165">orçamento / situação</text>
-    <text x="770" y="250">pedido de peça</text><text x="770" y="385">disponibilidade / recebimento</text>
-  </g>
-</svg>`);
-
-    setVisual(1, 'DFD Nível 0 — circulação dos dados', `
-<svg viewBox="0 0 1240 760" role="img" aria-label="DFD Nível 0 corrigido da Assistência Técnica Conecta">
-  <defs><marker id="dfd-arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
-  <g font-family="Segoe UI,Arial" text-anchor="middle">
-    <rect x="25" y="80" width="170" height="62" fill="#fff" stroke="#334155" stroke-width="2"/><text x="110" y="118" font-size="17" font-weight="800">Atendente</text>
-    <rect x="25" y="365" width="170" height="62" fill="#fff" stroke="#334155" stroke-width="2"/><text x="110" y="403" font-size="17" font-weight="800">Técnico</text>
-    <rect x="25" y="600" width="170" height="62" fill="#fff" stroke="#334155" stroke-width="2"/><text x="110" y="638" font-size="17" font-weight="800">Cliente</text>
-
-    <circle cx="365" cy="130" r="78" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="365" y="124" font-size="16" font-weight="900">1. Registrar</text><text x="365" y="148" font-size="16" font-weight="900">atendimento</text>
-    <circle cx="365" cy="390" r="78" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="365" y="384" font-size="16" font-weight="900">2. Registrar</text><text x="365" y="408" font-size="16" font-weight="900">diagnóstico</text>
-    <circle cx="690" cy="285" r="82" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="690" y="279" font-size="16" font-weight="900">3. Gerenciar</text><text x="690" y="303" font-size="16" font-weight="900">orçamento</text>
-    <circle cx="690" cy="575" r="82" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="690" y="569" font-size="16" font-weight="900">4. Registrar</text><text x="690" y="593" font-size="16" font-weight="900">reparo e entrega</text>
-
-    <rect x="1010" y="85" width="190" height="48" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="1105" y="115" font-size="15" font-weight="800">D1 Clientes</text>
-    <rect x="1010" y="260" width="190" height="48" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="1105" y="290" font-size="15" font-weight="800">D2 Ordens</text>
-    <rect x="1010" y="435" width="190" height="48" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="1105" y="465" font-size="15" font-weight="800">D3 Orçamentos</text>
-  </g>
-  <g stroke="#334155" stroke-width="2.1" fill="none" marker-end="url(#dfd-arr)">
-    <path d="M195 110 H287"/><path d="M438 105 C650 55 850 75 1010 109"/><path d="M438 145 C650 185 820 230 1010 278"/>
-    <path d="M195 395 H287"/><path d="M365 312 V208"/><path d="M440 390 C620 385 810 330 1010 292"/>
-    <path d="M1010 292 C875 305 820 300 772 292"/><path d="M690 203 C640 165 520 170 430 180"/>
-    <path d="M772 300 C860 340 920 405 1010 458"/><path d="M1010 458 C900 470 820 425 750 355"/>
-    <path d="M195 625 C350 620 500 450 615 330"/><path d="M615 315 C480 430 330 575 195 610"/>
-    <path d="M690 367 V493"/><path d="M195 410 C360 470 500 540 608 565"/><path d="M772 565 C870 520 915 350 1010 300"/><path d="M608 610 C470 650 330 655 195 640"/>
-  </g>
-  <g font-family="Segoe UI,Arial" font-size="12.5" fill="#334155">
-    <text x="215" y="98">dados do atendimento</text><text x="650" y="72">cliente atualizado</text><text x="655" y="215">ordem aberta</text>
-    <text x="215" y="382">diagnóstico / teste</text><text x="530" y="372">diagnóstico registrado</text><text x="825" y="280">dados da ordem</text>
-    <text x="535" y="165">ordem para diagnóstico</text><text x="855" y="405">orçamento</text><text x="855" y="490">orçamento / decisão</text>
-    <text x="315" y="535">decisão do orçamento</text><text x="315" y="585">orçamento / situação</text><text x="705" y="435">ordem autorizada</text>
-    <text x="280" y="470">reparo / teste / entrega</text><text x="880" y="510">situação atualizada</text><text x="350" y="680">situação / entrega</text>
-  </g>
-</svg>`);
+    const titles = ['Diagrama de Contexto — fronteira do sistema', 'DFD Nível 0 — circulação dos dados'];
+    document.querySelectorAll('.visual').forEach((visual, index) => {
+      const diagram = visual.querySelector('svg');
+      if (diagram && titles[index]) setVisual(index, titles[index], diagram.outerHTML);
+    });
   }
 
   if (stage === 5) {

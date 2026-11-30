@@ -3,25 +3,6 @@
   const stage = Number(document.body.dataset.stage ?? -1);
   const visualByTitle = title => [...document.querySelectorAll('.visual[data-diagram-title]')].find(v => v.dataset.diagramTitle === title);
 
-  if(stage === 4){
-    const dfd = visualByTitle('DFD Nível 0 — circulação dos dados')?.querySelector('svg');
-    if(dfd){
-      const flowGroup = [...dfd.querySelectorAll('g')].find(g => g.getAttribute('marker-end') === 'url(#dfd-arr)' || g.querySelector('path[marker-end="url(#dfd-arr)"]')) || [...dfd.querySelectorAll('g')].find(g => g.getAttribute('stroke') === '#334155' && g.querySelectorAll('path').length > 10);
-      const paths = flowGroup ? [...flowGroup.querySelectorAll('path')] : [];
-      if(paths[4]) paths[4].setAttribute('d','M1010 278 C825 315 610 340 438 375');
-      if(paths[7]) paths[7].remove();
-
-      const labels=[...dfd.querySelectorAll('text')];
-      const findLabel=text=>labels.find(el=>el.textContent.trim()===text);
-      const order=findLabel('ordem para diagnóstico');
-      if(order){order.setAttribute('x','700');order.setAttribute('y','330');}
-      const diag=findLabel('diagnóstico / teste');
-      if(diag) diag.textContent='diagnóstico';
-      const repair=findLabel('reparo / teste / entrega');
-      if(repair) repair.textContent='reparo / teste';
-    }
-  }
-
   if(stage === 5){
     const bpmn=visualByTitle('BPMN TO-BE — colaboração e responsabilidades')?.querySelector('svg');
     if(bpmn){
