@@ -87,7 +87,7 @@
       <a class="source-ref" href="07-casos-de-uso.html">Casos de Uso: Etapa 7</a> <a class="source-ref" href="08-uml-essencial.html">UML: Etapa 8</a>
       <div class="table-wrap"><table><thead><tr><th>Ator</th><th>Objetivos principais</th></tr></thead><tbody><tr><td>Atendente</td><td>Abrir ordem, registrar decisão, consultar andamento e concluir entrega.</td></tr><tr><td>Técnico</td><td>Registrar diagnóstico, reparo, teste e necessidade/uso de peças.</td></tr><tr><td>Cliente</td><td>Consultar andamento e tomar decisão sobre orçamento.</td></tr><tr><td>Gerente</td><td>Acompanhar operação e administrar decisões/regras de maior privilégio.</td></tr></tbody></table></div>
       <div class="table-wrap"><table><thead><tr><th>Modelo mantido</th><th>Pergunta que responde</th><th>Por que permanece no dossiê</th></tr></thead><tbody><tr><td>Atividades</td><td>Como uma decisão/funcionalidade flui?</td><td>Esclarece aprovação/recusa e retornos.</td></tr><tr><td>Sequência</td><td>Quem troca mensagens em qual ordem?</td><td>Ajuda em interações críticas como registrar decisão.</td></tr><tr><td>Modelo de Domínio</td><td>Quais conceitos existem e se relacionam?</td><td>Alinha Cliente, Equipamento, Ordem, Diagnóstico, Orçamento e Item de Peça.</td></tr><tr><td>Estados da Ordem</td><td>Como a ordem muda durante sua vida?</td><td>Evita transições inválidas e sustenta regras/consulta.</td></tr></tbody></table></div>
-      <p><strong>Estados principais:</strong> Aberta → Em diagnóstico → Aguardando aprovação → Em reparo → Em teste → Pronta → Entregue, com alternativas como recusada, aguardando peça, cancelada e retorno ao reparo.</p>
+      <p><strong>Estados principais:</strong> Aberta → Em diagnóstico → Aguardando aprovação → Em reparo → Em teste → Pronta → Entregue, com alternativas como recusada, aguardando peça, cancelada e retorno ao reparo. O envio do orçamento para decisão marca a entrada em “Aguardando aprovação”. A aprovação registrada autoriza o reparo, que começa com a ação do Técnico. Um teste aprovado libera a ordem para retirada. A entrega é registrada depois.</p>
     </section>
 
     <section class="dossier-section" id="produto">
@@ -103,6 +103,7 @@
       <h2>11. Protótipo e validações</h2>
       <a class="source-ref" href="10-ux-prototipo.html">Origem: Etapa 10</a>
       <p>Fluxos prioritários para prototipação: <strong>abrir ordem</strong> e <strong>consultar situação</strong>. A consulta móvel deve pedir apenas os dados necessários, apresentar a situação em linguagem compreensível e não depender apenas de cor.</p>
+      <p>O roteiro da OS #1042 permite observar o bloqueio antes da aprovação e consultar a ordem até “Pronto para retirada”, equivalente a “Pronta”. O retorno após teste reprovado (RN03) e o registro da entrega ou do encerramento da ordem (RF08) precisam de cenários próprios de teste.</p>
       <div class="pending-box"><strong>Evidência que deve acompanhar o dossiê:</strong> registro do teste de tarefa com usuários, incluindo onde hesitaram, o que interpretaram errado e quais mudanças foram justificadas. O modelo não inventa resultados que ainda não foram observados.</div>
     </section>
 
