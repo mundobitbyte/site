@@ -27,10 +27,38 @@
 <div class="flow"><span class="node">Cliente aprovou?</span><span class="arrow">Não →</span><span class="node">Encerrar sem reparo</span></div>
 
 <h2>Agora o fluxograma completo já fala uma língua conhecida</h2>
-<div class="visual visual-scroll" aria-label="Fluxograma AS-IS simplificado"><svg viewBox="0 0 1080 470" role="img" aria-labelledby="flowTitle"><title id="flowTitle">Fluxograma AS-IS da Assistência Técnica Conecta</title><defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs><g font-family="Segoe UI,Arial" font-size="14" text-anchor="middle"><rect x="25" y="190" width="170" height="62" rx="30" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="110" y="216">Cliente entrega</text><text x="110" y="235">o equipamento</text><rect x="235" y="190" width="150" height="62" rx="8" fill="#fff" stroke="#1967d2" stroke-width="2"/><text x="310" y="216">Registrar</text><text x="310" y="235">atendimento</text><rect x="425" y="190" width="150" height="62" rx="8" fill="#fff" stroke="#1967d2" stroke-width="2"/><text x="500" y="226">Diagnosticar</text><rect x="615" y="190" width="150" height="62" rx="8" fill="#fff" stroke="#1967d2" stroke-width="2"/><text x="690" y="216">Preparar</text><text x="690" y="235">orçamento</text><polygon points="865,175 935,221 865,267 795,221" fill="#fff8e8" stroke="#d97706" stroke-width="2"/><text x="865" y="216">Cliente</text><text x="865" y="235">aprovou?</text><rect x="820" y="55" width="145" height="62" rx="8" fill="#fff" stroke="#1967d2" stroke-width="2"/><text x="892" y="92">Reparar</text><polygon points="892,150 952,188 892,226 832,188" fill="#fff8e8" stroke="#d97706" stroke-width="2"/><text x="892" y="184">Teste</text><text x="892" y="202">passou?</text><rect x="815" y="340" width="155" height="62" rx="30" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><text x="892" y="366">Entregar</text><text x="892" y="385">equipamento</text><rect x="610" y="340" width="165" height="62" rx="30" fill="#fff3f3" stroke="#dc2626" stroke-width="2"/><text x="692" y="366">Encerrar</text><text x="692" y="385">sem reparo</text></g><g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arr)"><path d="M195 221 H235"/><path d="M385 221 H425"/><path d="M575 221 H615"/><path d="M765 221 H795"/><path d="M865 175 V86 H820"/><path d="M892 117 V150"/><path d="M892 226 V340"/><path d="M832 188 H790 V86 H820"/><path d="M865 267 V371 H775"/></g><g font-family="Segoe UI,Arial" font-size="13" font-weight="700"><text x="885" y="139" fill="#047857">Sim</text><text x="830" y="301" fill="#b91c1c">Não</text><text x="800" y="174" fill="#b91c1c">Não</text><text x="910" y="285" fill="#047857">Sim</text></g></svg></div>
+<div class="visual visual-scroll" aria-label="Fluxograma AS-IS simplificado"><svg viewBox="0 0 1040 530" role="img" aria-label="Fluxograma AS-IS da Conecta, do recebimento até a entrega ou o encerramento sem reparo.">
+  <defs><marker id="as-arr" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="12" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#334155"/></marker></defs>
+  <g font-family="Segoe UI,Arial" font-size="16" text-anchor="middle">
+    <rect x="44" y="124" width="112" height="46" rx="23" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="100" y="153">Início</text>
+    <rect x="35" y="220" width="130" height="58" rx="8" fill="#eaf2ff" stroke="#1967d2" stroke-width="2"/><text x="100" y="255">Entrada</text>
+    <rect x="215" y="220" width="140" height="58" rx="10" fill="#fff" stroke="#1967d2" stroke-width="2"/><text x="285" y="255">Diagnóstico</text>
+    <rect x="405" y="220" width="140" height="58" rx="10" fill="#fff" stroke="#1967d2" stroke-width="2"/><text x="475" y="255">Orçamento</text>
+    <polygon points="650,200 720,249 650,298 580,249" fill="#fff8e8" stroke="#d97706" stroke-width="2"/><text x="650" y="243">Cliente</text><text x="650" y="263">aprova?</text>
+    <rect x="790" y="85" width="140" height="58" rx="10" fill="#fff" stroke="#1967d2" stroke-width="2"/><text x="860" y="120">Reparo</text>
+    <rect x="800" y="156" width="120" height="30" rx="8" fill="#fff" stroke="#1967d2" stroke-width="2"/><text x="860" y="177" font-size="14">Testar</text>
+    <polygon points="860,200 930,249 860,298 790,249" fill="#fff8e8" stroke="#d97706" stroke-width="2"/><text x="860" y="243">Teste</text><text x="860" y="263">aprovado?</text>
+    <rect x="790" y="385" width="140" height="58" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><text x="860" y="420">Entregar</text>
+    <rect x="550" y="385" width="200" height="58" rx="8" fill="#fff3f3" stroke="#dc2626" stroke-width="2"/><text x="650" y="420">Encerrar sem reparo</text>
+    <rect x="595" y="472" width="110" height="40" rx="20" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="650" y="498">Fim</text>
+    <rect x="805" y="472" width="110" height="40" rx="20" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="860" y="498">Fim</text>
+  </g>
+  <g stroke="#334155" stroke-width="2.4" fill="none" marker-end="url(#as-arr)">
+    <path d="M100 170 V220"/><path d="M165 249 H215"/><path d="M355 249 H405"/><path d="M545 249 H580"/>
+    <path d="M650 200 V114 H790"/>
+    <path d="M860 143 V156"/><path d="M860 186 V200"/>
+    <path d="M860 298 V385"/>
+    <path d="M790 249 H750 V114 H790"/>
+    <path d="M650 298 V385"/><path d="M650 443 V472"/><path d="M860 443 V472"/>
+  </g>
+  <g font-family="Segoe UI,Arial" font-size="14" font-weight="800">
+    <text x="700" y="106" fill="#047857">Sim</text><text x="665" y="345" fill="#b91c1c">Não</text>
+    <text x="756" y="236" fill="#b91c1c">Não</text><text x="875" y="345" fill="#047857">Sim</text>
+  </g>
+</svg></div>
 <div class="card question-card"><h3>Leia como história</h3><p>O cliente entrega o equipamento. O atendimento é registrado. O técnico diagnostica. O orçamento é preparado. Se o cliente aprova, o reparo acontece. Depois o equipamento é testado. Se o teste falha, volta ao reparo. Só depois segue para entrega.</p></div>
 
-<p>Quando o desenho usa o bloco <strong>Entrada</strong>, ele reúne dois passos do atendimento: receber o equipamento e preencher a ficha.</p>
+<p>No bloco <strong>Entrada</strong>, a equipe recebe o equipamento e preenche a ficha. Comece em <strong>Início</strong>. Em cada losango, siga a seta pela resposta. Se o teste falhar, volte a <strong>Reparo</strong>. Se o cliente recusar, siga até <strong>Encerrar sem reparo</strong>.</p>
 <div class="card evidence-card"><h3>O que ainda precisa ser confirmado?</h3><p>O desenho resume o fluxo atual. Volte ao levantamento para confirmar o que a equipe faz enquanto aguarda a resposta, como encerra uma ordem quando o cliente recusa e para onde a ordem volta quando o teste falha.</p></div>
 
 <h2>Agora podemos dar nome a essa visão: AS-IS</h2>

@@ -105,6 +105,28 @@ try{
     assert(snap.footer>=2,`${stages[i]} perdeu navegação de rodapé.`);
     assert(snap.notebook,`${stages[i]} não possui evidência no Caderno da Análise.`);
     if(expectedDiagrams[i]) assert(snap.diagrams===expectedDiagrams[i],`${stages[i]} deveria ter ${expectedDiagrams[i]} diagrama(s) ampliável(is); encontrou ${snap.diagrams}.`);
+    if(i===7){
+      const useCases=await page.evaluate(()=>[...document.querySelectorAll('.chapter svg')].map(svg=>{
+        const actors=[...svg.querySelectorAll('path')];
+        const cases=[...svg.querySelectorAll('ellipse')];
+        const links=[...svg.querySelectorAll('line')];
+        return {
+          count:links.length,
+          connected:links.every(link=>{
+            const start=svg.createSVGPoint();
+            start.x=link.x1.baseVal.value;
+            start.y=link.y1.baseVal.value;
+            const end=svg.createSVGPoint();
+            end.x=link.x2.baseVal.value;
+            end.y=link.y2.baseVal.value;
+            return actors.some(actor=>actor.isPointInStroke(start)) &&
+              cases.some(useCase=>useCase.isPointInStroke(end));
+          })
+        };
+      }));
+      assert(useCases[0]?.count===1 && useCases[0].connected,'A ligação do exemplo deve unir o Atendente à elipse Abrir ordem.');
+      assert(useCases[1]?.count===5 && useCases[1].connected,'As cinco associações do mapa devem unir atores às suas elipses.');
+    }
     for(const term of forbiddenBackstage[stages[i]]||[]) assert(!snap.text.includes(term),`${stages[i]} expõe linguagem de bastidor: ${term}`);
   }
 
