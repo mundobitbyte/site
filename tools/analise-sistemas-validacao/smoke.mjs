@@ -181,6 +181,17 @@ try{
   assert(mobileMenu.navWidth<=390,'Menu móvel ultrapassou a largura da tela.');
   assert(mobileMenu.expanded==='true','aria-expanded não acompanha menu móvel.');
 
+  const isMobileMenuClosed = () => page.evaluate(() =>
+    !document.body.classList.contains('nav-open') &&
+    document.getElementById('menuToggle').getAttribute('aria-expanded') === 'false'
+  );
+  await page.keyboard.press('Escape');
+  assert(await isMobileMenuClosed(),'Escape não atualizou o estado do menu móvel.');
+
+  await page.click('#menuToggle');
+  await page.$eval('main h1', heading => heading.click());
+  assert(await isMobileMenuClosed(),'Clique fora não atualizou o estado do menu móvel.');
+
   assert(pageErrors.length===0,`Erros JavaScript: ${pageErrors.join(' | ')}`);
 
   if(failures.length){

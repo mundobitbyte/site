@@ -248,7 +248,10 @@
     document.body.appendChild(script);
   }
 
-  function closeNav(){ document.body.classList.remove('nav-open'); }
+  function closeNav(){
+    document.body.classList.remove('nav-open');
+    toggle?.setAttribute('aria-expanded', 'false');
+  }
   if(toggle){
     toggle.addEventListener('click', () => {
       const open = document.body.classList.toggle('nav-open');
