@@ -21,7 +21,7 @@
 <h2>Agora veja o contexto completo</h2>
 <div class="visual visual-scroll">
 <svg viewBox="0 0 790 560" role="img" aria-label="Diagrama de Contexto do software da Conecta">
-  <defs><marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+  <defs><marker id="a1" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="12" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#334155"/></marker></defs>
   <g font-family="Segoe UI,Arial" text-anchor="middle">
     <rect x="390" y="210" width="340" height="180" rx="28" fill="#eaf2ff" stroke="#1967d2" stroke-width="3"/><text x="560" y="282" font-size="24" font-weight="900">Software</text><text x="560" y="315" font-size="24" font-weight="900">Assistência Técnica Conecta</text><text x="560" y="350" font-size="14" fill="#52657b">acompanhamento da ordem</text>
     <rect x="40" y="75" width="190" height="72" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><text x="135" y="119" font-size="18" font-weight="800">Atendente</text>
@@ -34,8 +34,8 @@
     <path d="M520 112 V210"/><path d="M600 210 V112"/>
   </g>
   <g font-family="Segoe UI,Arial" font-size="13" fill="#334155" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">
-    <text x="171" y="64">abertura, decisão e entrega</text><text x="109" y="222">número da ordem e orçamento</text>
-    <text x="303" y="489">diagnóstico e dados do reparo/teste</text><text x="69" y="362">ordem para diagnóstico e autorização</text>
+    <text x="171" y="64">dados de abertura, decisão e entrega</text><text x="109" y="222">número da ordem e orçamento</text>
+    <text x="303" y="489">diagnóstico e dados do reparo/teste</text><text x="33" y="360">ordem para diagnóstico e autorização de reparo</text>
     <text x="383" y="165">dados para consulta</text><text x="615" y="165">situação da ordem</text>
   </g>
 </svg>
@@ -59,7 +59,7 @@
 <h2>Agora amplie sem tentar decorar</h2>
 <div class="visual visual-scroll">
 <svg viewBox="0 0 1240 780" role="img" aria-label="DFD Nível 0 do software da Conecta">
-  <defs><marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+  <defs><marker id="a2" viewBox="0 0 12 10" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" refX="12" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#334155"/></marker></defs>
   <g font-family="Segoe UI,Arial" text-anchor="middle">
     <rect x="25" y="80" width="170" height="62" fill="#fff" stroke="#334155" stroke-width="2"/><text x="110" y="118" font-size="17" font-weight="800">Atendente</text>
     <rect x="25" y="400" width="170" height="62" fill="#fff" stroke="#334155" stroke-width="2"/><text x="110" y="438" font-size="17" font-weight="800">Técnico</text>
@@ -122,7 +122,7 @@
   </g>
 </svg>
 </div>
-<div class="card question-card"><h3>Siga um caminho por vez</h3><p>Comece no Atendente. Siga “dados de abertura” até o processo 1. Veja onde fica a ordem aberta. Depois siga “decisão do orçamento” do Atendente até o processo 3 e veja onde ela é registrada. É assim que o diagrama deve ser lido.</p></div>
+<div class="card question-card"><h3>Siga um caminho por vez</h3><p>Comece no Atendente. Siga “dados de abertura” até o processo 1 e procure a seta “ordem aberta”, que chega ao depósito <strong>D2 Ordens</strong>. A seta descreve os dados enviados, e sua ponta mostra quem os recebe. Depois siga “decisão do orçamento” do Atendente até o processo 3 e veja onde ela é registrada. É assim que o diagrama deve ser lido.</p></div>
 <p>Essa visão geral dos principais processos é chamada de <strong>DFD Nível 0</strong>. Ele detalha os processos internos e preserva as trocas do Diagrama de Contexto. Uma seta que resume vários dados no Contexto pode aparecer em mais de uma seta no DFD.</p>
 
 <h2>Quando uma parte ainda está grande demais</h2>
