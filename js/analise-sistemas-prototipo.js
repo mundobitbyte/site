@@ -1,5 +1,9 @@
 (()=>{
-let state={diagnostico:false,aprovado:false,recusado:false,reparo:false,finalizado:false,decididoPor:'',decididoEm:''};
+const campoDiagnostico = document.getElementById('diagnostico-relato');
+const campoOrcamento = document.getElementById('diagnostico-orcamento');
+const diagnosticoExemplo = {relato: campoDiagnostico.defaultValue, orcamento: campoOrcamento.defaultValue};
+const estadoInicial = {diagnostico: null, aprovado: false, recusado: false, reparo: false, finalizado: false, decididoPor: '', decididoEm: ''};
+let state = {...estadoInicial};
 let perfil='atendente';
 let guiado={bloqueioSemDiagnostico:false,bloqueioSemAprovacao:false,consultaDiagnostico:false,consultaFinal:false};
 let ultimoPassoGuia='';
@@ -16,9 +20,9 @@ if(rolebar){
 }
 const passosGuia=[
   {id:'bloqueio-sem-diagnostico',titulo:'Passo 1 — descubra o primeiro bloqueio',contexto:'A OS #1042 acabou de ser aberta e ainda não possui diagnóstico. Antes de registrar qualquer informação nova, veja o que acontece se o Técnico tentar reparar o equipamento cedo demais.',acao:'Clique em Reiniciar caso #1042. Escolha Visão Técnico, abra a OS #1042 e clique em Iniciar reparo.',resultado:'O sistema deve impedir o reparo e informar que primeiro é necessário registrar o diagnóstico técnico.',motivo:'Por quê? Uma regra de negócio fica mais fácil de compreender quando você vê o sistema impedir uma ação inadequada.'},
-  {id:'registrar-diagnostico',titulo:'Passo 2 — registre o diagnóstico',contexto:'Agora já vimos que o reparo não pode começar sem diagnóstico. O próximo fato cronológico é o Técnico descobrir o problema e registrar o orçamento.',acao:'Ainda na Visão Técnico, clique em Registrar diagnóstico e depois em Salvar diagnóstico e solicitar aprovação.',resultado:'A OS deve mudar para Aguardando aprovação e mostrar o diagnóstico e o orçamento de R$ 280,00.',motivo:'Por quê? O orçamento só pode ser decidido depois que existe um diagnóstico associado à ordem.'},
+  {id:'registrar-diagnostico',titulo:'Passo 2 — registre o diagnóstico',contexto:'Agora já vimos que o reparo não pode começar sem diagnóstico. O próximo fato cronológico é o Técnico descobrir o problema e registrar o orçamento.',acao:'Ainda na Visão Técnico, clique em Registrar diagnóstico e depois em Salvar diagnóstico e solicitar aprovação.',resultado:'A OS deve mudar para Aguardando aprovação e mostrar o diagnóstico e o orçamento informados. O orçamento de exemplo é de R$ 280,00.',motivo:'Por quê? O orçamento só pode ser decidido depois que existe um diagnóstico associado à ordem.'},
   {id:'bloqueio-sem-aprovacao',titulo:'Passo 3 — teste a regra antes da decisão',contexto:'Já existe diagnóstico e orçamento, mas o cliente ainda não tomou uma decisão. Este é o momento de testar a RN01.',acao:'Na OS #1042, clique novamente em Iniciar reparo.',resultado:'O sistema deve bloquear o reparo porque o orçamento ainda está pendente de aprovação.',motivo:'Por quê? Diagnóstico pronto não significa autorização para executar o serviço.'},
-  {id:'consulta-cliente',titulo:'Passo 4 — observe pela perspectiva do cliente',contexto:'O Técnico terminou sua parte inicial. Agora precisamos conferir se o cliente consegue entender o que aconteceu com o equipamento e qual decisão precisa tomar.',acao:'Escolha Visão do cliente. Informe 1042 e Ana Souza e clique em Consultar.',resultado:'O cliente deve ver o diagnóstico, o orçamento de R$ 280,00 e a orientação para comunicar sua decisão ao atendimento.',motivo:'Por quê? A mesma OS precisa fazer sentido para atores diferentes, cada um vendo somente o que precisa para cumprir sua parte.'},
+  {id:'consulta-cliente',titulo:'Passo 4 — observe pela perspectiva do cliente',contexto:'O Técnico terminou sua parte inicial. Agora precisamos conferir se o cliente consegue entender o que aconteceu com o equipamento e qual decisão precisa tomar.',acao:'Escolha Visão do cliente. Informe 1042 e Ana Souza e clique em Consultar.',resultado:'O cliente deve ver o diagnóstico e o orçamento informados, além da orientação para comunicar sua decisão ao atendimento.',motivo:'Por quê? A mesma OS precisa fazer sentido para atores diferentes, cada um vendo somente o que precisa para cumprir sua parte.'},
   {id:'registrar-aprovacao',titulo:'Passo 5 — registre a decisão do cliente',contexto:'No escopo deste protótipo, o cliente decide, mas não altera diretamente a ordem. A decisão chega ao atendimento e é registrada pelo Atendente.',acao:'Escolha Visão Atendente, abra a OS #1042, clique em Registrar decisão do orçamento e depois em Registrar aprovação.',resultado:'A OS deve mostrar Orçamento aprovado e preservar quem registrou a decisão e a data/hora.',motivo:'Por quê? Uma decisão importante precisa deixar rastro para ser posteriormente comprovada.'},
   {id:'concluir-reparo',titulo:'Passo 6 — execute o reparo autorizado',contexto:'Agora a aprovação existe e a RN01 deixa de bloquear o serviço. O processo volta para o Técnico.',acao:'Escolha Visão Técnico. Abra a OS #1042, clique em Iniciar reparo e depois em Concluir reparo e liberar para retirada.',resultado:'A OS deve chegar ao estado Pronto para retirada.',motivo:'Por quê? O reparo só aparece como consequência de todos os fatos anteriores: diagnóstico, orçamento e aprovação.'},
   {id:'consulta-final',titulo:'Passo 7 — feche o ciclo com o cliente',contexto:'O atendimento interno terminou. Falta verificar se a mudança final também aparece corretamente para quem deixou o equipamento na assistência.',acao:'Escolha Visão do cliente e consulte novamente a OS 1042 com Ana Souza.',resultado:'O cliente deve ver que o serviço foi concluído e que o equipamento está liberado para retirada.',motivo:'Por quê? Um processo só está coerente quando o estado final é percebido corretamente por todos os atores envolvidos.'}
@@ -67,7 +71,18 @@ function renderPermissions(){
   document.getElementById('perfil-descricao').textContent=perfil==='atendente'?'Atendente abre ordens, consulta andamento e registra a decisão informada pelo cliente.':'Técnico registra diagnóstico e executa o reparo quando a regra permitir.';
   document.querySelectorAll('[data-permission]').forEach(el=>el.classList.toggle('hidden',el.dataset.permission!==perfil));
 }
-function go(name){subs.forEach(s=>s.classList.add('hidden'));document.getElementById(name==='home'?'interno-home':name).classList.remove('hidden');renderPermissions();renderInterno();}
+function go(name) {
+  if (name === 'diagnostico') {
+    const diagnostico = state.diagnostico ?? diagnosticoExemplo;
+    campoDiagnostico.value = diagnostico.relato;
+    campoOrcamento.value = diagnostico.orcamento;
+    document.getElementById('diagnostico-msg')?.classList.add('hidden');
+  }
+  subs.forEach(s => s.classList.add('hidden'));
+  document.getElementById(name === 'home' ? 'interno-home' : name).classList.remove('hidden');
+  renderPermissions();
+  renderInterno();
+}
 function statusText(){if(state.finalizado)return 'Pronto para retirada';if(state.reparo)return 'Em reparo';if(state.aprovado)return 'Orçamento aprovado';if(state.recusado)return 'Orçamento recusado';if(state.diagnostico)return 'Aguardando aprovação';return 'Aguardando diagnóstico';}
 function statusClass(){if(state.recusado)return 'status danger';if(state.finalizado||state.aprovado)return 'status ok';if(state.reparo)return 'status';return 'status warn';}
 function timelineItems(){
@@ -81,7 +96,16 @@ function timelineItems(){
   if(state.reparo){items.push({t:'Reparo iniciado',c:'current'});return items;}
   items.push({t:'Reparo autorizado',c:'current'});return items;
 }
+function preencherDiagnostico(container) {
+  for (const campo of container.querySelectorAll('[data-diagnostico]')) {
+    campo.textContent = state.diagnostico?.[campo.dataset.diagnostico] ?? '';
+  }
+}
 function renderInterno(){
+  const resumo = document.getElementById('ordem-diagnostico');
+  resumo?.classList.toggle('hidden', !state.diagnostico);
+  preencherDiagnostico(document.getElementById('ordem'));
+  preencherDiagnostico(document.getElementById('decisao'));
   ['home-status','order-status'].forEach(id=>{const el=document.getElementById(id);el.textContent=statusText();el.className=statusClass();});
   document.getElementById('timeline').innerHTML=timelineItems().map(item=>`<div class="step ${item.c}"><strong>${item.t}</strong></div>`).join('');
   document.getElementById('decision-audit').innerHTML=state.decididoPor?`<h3>Registro da decisão</h3><p><strong>Decisão:</strong> ${state.aprovado?'Aprovado':'Recusado'}<br><strong>Registrado por:</strong> ${state.decididoPor}<br><strong>Data/hora:</strong> ${state.decididoEm}</p>`:'';
@@ -90,7 +114,11 @@ function renderCliente(){
   const st=document.getElementById('cliente-status');st.textContent=statusText();st.className=statusClass();const detalhe=document.getElementById('cliente-detalhe');
   if(!state.diagnostico){detalhe.innerHTML='<p>Seu equipamento foi recebido e aguarda diagnóstico técnico.</p>';return;}
   if(state.recusado){detalhe.innerHTML='<p class="alert error">Orçamento recusado. O reparo não poderá ser iniciado.</p>';return;}
-  if(!state.aprovado){detalhe.innerHTML='<p><strong>Diagnóstico:</strong> Fonte de alimentação apresenta falha e precisa ser substituída.</p><p><strong>Orçamento:</strong> R$ 280,00</p><p>O orçamento aguarda sua decisão. Neste escopo, informe sua resposta ao atendimento para que ela seja registrada na ordem.</p>';return;}
+  if (!state.aprovado) {
+    detalhe.innerHTML = '<p><strong>Diagnóstico:</strong> <span data-diagnostico="relato"></span></p><p><strong>Orçamento:</strong> <span data-diagnostico="orcamento"></span></p><p>O orçamento aguarda sua decisão. Neste escopo, informe sua resposta ao atendimento para que ela seja registrada na ordem.</p>';
+    preencherDiagnostico(detalhe);
+    return;
+  }
   if(state.finalizado){detalhe.innerHTML='<p class="alert success">Serviço concluído. Equipamento liberado para retirada.</p>';return;}
   if(state.reparo){detalhe.innerHTML='<p>Seu orçamento foi aprovado e o equipamento está em reparo.</p>';return;}
   detalhe.innerHTML='<p class="alert success">Orçamento aprovado. O reparo já pode ser iniciado pela assistência.</p>';
@@ -107,15 +135,31 @@ function updateValidation(){const checks=[...document.querySelectorAll('[data-va
 document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>showRole(b.dataset.role));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 document.getElementById('criar-os').onclick=()=>{document.getElementById('nova-msg').innerHTML='<p class="alert success">Abertura simulada da OS #1043 para Carlos Lima e o Notebook Atlas 15. Para testar a consulta e o acompanhamento, use a OS #1042.</p>';};
-document.getElementById('salvar-diag').onclick=()=>{state.diagnostico=true;state.aprovado=false;state.recusado=false;state.reparo=false;state.finalizado=false;state.decididoPor='';state.decididoEm='';go('ordem');document.getElementById('ordem-msg').innerHTML='<p class="alert success">Diagnóstico registrado. O orçamento aguarda decisão do cliente.</p>';updateGuide(true);};
+document.getElementById('salvar-diag').onclick = () => {
+  const relato = campoDiagnostico.value.trim();
+  const orcamento = campoOrcamento.value.trim();
+  if (!relato || !orcamento) {
+    const msg = document.getElementById('diagnostico-msg');
+    if (msg) {
+      msg.textContent = 'Preencha o diagnóstico e o orçamento antes de salvar.';
+      msg.classList.remove('hidden');
+    }
+    (relato ? campoOrcamento : campoDiagnostico).focus();
+    return;
+  }
+  state = {...estadoInicial, diagnostico: {relato, orcamento}};
+  go('ordem');
+  document.getElementById('ordem-msg').innerHTML = '<p class="alert success">Diagnóstico registrado. O orçamento aguarda decisão do cliente.</p>';
+  updateGuide(true);
+};
 document.getElementById('registrar-decisao').onclick=()=>{const msg=document.getElementById('ordem-msg');if(!state.diagnostico){msg.innerHTML='<p class="alert error">Primeiro é necessário existir diagnóstico e orçamento.</p>';return;}go('decisao');};
 document.getElementById('aprovar').onclick=()=>registerDecision(true);document.getElementById('recusar').onclick=()=>registerDecision(false);
 document.getElementById('tentar-reparo').onclick=()=>{const msg=document.getElementById('ordem-msg');if(!state.diagnostico){guiado.bloqueioSemDiagnostico=true;msg.innerHTML='<p class="alert error">Primeiro registre o diagnóstico técnico.</p>';updateGuide(true);return;}if(!state.aprovado){if(!state.recusado)guiado.bloqueioSemAprovacao=true;msg.innerHTML=`<p class="alert error">RN01 aplicada: o reparo não pode começar porque o orçamento está ${state.recusado?'recusado':'pendente de aprovação'}.</p>`;updateGuide(true);return;}state.reparo=true;go('reparo');};
 document.getElementById('concluir-reparo').onclick=()=>{state.reparo=true;state.finalizado=true;go('ordem');document.getElementById('ordem-msg').innerHTML='<p class="alert success">Reparo concluído. A ordem está pronta para retirada.</p>';updateGuide(true);};
 document.getElementById('consultar').onclick=()=>{const os=document.getElementById('cliente-os').value.trim(),conf=normalize(document.getElementById('cliente-confirmacao').value);if(os!=='1042'||conf!=='ana souza'){document.getElementById('consulta-msg').innerHTML='<p class="alert error">Não foi possível localizar a ordem com os dados informados.</p>';return;}showClientResult();if(state.finalizado)guiado.consultaFinal=true;else if(state.diagnostico&&!state.aprovado&&!state.recusado)guiado.consultaDiagnostico=true;updateGuide(true);};
 document.getElementById('nova-consulta').onclick=showClientQuery;
-document.getElementById('reset').onclick=()=>{const fluxoConcluido=guiado.consultaFinal;state={diagnostico:false,aprovado:false,recusado:false,reparo:false,finalizado:false,decididoPor:'',decididoEm:''};if(!fluxoConcluido)guiado={bloqueioSemDiagnostico:false,bloqueioSemAprovacao:false,consultaDiagnostico:false,consultaFinal:false};document.getElementById('ordem-msg').innerHTML='';document.getElementById('nova-msg').innerHTML='';showClientQuery();showRole('atendente');go('home');updateGuide();};
-document.querySelectorAll('[data-prepare]').forEach(button=>button.onclick=()=>{const tipo=button.dataset.prepare;if(tipo==='clarity'){showRole('cliente');showClientQuery();document.getElementById('cliente-os').value='1042';document.getElementById('cliente-confirmacao').value='';}else if(tipo==='decision'){state={diagnostico:true,aprovado:false,recusado:false,reparo:false,finalizado:false,decididoPor:'',decididoEm:''};showRole('atendente');go('decisao');}else if(tipo==='roles'){showRole('atendente');go('home');}document.querySelector('.rolebar')?.scrollIntoView({behavior:'smooth',block:'start'});});
+document.getElementById('reset').onclick=()=>{const fluxoConcluido=guiado.consultaFinal;state={...estadoInicial};if(!fluxoConcluido)guiado={bloqueioSemDiagnostico:false,bloqueioSemAprovacao:false,consultaDiagnostico:false,consultaFinal:false};document.getElementById('ordem-msg').innerHTML='';document.getElementById('nova-msg').innerHTML='';showClientQuery();showRole('atendente');go('home');updateGuide();};
+document.querySelectorAll('[data-prepare]').forEach(button=>button.onclick=()=>{const tipo=button.dataset.prepare;if(tipo==='clarity'){showRole('cliente');showClientQuery();document.getElementById('cliente-os').value='1042';document.getElementById('cliente-confirmacao').value='';}else if(tipo==='decision'){state={...estadoInicial,diagnostico:state.diagnostico ?? diagnosticoExemplo};showRole('atendente');go('decisao');}else if(tipo==='roles'){showRole('atendente');go('home');}document.querySelector('.rolebar')?.scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('copiar-relatorio')?.addEventListener('click', async () => {
   const desafios = [...document.querySelectorAll('[data-challenge]')].map(desafio => {
     const numero = desafio.dataset.challenge;
