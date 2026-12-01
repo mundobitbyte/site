@@ -106,7 +106,7 @@ function updateValidationAvailability(n){const check=document.querySelector(`[da
 function updateValidation(){const checks=[...document.querySelectorAll('[data-validation-check]')];const done=checks.filter(c=>c.checked&&!c.disabled).length;document.getElementById('validation-progress').textContent=`${done} de ${checks.length} desafios analisados`;checks.forEach(c=>document.querySelector(`[data-challenge="${c.dataset.validationCheck}"]`)?.classList.toggle('done',c.checked&&!c.disabled));document.getElementById('validation-summary').classList.toggle('hidden',done!==checks.length);}
 document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>showRole(b.dataset.role));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-document.getElementById('criar-os').onclick=()=>{document.getElementById('nova-msg').innerHTML='<p class="alert success">OS #1043 criada e vinculada ao cliente e ao equipamento. Nesta demonstração, continuaremos usando a OS #1042 para testar o fluxo completo.</p>';};
+document.getElementById('criar-os').onclick=()=>{document.getElementById('nova-msg').innerHTML='<p class="alert success">Abertura simulada da OS #1043 para Carlos Lima e o Notebook Atlas 15. Para testar a consulta e o acompanhamento, use a OS #1042.</p>';};
 document.getElementById('salvar-diag').onclick=()=>{state.diagnostico=true;state.aprovado=false;state.recusado=false;state.reparo=false;state.finalizado=false;state.decididoPor='';state.decididoEm='';go('ordem');document.getElementById('ordem-msg').innerHTML='<p class="alert success">Diagnóstico registrado. O orçamento aguarda decisão do cliente.</p>';updateGuide(true);};
 document.getElementById('registrar-decisao').onclick=()=>{const msg=document.getElementById('ordem-msg');if(!state.diagnostico){msg.innerHTML='<p class="alert error">Primeiro é necessário existir diagnóstico e orçamento.</p>';return;}go('decisao');};
 document.getElementById('aprovar').onclick=()=>registerDecision(true);document.getElementById('recusar').onclick=()=>registerDecision(false);
@@ -116,6 +116,38 @@ document.getElementById('consultar').onclick=()=>{const os=document.getElementBy
 document.getElementById('nova-consulta').onclick=showClientQuery;
 document.getElementById('reset').onclick=()=>{const fluxoConcluido=guiado.consultaFinal;state={diagnostico:false,aprovado:false,recusado:false,reparo:false,finalizado:false,decididoPor:'',decididoEm:''};if(!fluxoConcluido)guiado={bloqueioSemDiagnostico:false,bloqueioSemAprovacao:false,consultaDiagnostico:false,consultaFinal:false};document.getElementById('ordem-msg').innerHTML='';document.getElementById('nova-msg').innerHTML='';showClientQuery();showRole('atendente');go('home');updateGuide();};
 document.querySelectorAll('[data-prepare]').forEach(button=>button.onclick=()=>{const tipo=button.dataset.prepare;if(tipo==='clarity'){showRole('cliente');showClientQuery();document.getElementById('cliente-os').value='1042';document.getElementById('cliente-confirmacao').value='';}else if(tipo==='decision'){state={diagnostico:true,aprovado:false,recusado:false,reparo:false,finalizado:false,decididoPor:'',decididoEm:''};showRole('atendente');go('decisao');}else if(tipo==='roles'){showRole('atendente');go('home');}document.querySelector('.rolebar')?.scrollIntoView({behavior:'smooth',block:'start'});});
+document.getElementById('copiar-relatorio')?.addEventListener('click', async () => {
+  const desafios = [...document.querySelectorAll('[data-challenge]')].map(desafio => {
+    const numero = desafio.dataset.challenge;
+    const titulo = desafio.querySelector('h3').textContent;
+    const concluido = desafio.querySelector('[data-validation-check]').checked;
+    const respostas = [
+      ['Evidência observada', 'evidencia'],
+      ['Artefato de origem', 'origem'],
+      ['Decisão justificada e reteste', 'mudanca'],
+    ].map(([rotulo, campo]) => {
+      const valor = document.getElementById(`${campo}-${numero}`).value.trim();
+      return `${rotulo}: ${valor || 'A preencher'}`;
+    });
+    return [`Desafio ${numero} — ${titulo}`, concluido ? 'Analisado' : 'Em andamento', ...respostas].join('\n');
+  });
+  const relatorio = ['Relatório de validação — Assistência Técnica Conecta · OS #1042', ...desafios].join('\n\n');
+  const status = document.getElementById('relatorio-status');
+  const manual = document.getElementById('relatorio-manual');
+  const campo = document.getElementById('relatorio-texto');
+
+  try {
+    await navigator.clipboard.writeText(relatorio);
+    manual.classList.add('hidden');
+    status.textContent = 'Relatório copiado. Cole no Caderno da Análise.';
+  } catch {
+    campo.value = relatorio;
+    manual.classList.remove('hidden');
+    status.textContent = 'Selecione e copie o texto abaixo para o Caderno da Análise.';
+    campo.focus();
+    campo.select();
+  }
+});
 document.querySelectorAll('[data-validation-field]').forEach(field=>field.addEventListener('input',()=>updateValidationAvailability(field.dataset.validationField)));
 document.querySelectorAll('[data-validation-check]').forEach(c=>c.addEventListener('change',updateValidation));
 renderPermissions();renderInterno();['1','2','3'].forEach(updateValidationAvailability);updateValidation();updateGuide();
