@@ -87,3 +87,18 @@ test('convite musical é compacto e horizontal no notebook', () => {
  assert.ok(css.includes('grid-template-columns:minmax(0,1fr) max-content'));
  assert.ok(css.includes('@media(max-width:800px)'));
 });
+
+test('todos os singles publicados seguem a ordem Spotify, YouTube e YouTube Music', () => {
+ const ordem = ['Spotify','YouTube','YouTube Music'];
+ const publicados = dados.faixas.filter(f=>f.status==='disponivel');
+ const grupos = [...html.matchAll(/<div class="rl-platforms"[^>]*>([\s\S]*?)<\/div>/g)];
+ assert.equal(grupos.length,publicados.length);
+ for (const faixa of publicados) {
+  assert.deepEqual(Object.keys(faixa.plataformas),[...ordem,'Feature.fm']);
+  const secao = html.split('id="'+faixa.destaque+'"')[1].split('</section>')[0];
+  const nomes = [...secao.matchAll(/<a class="rl-platform"[^>]*>[\s\S]*?<span>([^<]+)<\/span><\/a>/g)].map(m=>m[1]);
+  assert.deepEqual(nomes,ordem);
+  assert.ok(secao.includes('class="rl-other-platforms" href="'+faixa.plataformas['Feature.fm']+'"'));
+ }
+ assert.doesNotMatch(html,/music\.apple\.com/);
+});
