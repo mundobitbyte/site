@@ -20,10 +20,9 @@
       "status": "disponivel",
       "audio": null,
       "plataformas": {
-        "YouTube": "https://www.youtube.com/watch?v=9Gn5QRoLvgM",
         "Spotify": "https://open.spotify.com/track/6pVKt1q7ZlPU42r5x6Dq2X",
+        "YouTube": "https://www.youtube.com/watch?v=9Gn5QRoLvgM",
         "YouTube Music": "https://music.youtube.com/watch?v=9Gn5QRoLvgM",
-        "Apple Music": "https://music.apple.com/au/album/olhos-no-espelho/6832381493?i=6832381494",
         "Feature.fm": "https://ffm.to/olhos-no-espelho"
       },
       "lancamento": "2026-11-29",
@@ -48,10 +47,9 @@
       "status": "disponivel",
       "audio": null,
       "plataformas": {
-        "YouTube": "https://www.youtube.com/watch?v=jItB_8xL2vE",
         "Spotify": "https://open.spotify.com/track/5fgI3UPn1KNUsUDmfXEeg6",
+        "YouTube": "https://www.youtube.com/watch?v=jItB_8xL2vE",
         "YouTube Music": "https://music.youtube.com/watch?v=jItB_8xL2vE",
-        "Apple Music": "https://music.apple.com/au/album/voc%C3%AA-na-can%C3%A7%C3%A3o-do-r%C3%A1dio-single/6832366611",
         "Feature.fm": "https://ffm.to/voce-na-cancao-do-radio"
       },
       "lancamento": "2026-11-29",
@@ -76,8 +74,9 @@
       "status": "disponivel",
       "audio": null,
       "plataformas": {
-        "YouTube": "https://www.youtube.com/watch?v=_4sgSbwz6Tc",
         "Spotify": "https://open.spotify.com/album/6wonZ4CY1ZDGqi7x0aETbN",
+        "YouTube": "https://www.youtube.com/watch?v=_4sgSbwz6Tc",
+        "YouTube Music": "https://music.youtube.com/watch?v=_4sgSbwz6Tc",
         "Feature.fm": "https://ffm.to/comooventonajanela"
       },
       "lancamento": "2026-12-11",
