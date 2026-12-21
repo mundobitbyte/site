@@ -1,0 +1,25 @@
+/* Complementos locais do TCC; a base visual continua a do Mundo bit Byte. */
+.tcc .tcc-skip{position:absolute;left:12px;top:-100px;z-index:100;background:#fff;color:#114b9e;padding:10px;border-radius:8px}
+.tcc .tcc-skip:focus{top:8px}
+.tcc .hero .tcc-hero-action{margin-top:18px}
+.tcc .tcc-button{display:inline-block;border:1px solid #114b9e;background:#1967d2;color:#fff;padding:10px 16px;border-radius:10px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;text-align:center;max-width:100%}
+.tcc .tcc-button:hover{background:#114b9e}
+.tcc .tcc-secondary{background:#fff;color:#114b9e}
+.tcc .tcc-secondary:hover{background:#eef5ff}
+.tcc .tcc-roadmap{columns:2;column-gap:36px;padding-left:12px}
+.tcc .tcc-roadmap li{break-inside:avoid;margin:6px 0;line-height:1.45}
+.tcc .tcc-form{display:grid;gap:8px}
+.tcc .tcc-form label{font-weight:700;color:#164a88;margin-top:8px}
+.tcc textarea{width:100%;min-width:0;padding:10px 12px;resize:vertical;font:inherit;line-height:1.45;border:1px solid #89a3c0;border-radius:8px;background:#fff;color:#132033}
+.tcc .tcc-form button{justify-self:start}
+.tcc .tcc-quiz fieldset{border:0;padding:0;margin:12px 0;display:grid;gap:10px;min-width:0}
+.tcc .tcc-quiz label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #d6e0ee;border-radius:9px;cursor:pointer}
+.tcc .tcc-quiz input{flex:none;margin-top:5px;accent-color:#1967d2}
+.tcc .tcc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tcc :focus-visible{outline:3px solid #d97706;outline-offset:3px}
+.tcc [role="status"]:empty{display:none}
+.tcc #feedback[data-result="correct"]{color:#047857;font-weight:750}
+.tcc #feedback[data-result="incorrect"]{color:#9a3412;font-weight:750}
+.tcc .course-main [id]{scroll-margin-top:85px}
+@media(max-width:820px){.tcc .tcc-roadmap{columns:1}.tcc .course-title{display:none}.tcc .course-header{gap:8px;padding:10px 12px}.tcc .header-right{gap:6px}.tcc .portal-link{padding:7px 9px}.tcc .tcc-button{white-space:normal}}
+@media print{.tcc .course-header,.tcc .course-nav,.tcc .tcc-skip,.tcc .tcc-button{display:none!important}.tcc .course-shell{display:block}.tcc .course-main{padding:0}.tcc .chapter,.tcc .hero{box-shadow:none;border:none}}
