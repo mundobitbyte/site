@@ -51,12 +51,47 @@ try {
     const registro=await page.evaluate(()=>window.registroTeste);
     assert.match(registro,/Empréstimos em papel/);
     assert.match(registro,/Como são registrados/);
+    for (const stage of ['01','02']) {
+      assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
+      assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
+      for (const type of ['modelo','exemplo-preenchido']) {
+        const url=base+'/assets/pdf/tcc/etapa-'+stage+'-'+type+'.pdf';
+        const res=await fetch(url);
+        assert.ok(res.ok);
+        assert.equal(Buffer.from(await res.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
+        assert.ok(await page.$eval('#entregavel', (n,url)=>Array.from(n.querySelectorAll('a')).some(a=>a.href===url),url));
+      }
+      await page.click('#entregavel summary');
+      assert.equal(await page.$eval('#entregavel details',n=>n.open),true);
+      if(stage==='01'){
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-02');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 2: '+width);
+        await page.click('#conferir-problema');
+        assert.match(await page.$eval('#feedback-problema',n=>n.textContent),/Escolha/);
+        await page.click('input[name="checkpoint-problema"][value="a"]');
+        await page.click('#conferir-problema');
+        assert.equal(await page.$eval('#feedback-problema',n=>n.dataset.result),'incorrect');
+        await page.click('input[name="checkpoint-problema"][value="c"]');
+        await page.click('#conferir-problema');
+        assert.equal(await page.$eval('#feedback-problema',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          for(const [id,value] of Object.entries({situacao:'Biblioteca',dificuldade:'Empréstimos em papel',origem:'Relato informal',necessidade:'Localizar os registros',verificar:'Observar com autorização',paragrafo:'A biblioteca usa fichas. A consulta exige busca nos registros. Ainda falta verificar a organização.'})) document.getElementById(id).value=value;
+        });
+        await page.click('#caderno-problema button[type="submit"]');
+        assert.match(await page.evaluate(()=>window.registroTeste),/Relato informal/);
+        assert.match(await page.evaluate(()=>window.registroTeste),/Ainda falta verificar/);
+      }
+    }
     console.log('TCC aprovado em '+width+'px');
   }
   await page.goto(base+'/index.html#programacao-desenvolvimento',{waitUntil:'networkidle0'});
   assert.equal(await page.$$eval('a.module-card[href="pages/tcc/index.html"]',n=>n.length),1);
   await page.goto(base+'/meu-mbb/pesquisar.html?q=TCC',{waitUntil:'networkidle0'});
   await page.waitForSelector('#resultados a[href*="pages/tcc/01-por-onde-comecar.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/02-encontrando-problema-real.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }
