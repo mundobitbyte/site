@@ -1,0 +1,34 @@
+name: Validação módulo TCC
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'pages/tcc/**'
+      - 'css/tcc.css'
+      - 'css/analise-sistemas.css'
+      - 'js/tcc.js'
+      - 'js/mbb-busca-global.js'
+      - 'index.html'
+      - 'meu-mbb/catalogo.json'
+      - 'meu-mbb/visitas-diretas.json'
+      - 'tools/tcc-validacao/**'
+      - '.github/workflows/tcc-validacao.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser validation tool
+        run: npm install --no-save --no-package-lock puppeteer-core@24
+      - name: Validate TCC in real Chromium
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/mbb-tcc-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID || true' EXIT
+          node tools/tcc-validacao/smoke.mjs

@@ -59,11 +59,12 @@ test('React e Hooks indexa a sequência publicada e preserva a mesma unidade de 
   const unidade = catalogo.unidades.find(item => item.localizacao_atual === 'pages/reactnative.html');
   const topicos = unidade.topicos_busca.filter(item => item.ancora.startsWith('rn-state-'));
   const visitas = require('./visitas-diretas.json')['pages/reactnative.html'];
-  // O PR #269 removeu a etapa repetida "29. Média final" e renumerou
-  // o percurso: 38 passos, mais introdução e atividade final (99).
-  assert.equal(topicos.length, 40);
+  // O percurso vigente integra as práticas de foco e ciclo do Effect em
+  // etapas relacionadas: 36 passos, mais introdução e atividade final (99).
+  // O catálogo acompanha as etapas efetivamente publicadas, sem links órfãos.
+  assert.equal(topicos.length, 38);
   assert.deepEqual(topicos.slice(1).map(item => Number(item.titulo.match(/ — (\d+) — /)?.[1])),
-    [...Array.from({ length: 38 }, (_, i) => i + 1), 99]);
+    [...Array.from({ length: 36 }, (_, i) => i + 1), 99]);
   assert.equal(unidade.conteudo_id, 'mod-pages-reactnative');
   assert.equal(visitas.conteudo_id, unidade.conteudo_id);
   for (const topico of topicos) assert.ok(visitas.ancoras.includes(topico.ancora));
@@ -159,4 +160,17 @@ test('catálogo rejeita ciclos e conteúdo removido sem orientação', () => {
   copia.unidades[0].proximo_id = copia.unidades[1].conteudo_id;
   copia.unidades[1].status = 'removido'; copia.unidades[1].proximo_id = copia.unidades[0].conteudo_id;
   assert.throws(() => core.validar(copia), /Ciclo/);
+});
+
+
+test('TCC possui unidade pesquisável, visita e identidade estável sem alterar o piloto Git', () => {
+  const unidade = catalogo.unidades.find(item => item.conteudo_id === 'tcc-01');
+  assert.ok(unidade);
+  assert.equal(unidade.localizacao_atual, 'pages/tcc/01-por-onde-comecar.html');
+  assert.ok(core.pesquisar(catalogo, 'TCC').some(item => item.conteudo_id === unidade.conteudo_id));
+  assert.ok(core.pesquisar(catalogo, 'pesquisa empírica').some(item => item.conteudo_id === unidade.conteudo_id));
+  const visita = require('./visitas-diretas.json')[unidade.localizacao_atual];
+  assert.equal(visita.conteudo_id, unidade.conteudo_id);
+  assert.ok(visita.ancoras.includes('pesquisa'));
+  assert.equal(core.progresso(catalogo, {}).total, 12);
 });
