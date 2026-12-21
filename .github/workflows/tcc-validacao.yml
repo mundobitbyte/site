@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'pages/tcc/**'
+      - 'assets/pdf/tcc/**'
       - 'css/tcc.css'
       - 'css/analise-sistemas.css'
       - 'js/tcc.js'

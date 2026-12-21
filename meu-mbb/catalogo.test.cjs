@@ -174,3 +174,19 @@ test('TCC possui unidade pesquisável, visita e identidade estável sem alterar 
   assert.ok(visita.ancoras.includes('pesquisa'));
   assert.equal(core.progresso(catalogo, {}).total, 12);
 });
+
+test('Etapas 1 e 2 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
+  for (const id of ['tcc-01','tcc-02']) {
+    const unidade = catalogo.unidades.find(item => item.conteudo_id === id);
+    assert.ok(unidade);
+    assert.ok(core.pesquisar(catalogo, 'TCC').some(item => item.conteudo_id === id));
+    const visita = require('./visitas-diretas.json')[unidade.localizacao_atual];
+    assert.equal(visita.conteudo_id, id);
+    assert.ok(visita.ancoras.includes('entrega-documento'));
+    for (const tipo of ['modelo','exemplo-preenchido']) {
+      const pdf = require('node:fs').readFileSync(require('node:path').join(__dirname,'..','assets','pdf','tcc','etapa-'+id.slice(-2)+'-'+tipo+'.pdf'));
+      assert.equal(pdf.subarray(0,5).toString(), '%PDF-');
+    }
+  }
+  assert.equal(core.progresso(catalogo, {}).total,12);
+});

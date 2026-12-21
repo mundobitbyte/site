@@ -17,28 +17,46 @@
     nav.addEventListener('click', e => {if(e.target.closest('a')) close();});
     window.matchMedia('(max-width: 820px)').addEventListener('change', close);
   }
-  const form = document.getElementById('caderno');
-  if(form) form.addEventListener('submit', event => {
-    event.preventDefault();
-    const fields = [['contexto','1. Contexto'],['observacao','2. Situação observada'],['pessoas','3. Pessoas afetadas'],['duvida','4. O que investigar']];
-    const lines = fields.map(([id,title]) => [title,document.getElementById(id).value.trim()]);
-    const feedback = document.getElementById('registro-status');
-    const empty = fields.find(([id]) => !document.getElementById(id).value.trim());
-    if(empty){feedback.textContent='Preencha todas as respostas com algumas palavras.';document.getElementById(empty[0]).focus();return;}
-    const text = 'CADERNO DO TCC — REGISTRO 1\nPrimeira observação (rascunho para revisão)\n\n' + lines.map(([title,value])=>title+'\n'+value).join('\n\n')+'\n';
-    const url = URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-    const link = document.createElement('a');
-    link.href=url;link.download='tcc-registro-01.txt';document.body.appendChild(link);link.click();link.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-    feedback.textContent='Download solicitado. Confira o arquivo na pasta de downloads e guarde-o no Caderno do TCC.';
-  });
-  const check=document.getElementById('conferir');
-  if(check) check.addEventListener('click',()=>{
-    const selected=document.querySelector('input[name="checkpoint"]:checked');
-    const result=document.getElementById('feedback');
-    if(!selected){result.textContent='Escolha uma alternativa antes de conferir.';delete result.dataset.result;return;}
-    const good=selected.value==='b';
-    result.dataset.result=good?'correct':'incorrect';
-    result.textContent=good?'Correto. A tecnologia deve responder a uma necessidade investigada.':'Reveja: antes de escolher uma solução ou prometer resultados, investigamos o problema e buscamos evidências.';
-  });
+  function configurarRegistro(formId,statusId,numero,subtitulo,fields) {
+    const form=document.getElementById(formId);
+    if(!form) return;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const lines=fields.map(([id,title])=>[title,document.getElementById(id).value.trim()]);
+      const feedback=document.getElementById(statusId);
+      const empty=fields.find(([id])=>!document.getElementById(id).value.trim());
+      if(empty){feedback.textContent='Preencha todas as respostas com algumas palavras.';document.getElementById(empty[0]).focus();return;}
+      const text='CADERNO DO TCC — REGISTRO '+numero+'\n'+subtitulo+'\n\n'+lines.map(([title,value])=>title+'\n'+value).join('\n\n')+'\n';
+      const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+      const link=document.createElement('a');
+      link.href=url;link.download='tcc-registro-'+String(numero).padStart(2,'0')+'.txt';document.body.appendChild(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      feedback.textContent='Download solicitado. Confira o arquivo na pasta de downloads e guarde-o no Caderno do TCC.';
+    });
+  }
+  configurarRegistro('caderno','registro-status',1,'Primeira observação (rascunho para revisão)',[
+    ['contexto','1. Contexto'],['observacao','2. Situação observada'],['pessoas','3. Pessoas afetadas'],['duvida','4. O que investigar']
+  ]);
+  configurarRegistro('caderno-problema','problema-status',2,'Situação-problema (rascunho para revisão)',[
+    ['situacao','1. Contexto e atividade'],['dificuldade','2. Dificuldade e pessoas afetadas'],['origem','3. Origem da informação'],
+    ['necessidade','4. Necessidade e possíveis causas'],['verificar','5. O que ainda falta verificar'],['paragrafo','6. Parágrafo inicial']
+  ]);
+  function configurarCheckpoint(botaoId,feedbackId,nome,correta,positivo,negativo) {
+    const check=document.getElementById(botaoId);
+    if(!check) return;
+    check.addEventListener('click',()=>{
+      const selected=document.querySelector('input[name="'+nome+'"]:checked');
+      const result=document.getElementById(feedbackId);
+      if(!selected){result.textContent='Escolha uma alternativa antes de conferir.';delete result.dataset.result;return;}
+      const good=selected.value===correta;
+      result.dataset.result=good?'correct':'incorrect';
+      result.textContent=good?positivo:negativo;
+    });
+  }
+  configurarCheckpoint('conferir','feedback','checkpoint','b',
+    'Correto. A tecnologia deve responder a uma necessidade investigada.',
+    'Reveja: antes de escolher uma solução ou prometer resultados, investigamos o problema e buscamos evidências.');
+  configurarCheckpoint('conferir-problema','feedback-problema','checkpoint-problema','c',
+    'Correto. Essa alternativa descreve uma atividade e uma dificuldade que podem ser verificadas, sem decidir o software.',
+    'Reveja: a falta de um aplicativo ou a promessa de eliminar atrasos não descreve a situação concreta. Procure o relato que mostra o que acontece.');
 })();
