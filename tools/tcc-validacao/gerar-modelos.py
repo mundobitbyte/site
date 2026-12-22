@@ -90,6 +90,33 @@ STAGES = {
       ("sintese-pesquisa","10. Síntese inicial e o que investigar","Relacione fontes e tema, atribua as ideias e indique o próximo passo.",
        "Marins e Guarienti (2019) ajudam a entender a composição de um registro. A documentação pública da Samsung (2026) mostra uma forma de comunicar etapas de um reparo. Precisamos investigar quais informações as pessoas consultam, quando são atualizadas e como o andamento é informado na realidade da equipe.")
     ]
+  },
+  5: {
+    "title":"Investigando a realidade",
+    "deliverable":"Registro de investigação e coleta de dados",
+    "team":"Equipe exemplo - 3º DS (simulação)",
+    "fields":[
+      ("questao-campo","1. Tema e questão inicial","Retome os Registros 3 e 4. O que ainda precisa descobrir na realidade?",
+       "Tema: organização e consulta das informações sobre o andamento de consertos no atendimento de uma assistência técnica de informática. O livro ajudou a entender os registros; o guia Samsung mostrou um procedimento externo. Questão: como o atendente obtém as informações sobre o andamento de um conserto e quais dificuldades aparecem durante a consulta?"),
+      ("tecnica-campo","2. Técnica escolhida e motivo","Escolha observação, entrevista, questionário ou laboratório e justifique.",
+       "Observação de consultas no atendimento. A técnica permite acompanhar quais fontes são buscadas e se a informação solicitada é localizada, sem depender apenas de opiniões sobre o processo. Usaríamos uma ficha de observação."),
+      ("amostra-campo","3. População, unidade e amostra","Qual conjunto, qual unidade, quantas previstas e quais critérios? Indique limites.",
+       "População: consultas sobre o andamento de consertos no atendimento estudado. Unidade: uma consulta. Amostra planejada: as primeiras cinco consultas elegíveis de um período combinado, excluindo outros tipos de atendimento. Seleção não aleatória, de um único período e local. A quantidade é ilustrativa e não representa todo o setor."),
+      ("plano-campo","4. Plano, cronograma e autorizações","Onde, quando, quem, etapas, autorizações e cuidados com dados.",
+       "Plano hipotético: aula 1, equipe prepara e testa a ficha; aula 2 (10/03/2027, 14h às 15h, data ilustrativa), dois integrantes observam e registram as consultas no balcão; aula 3, equipe confere e organiza os dados. Antes da coleta real, o professor e o responsável pelo local precisariam aprovar e os participantes aceitar. Não anotaríamos nomes, números de OS, contatos, imagens ou conteúdo de mensagens. Não houve autorização nem visita real neste exemplo."),
+      ("instrumento-campo","5. Instrumento de coleta","Escreva as perguntas ou campos, opções e regras de preenchimento.",
+       "Ficha de observação - versão 2.\nCódigo da consulta: E01, E02... (sem identificação).\nFontes consultadas: F = ficha; M = mensagens; T = técnico; O = outras; N/O = não observado. Marcar todos os códigos aplicáveis.\nInformação solicitada localizada? Sim / Não / N/O.\nObservação concreta: o que aconteceu durante a busca?\nInstrução: uma ficha por consulta elegível; registrar apenas o percurso e o resultado observável, sem copiar dados particulares."),
+      ("preteste-campo","6. Pré-teste e ajustes","Como testou antes da coleta? O que ajustou ou manteve? Indique a versão.",
+       "Pré-teste hipotético com uma consulta fictícia, não incluída na amostra: a ficha inicial aceitava só uma fonte. A versão 2 permite mais de uma fonte e a opção N/O quando não foi possível observar. Em um projeto real, a equipe testaria e aprovaria a versão antes de coletar."),
+      ("aplicacao-campo","7. Aplicação realizada","Contexto, período real, versão, quantidade prevista/realizada, autorizações e imprevistos.",
+       "Somente simulação didática no balcão fictício da Conecta (data e horário imaginados: 10/03/2027, 14h às 15h). Versão demonstrada: 2. Quantidade planejada: 5 consultas; quantidade simulada: 5. Nenhuma consulta real, visita, autorização ou participante real. Desvio ilustrativo: nenhum caso simulado foi excluído. No TCC da equipe, este item deverá registrar as datas, autorizações e quantidades efetivas."),
+      ("dados-campo","8. Dados obtidos","Registre todos os dados sem identificação pessoal; use lista, tabela ou anexo.",
+       "DADOS FICTÍCIOS - apenas demonstração de preenchimento.\nCódigo | Fontes | Localizou? | Observação\nE01 | F | Sim | Encontrou o andamento na ficha.\nE02 | F + M | Sim | Ficha sem a informação solicitada; encontrou nas mensagens.\nE03 | F + T | Sim | Ficha sem o status; consultou o técnico.\nE04 | F | Não | Ficha não mostrava a informação solicitada.\nE05 | F + M | Sim | Consultou a ficha e encontrou a informação nas mensagens.\nLegenda: F = ficha; M = mensagens; T = técnico. Nenhum dado real foi coletado."),
+      ("leitura-campo","9. Organização e leitura inicial","Apresente contagens e total ou temas recorrentes; indique o que os dados sugerem.",
+       "Nos cinco registros fictícios, três (E02, E03, E05) envolvem mais de uma fonte e dois (E01, E04) apenas a ficha. Em quatro, a informação foi localizada; em um, não. No cenário simulado, isso ilustraria a necessidade de investigar a organização e atualização dos registros. Essas contagens não são resultados reais e não demonstram causa ou eficácia de um sistema."),
+      ("limites-campo","10. Limites e próximo passo","O que não pode concluir? O que ainda precisa investigar ou refinar?",
+       "O exemplo é fictício. Mesmo se a amostra fosse real, cinco consultas de um único período não permitiriam generalizar para todo o setor. Seria preciso verificar como e quando os registros são atualizados, ouvir os responsáveis se necessário e comparar outros períodos, com autorização. A próxima etapa delimitará o problema de pesquisa sem escolher ainda um produto.")
+    ]
   }
 }
 W,H=A4
@@ -133,12 +160,17 @@ def create(n,stage,filled):
     c=canvas.Canvas(str(OUT/fname),pagesize=A4)
     c.setTitle(f"TCC - Etapa {n}: {stage['deliverable']}")
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
-    groups = [stage["fields"]] if n==1 else ([stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:]] if n==4 else [stage["fields"][:3],stage["fields"][3:]])
+    if n == 5:
+        groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    else:
+        groups = [stage["fields"]] if n==1 else ([stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:]] if n==4 else [stage["fields"][:3],stage["fields"][3:]])
     total=len(groups)
     for p, fields in enumerate(groups,1):
         c.setFillColor(BLUE); c.rect(0,H-13,W,13,fill=1,stroke=0)
         c.setFont("Helvetica-Bold",12); c.setFillColor(BLUE); c.drawString(M,H-40,"Mundo bit Byte  |  TCC - 3º DS")
-        c.setFont("Helvetica-Bold",19); c.setFillColor(INK); c.drawString(M,H-67,f"Etapa {n} - {stage['deliverable']}")
+        heading=f"Etapa {n} - {stage['deliverable']}"
+        heading_size=min(19,(CW-1)/stringWidth(heading,"Helvetica-Bold",1))
+        c.setFont("Helvetica-Bold",heading_size); c.setFillColor(INK); c.drawString(M,H-67,heading)
         c.setFont("Helvetica",11); c.setFillColor(MUTED); c.drawString(M,H-86,stage["title"])
         c.setFont("Helvetica-Bold",10); c.setFillColor(BLUE); c.drawString(M,H-107, "EXEMPLO PREENCHIDO - CASO FICTÍCIO" if filled else "MODELO PARA PREENCHIMENTO")
         if p==1:
@@ -150,8 +182,8 @@ def create(n,stage,filled):
             y=H-178
         else:
             y=H-130
-        intro=(("Exemplo de fichamento de fontes reais. O caso Conecta é fictício; não houve coleta empírica." if n==4 else "Referência para comparação após concluir o próprio registro. Nenhum dado real foi coletado neste exemplo.")
-               if filled else "Escreva com suas próprias palavras. Guarde este documento em PDF e entregue conforme orientação do professor.")
+        intro=(("SIMULAÇÃO DIDÁTICA: planejamento e dados fictícios. Não houve coleta de dados reais." if n==5 else ("Exemplo de fichamento de fontes reais. O caso Conecta é fictício; não houve coleta empírica." if n==4 else "Referência para comparação após concluir o próprio registro. Nenhum dado real foi coletado neste exemplo."))
+               if filled else ("Planeje e obtenha orientação antes de coletar. Registre dados reais sem identificar pessoas. Se faltar espaço, acrescente páginas em um editor de texto." if n==5 else "Escreva com suas próprias palavras. Guarde este documento em PDF e entregue conforme orientação do professor."))
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -159,6 +191,11 @@ def create(n,stage,filled):
             c.setFillColor(BLUE); c.setFont("Helvetica-Bold",12); c.drawString(M,y,label); y-=15
             y=text_lines(c,prompt,M,y,size=10,leading=12)-6
             height=baseh if key!="paragrafo" else 145
+            if n==5:
+                height={"questao-campo":121,"tecnica-campo":112,"amostra-campo":120,
+                        "plano-campo":142,"instrumento-campo":173,"preteste-campo":105,
+                        "aplicacao-campo":140,"dados-campo":245,"leitura-campo":170,
+                        "limites-campo":170}[key]
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
@@ -166,7 +203,7 @@ def create(n,stage,filled):
                 end=answer_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20)
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=1500)
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key=="dados-campo" else 1500)
             y=box_y-21
         c.setStrokeColor(BORDER); c.line(M,39,W-M,39)
         c.setFont('Helvetica',9); c.setFillColor(MUTED); c.drawString(M,24,"Caderno do TCC - Professor Ronaldo Lavestein | Mundo bit Byte")

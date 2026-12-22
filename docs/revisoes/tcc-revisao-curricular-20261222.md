@@ -20,8 +20,8 @@ Todos os registros são rascunhos de trabalho e não capítulos finais. Cada eta
 |---|---|---|
 | 1º semestre, C1 / H1.1: demandas e situações-problema; contexto profissional, características regionais, avanços, ciclo, tendências e lacunas | 1–3; aprofundar fontes e verificação nas 4–5 | Introduzido, evidências a coletar |
 | C1 / H1.2: identificar fontes; técnicas de pesquisa indireta, documental e bibliográfica; fichamento | 4, retomada na 12 | Prática orientada na 4 |
-| C1 / H1.3–1.5: instrumentos, amostra criteriosa e aplicação de pesquisa de campo; documentação direta, laboratório, observação, entrevistas, questionários, formulários | 5–6; consolidar procedimentos na 13 | Previsto, não implementado |
-| C2 / H2.1–2.2: registro das etapas e dados em textos, planilhas, gráficos e esquemas | Caderno 1–4; dados na 5–6 e análise na 17 | Registro praticado; organização dos dados a desenvolver |
+| C1 / H1.3–1.5: instrumentos, amostra criteriosa e aplicação de pesquisa de campo; documentação direta, laboratório, observação, entrevistas, questionários, formulários | 5–6; consolidar procedimentos na 13 | Conteúdo e prática orientada na 5; coleta real depende da equipe |
+| C2 / H2.1–2.2: registro das etapas e dados em textos, planilhas, gráficos e esquemas | Caderno 1–5; dados na 5–6 e análise na 17 | Registro e primeira organização orientados na 5; aprofundar gráficos e análise |
 | C2: proposição de soluções com viabilidade técnica e econômica; problematização, hipóteses, objetivos e justificativa | 6–10 | Previsto |
 | C3 / H3.1: normas, regulamentos, gestão ambiental e segurança do trabalho | 10; retomar no produto | Previsto |
 | C4 / H4.1–4.2: projeto de software, empreendedorismo, modelo de negócios, ferramentas como Canvas; cronograma | 11; iniciar cronograma simples antes da coleta; retomar no desenvolvimento | Previsto |
@@ -33,3 +33,14 @@ Todos os registros são rascunhos de trabalho e não capítulos finais. Cada eta
 | Apresentação organizada, clara e com domínio do tema | 19 | Previsto |
 
 A trilha futura não comprova atendimento das habilidades até que o conteúdo, a prática, o entregável e critérios de revisão sejam efetivamente desenvolvidos e testados. Reavaliar esta matriz a cada nova etapa.
+
+## Revisão de aderência — Etapa 5
+
+Conferência do Plano nº 612, versão provisória atualizada em 09/02/2024, componente III.14, pp. 166–168, e seção 4.8, pp. 186–187: [documento oficial disponibilizado pelo CPS](https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/31/2026/02/Desenvolvimento-de-Sistemas-612_MTec-PI_versao-provisoria_atualizado-em-09-02-24.pdf#page=166).
+
+- H1.3: conteúdo e prática de elaboração do instrumento com perguntas neutras, opções claras, ficha de observação e pré-teste (itens 2, 5 e 6).
+- H1.4: população, unidade, amostra, critérios, quantidade prevista/efetiva e limites (itens 3 e 7).
+- H1.5: plano e autorização, cronograma breve, aplicação real orientada e registro de imprevistos (itens 4, 7 e 8). O exemplo da Conecta é inteiramente simulado, com aviso explícito; não constitui coleta de campo.
+- H2.1 e H2.2: registro das etapas e primeira organização/leitura dos dados (itens 4, 7–10), introduzindo listas, tabelas, contagens e temas recorrentes; análise aprofundada e gráficos serão desenvolvidos posteriormente.
+- Bases: documentação direta, campo e laboratório, observação, entrevista, questionário, formulários; retomada da questão inicial e do fichamento. A etapa seguinte deverá formular o problema a partir das evidências, sem obrigar que os primeiros dados confirmem a ideia inicial.
+- Implementação didática não equivale à comprovação de competência da turma; a coleta real e o feedback docente ainda são necessários.

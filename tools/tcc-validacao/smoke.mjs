@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04']) {
+    for (const stage of ['01','02','03','04','05']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -77,7 +77,11 @@ try {
         const res=await fetch(url);
         assert.ok(res.ok);
         assert.equal(Buffer.from(await res.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
-        assert.ok(await page.$eval('#entregavel', (n,url)=>Array.from(n.querySelectorAll('a')).some(a=>a.href===url),url));
+        const href=await page.$eval('#entregavel', (n,url)=>Array.from(n.querySelectorAll('a[download]')).map(a=>a.href).find(href=>new URL(href).pathname===new URL(url).pathname),url);
+        assert.ok(href,url);
+        if(stage==='05'||(stage==='04'&&type==='exemplo-preenchido')) assert.ok(new URL(href).searchParams.has('v'),'Link revisado deve ter versão');
+        const linked=await fetch(href);assert.ok(linked.ok);
+        assert.equal(Buffer.from(await linked.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
       }
       await clicar('#entregavel summary');
       assert.equal(await page.$eval('#entregavel details',n=>n.open),true);
@@ -139,6 +143,25 @@ try {
           for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-pesquisa','#pesquisa-status',[/Documento institucional/,/Investigar as práticas locais/]);
+      } else if (stage==='04') {
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-05');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 5: '+width);
+        await clicar('#conferir-campo');
+        assert.match(await page.$eval('#feedback-campo',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-campo"][value="a"]');
+        await clicar('#conferir-campo');
+        assert.equal(await page.$eval('#feedback-campo',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-campo"][value="b"]');
+        await clicar('#conferir-campo');
+        assert.equal(await page.$eval('#feedback-campo',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'questao-campo':'Registros de empréstimos: como são consultados?', 'tecnica-campo':'Observação', 'amostra-campo':'Cinco consultas de um período', 'plano-campo':'Autorização e data combinadas', 'instrumento-campo':'Código, fonte e resultado', 'preteste-campo':'Ficha versão 2', 'aplicacao-campo':'Registro didático de teste', 'dados-campo':'E01: ficha, sim', 'leitura-campo':'Uma consulta de uma', 'limites-campo':'Não generalizar'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-campo','#campo-status',[/REGISTRO 5/,/Código, fonte e resultado/,/E01: ficha, sim/,/Não generalizar/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -150,6 +173,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/02-encontrando-problema-real.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/03-escolhendo-delimitando-tema.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/04-aprendendo-a-pesquisar.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/05-investigando-a-realidade.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }
