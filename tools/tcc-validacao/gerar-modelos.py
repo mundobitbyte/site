@@ -63,13 +63,49 @@ STAGES = {
       ("tema-final","6. Tema delimitado provisório","Escreva em uma frase: o que será estudado e em qual contexto.",
        "Organização e consulta das informações sobre o andamento de consertos no atendimento de uma assistência técnica de informática.")
     ]
+  },
+  4: {
+    "title":"Aprendendo a pesquisar",
+    "deliverable":"Registro de pesquisa e fichamento",
+    "team":"Equipe exemplo - 3º DS (simulação)",
+    "fields":[
+      ("tema-pesquisa","1. Tema e questão inicial de estudo","Retome o tema e indique o que pretende aprender.",
+       "Organização e consulta das informações sobre o andamento de consertos no atendimento de uma assistência técnica de informática. O que caracteriza um registro de serviço e como seu andamento pode ser comunicado?"),
+      ("busca-pesquisa","2. Palavras-chave e locais de busca","Indique os termos e onde procurou.",
+       "Registros banco de dados; ordem de serviço acompanhamento reparo. Buscamos material bibliográfico no eduCAPES e documentação pública de serviços em portal de suporte técnico."),
+      ("criterios-pesquisa","3. Critérios de seleção","Avalie autoria, pertinência, fundamentação, data e finalidade.",
+       "Escolhemos um livro didático identificado com autoras e universidade, útil para compreender registros, e um documento institucional da Microsoft sobre ordens de reparo, publicado pelo próprio serviço. O livro é de 2019; não identificamos a data de publicação do documento online. Nenhum comprova a situação da Conecta."),
+      ("bib-ref","4. Fonte bibliográfica - identificação e trecho lido","Autor, título, ano, publicação/endereço, página/seção e consulta online.",
+       "MARINS, Joyce Aline de Oliveira; GUARIENTI, Gracyeli Santos Souza. Introdução a Banco de Dados. UFMT, 2019. Unidade 1, seção 1 (Introdução). Disponível em: https://educapes.capes.gov.br/handle/capes/564494. Consulta: 22/12/2026."),
+      ("bib-sintese","5. Fonte bibliográfica - síntese","Explique com suas palavras a ideia compreendida.",
+       "O texto distingue os dados individuais das informações interpretadas e explica que um registro reúne diferentes itens de dados relacionados a algo. Isso ajuda a entender como agrupar as informações necessárias ao acompanhamento de um serviço."),
+      ("bib-limite","6. Fonte bibliográfica - utilidade e limites","Como ajuda o tema? O que não permite afirmar?",
+       "Ajuda a identificar quais informações poderiam compor um registro de conserto. A fonte não informa como a assistência Conecta trabalha, quais campos são necessários nem qual ferramenta deve ser usada."),
+      ("doc-ref","7. Fonte documental - identificação e trecho lido","Instituição, título, data, endereço/origem, seção e consulta.",
+       "MICROSOFT. Opções de envio e reparo para ordens de serviço. Sem data identificada. Seções sobre consulta e significado dos status de pedidos. Disponível em: https://support.microsoft.com/pt-br/surface/shipping-and-repair-options-for-service-orders\nConsulta: 22/12/2026."),
+      ("doc-sintese","8. Fonte documental - síntese","Explique o que o documento mostra, com suas palavras.",
+       "O suporte descreve como consultar uma ordem de serviço ativa e apresenta diferentes situações do pedido, como a chegada do equipamento, a inspeção e a devolução. As situações servem para comunicar o andamento ao cliente."),
+      ("doc-limite","9. Fonte documental - utilidade e limites","Como ajuda? O que não pode ser generalizado?",
+       "Oferece um exemplo de procedimento de atendimento e comunicação de etapas. Refere-se ao serviço da Microsoft, não a todas as assistências técnicas. Não demonstra que o mesmo fluxo seja adequado à Conecta."),
+      ("sintese-pesquisa","10. Síntese inicial e o que investigar","Relacione fontes e tema, atribua as ideias e indique o próximo passo.",
+       "Marins e Guarienti (2019) ajudam a entender a composição de um registro. A documentação pública da Microsoft mostra uma forma de comunicar etapas de um reparo. Precisamos investigar quais informações as pessoas consultam, quando são atualizadas e como o andamento é informado na realidade da equipe.")
+    ]
   }
 }
 W,H=A4
 M=43
 CW=W-2*M
 def wrap(text,font,size,width):
-    return simpleSplit(text,font,size,width)
+    lines = []
+    for paragraph in text.split("\n"):
+        for line in simpleSplit(paragraph,font,size,width):
+            while stringWidth(line,font,size)>width:
+                i=1
+                while i<len(line) and stringWidth(line[:i+1],font,size)<=width: i+=1
+                lines.append(line[:i])
+                line=line[i:]
+            lines.append(line)
+    return lines
 def text_lines(c,txt,x,y,font='Helvetica',size=10.5,maxw=CW,leading=14):
     c.setFillColor(INK); c.setFont(font,size)
     for line in wrap(txt,font,size,maxw):
@@ -80,7 +116,7 @@ def create(n,stage,filled):
     c=canvas.Canvas(str(OUT/fname),pagesize=A4)
     c.setTitle(f"TCC - Etapa {n}: {stage['deliverable']}")
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
-    groups = [stage["fields"]] if n==1 else [stage["fields"][:3],stage["fields"][3:]]
+    groups = [stage["fields"]] if n==1 else ([stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:]] if n==4 else [stage["fields"][:3],stage["fields"][3:]])
     total=len(groups)
     for p, fields in enumerate(groups,1):
         c.setFillColor(BLUE); c.rect(0,H-13,W,13,fill=1,stroke=0)
@@ -97,11 +133,11 @@ def create(n,stage,filled):
             y=H-178
         else:
             y=H-130
-        intro=("Referência para comparação após concluir o próprio registro. Nenhum dado real foi coletado neste exemplo."
+        intro=(("Exemplo de fichamento de fontes reais. O caso Conecta é fictício; não houve coleta empírica." if n==4 else "Referência para comparação após concluir o próprio registro. Nenhum dado real foi coletado neste exemplo.")
                if filled else "Escreva com suas próprias palavras. Guarde este documento em PDF e entregue conforme orientação do professor.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
-        baseh = 87 if n==1 else 111
+        baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
         for key,label,prompt,answer in fields:
             c.setFillColor(BLUE); c.setFont("Helvetica-Bold",12); c.drawString(M,y,label); y-=15
             y=text_lines(c,prompt,M,y,size=10,leading=12)-6

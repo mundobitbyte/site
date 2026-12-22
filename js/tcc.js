@@ -46,6 +46,13 @@
     ['contexto-tema','3. Atividade, contexto e pessoas'],['limites','4. Limites do estudo (dentro e fora)'],
     ['escolha','5. Motivo da escolha'],['tema-final','6. Tema delimitado provisório']
   ]);
+  configurarRegistro('caderno-pesquisa','pesquisa-status',4,'Pesquisa e fichamento (rascunho para revisão)',[
+    ['tema-pesquisa','1. Tema e questão inicial de estudo'],['busca-pesquisa','2. Palavras-chave e locais de busca'],
+    ['criterios-pesquisa','3. Critérios de seleção'],['bib-ref','4. Fonte bibliográfica - identificação e trecho lido'],
+    ['bib-sintese','5. Fonte bibliográfica - síntese'],['bib-limite','6. Fonte bibliográfica - utilidade e limites'],
+    ['doc-ref','7. Fonte documental - identificação e trecho lido'],['doc-sintese','8. Fonte documental - síntese'],
+    ['doc-limite','9. Fonte documental - utilidade e limites'],['sintese-pesquisa','10. Síntese inicial e o que investigar']
+  ]);
   function configurarCheckpoint(botaoId,feedbackId,nome,correta,positivo,negativo) {
     const check=document.getElementById(botaoId);
     if(!check) return;
@@ -67,4 +74,7 @@
   configurarCheckpoint('conferir-tema','feedback-tema','checkpoint-tema','b',
     'Correto. O tema indica qual atividade será estudada e em qual contexto, sem prometer uma solução.',
     'Reveja: um tema delimitado nasce da dificuldade identificada e indica o recorte do estudo, não uma lista de funções ou uma área ampla.');
+  configurarCheckpoint('conferir-pesquisa','feedback-pesquisa','checkpoint-pesquisa','c',
+    'Correto. A fonte documental permite conhecer um procedimento, mas não substitui a investigação da biblioteca escolhida.',
+    'Reveja: não podemos copiar informação sem atribuição nem generalizar dados de uma instituição para todas. Identifique a fonte e investigue a realidade.');
 })();

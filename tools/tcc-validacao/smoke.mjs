@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03']) {
+    for (const stage of ['01','02','03','04']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -117,6 +117,28 @@ try {
           for(const [id,value] of Object.entries({assunto:'Sistemas de informação','tema-inicial':'Registros de empréstimos','contexto-tema':'Biblioteca da escola; responsáveis e estudantes',limites:'Dentro: empréstimos. Fora: compras de livros.',escolha:'Necessidade a verificar; acesso a confirmar.','tema-final':'Organização e consulta dos registros de empréstimos na biblioteca da escola.'})) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-tema','#tema-status',[/Fora: compras de livros/,/Organização e consulta dos registros/]);
+      } else if (stage==='03') {
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-04');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 4: '+width);
+        const sources=await page.$$eval('#exemplo-fontes ~ .card a',n=>n.map(a=>a.href));
+        assert.ok(sources.some(url=>url.includes('educapes.capes.gov.br/bitstream/')));
+        assert.ok(sources.some(url=>url.includes('support.microsoft.com/pt-br/surface/')));
+        await clicar('#conferir-pesquisa');
+        assert.match(await page.$eval('#feedback-pesquisa',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-pesquisa"][value="a"]');
+        await clicar('#conferir-pesquisa');
+        assert.equal(await page.$eval('#feedback-pesquisa',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-pesquisa"][value="c"]');
+        await clicar('#conferir-pesquisa');
+        assert.equal(await page.$eval('#feedback-pesquisa',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'tema-pesquisa':'Registros de empréstimos','busca-pesquisa':'Registros, biblioteca','criterios-pesquisa':'Autoria e pertinência','bib-ref':'Livro de referência','bib-sintese':'Organização de registros','bib-limite':'Não comprova o caso local','doc-ref':'Documento institucional','doc-sintese':'Procedimento de consulta','doc-limite':'Não generalizar o procedimento','sintese-pesquisa':'Investigar as práticas locais.'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-pesquisa','#pesquisa-status',[/Documento institucional/,/Investigar as práticas locais/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -127,6 +149,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/01-por-onde-comecar.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/02-encontrando-problema-real.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/03-escolhendo-delimitando-tema.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/04-aprendendo-a-pesquisar.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }
