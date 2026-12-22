@@ -79,7 +79,7 @@ try {
         assert.equal(Buffer.from(await res.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
         const href=await page.$eval('#entregavel', (n,url)=>Array.from(n.querySelectorAll('a[download]')).map(a=>a.href).find(href=>new URL(href).pathname===new URL(url).pathname),url);
         assert.ok(href,url);
-        if(['02','04','05','06'].includes(stage)) assert.equal(new URL(href).searchParams.get('v'),'2','Link revisado deve ter versão');
+        if(['02','04','05','06','10'].includes(stage)) assert.equal(new URL(href).searchParams.get('v'),'2','Link revisado deve ter versão');
         const linked=await fetch(href);assert.ok(linked.ok);
         assert.equal(Buffer.from(await linked.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
       }
