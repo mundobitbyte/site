@@ -51,7 +51,7 @@ try {
     const registro=await page.evaluate(()=>window.registroTeste);
     assert.match(registro,/Empréstimos em papel/);
     assert.match(registro,/Como são registrados/);
-    for (const stage of ['01','02']) {
+    for (const stage of ['01','02','03']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -83,6 +83,26 @@ try {
         await page.click('#caderno-problema button[type="submit"]');
         assert.match(await page.evaluate(()=>window.registroTeste),/Relato informal/);
         assert.match(await page.evaluate(()=>window.registroTeste),/Ainda falta verificar/);
+      } else if (stage==='02') {
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-03');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 3: '+width);
+        await page.click('#conferir-tema');
+        assert.match(await page.$eval('#feedback-tema',n=>n.textContent),/Escolha/);
+        await page.click('input[name="checkpoint-tema"][value="a"]');
+        await page.click('#conferir-tema');
+        assert.equal(await page.$eval('#feedback-tema',n=>n.dataset.result),'incorrect');
+        await page.click('input[name="checkpoint-tema"][value="b"]');
+        await page.click('#conferir-tema');
+        assert.equal(await page.$eval('#feedback-tema',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          for(const [id,value] of Object.entries({assunto:'Sistemas de informação','tema-inicial':'Registros de empréstimos','contexto-tema':'Biblioteca da escola; responsáveis e estudantes',limites:'Dentro: empréstimos. Fora: compras de livros.',escolha:'Necessidade a verificar; acesso a confirmar.','tema-final':'Organização e consulta dos registros de empréstimos na biblioteca da escola.'})) document.getElementById(id).value=value;
+        });
+        await page.click('#caderno-tema button[type="submit"]');
+        assert.match(await page.evaluate(()=>window.registroTeste),/Fora: compras de livros/);
+        assert.match(await page.evaluate(()=>window.registroTeste),/Organização e consulta dos registros/);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -92,6 +112,7 @@ try {
   await page.goto(base+'/meu-mbb/pesquisar.html?q=TCC',{waitUntil:'networkidle0'});
   await page.waitForSelector('#resultados a[href*="pages/tcc/01-por-onde-comecar.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/02-encontrando-problema-real.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/03-escolhendo-delimitando-tema.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }

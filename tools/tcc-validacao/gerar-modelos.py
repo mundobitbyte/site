@@ -1,5 +1,6 @@
 """Modelos públicos de entrega TCC. Exemplos simulados, não resultados de pesquisa."""
 from pathlib import Path
+import sys
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.colors import HexColor, white
@@ -42,6 +43,25 @@ STAGES = {
        "Em um ambiente real autorizado, observar como o registro é feito e atualizado e conversar com responsáveis sobre as consultas. Não coletar dados pessoais. A equipe deverá combinar o procedimento com o professor."),
       ("paragrafo","6. Parágrafo inicial","Escreva três frases: contexto, dificuldade e investigação.",
        "No cenário apresentado da assistência técnica, o atendente consulta diferentes registros para informar o andamento do conserto ao cliente. Essa situação dificulta a localização das informações necessárias ao atendimento. É preciso verificar como os registros são organizados e atualizados para compreender os fatores envolvidos.")
+    ]
+  },
+  3: {
+    "title":"Escolhendo e delimitando o tema",
+    "deliverable":"Registro do tema delimitado",
+    "team":"Equipe exemplo - 3º DS (simulação)",
+    "fields":[
+      ("assunto","1. Assunto amplo","Qual é a área de interesse?",
+       "Sistemas de informação."),
+      ("tema-inicial","2. Tema inicial e relação com a dificuldade","Que tema inicial se relaciona com a dificuldade do Registro 2?",
+       "Gestão de serviços em assistências técnicas de informática. No caso fictício Conecta, o atendente precisa procurar em diferentes registros para informar ao cliente o andamento do conserto."),
+      ("contexto-tema","3. Atividade, contexto e pessoas","Qual atividade, onde e quem será considerado no estudo?",
+       "Registro e consulta do andamento dos consertos, no atendimento de uma assistência técnica de informática (cenário fictício). Consideramos atendentes, técnicos e clientes, sem identificar pessoas reais."),
+      ("limites","4. Limites do estudo (dentro e fora)","O que será estudado? O que ficará fora?",
+       "Dentro: como as informações sobre o andamento dos consertos são registradas, atualizadas e consultadas no atendimento. Fora: financeiro, controle de estoque, compras, emissão fiscal e diagnóstico técnico dos equipamentos."),
+      ("escolha","5. Motivo da escolha","Relacione curso, necessidade, acesso e tamanho; indique dúvidas.",
+       "O tema se relaciona à organização e consulta de informações, conhecimentos de DS. Responde à dificuldade do cenário e tem um recorte menor que a gestão completa de uma assistência. A equipe ainda precisaria confirmar acesso autorizado e recursos para uma investigação real, com orientação do professor."),
+      ("tema-final","6. Tema delimitado provisório","Escreva em uma frase: o que será estudado e em qual contexto.",
+       "Organização e consulta das informações sobre o andamento de consertos no atendimento de uma assistência técnica de informática.")
     ]
   }
 }
@@ -100,5 +120,7 @@ def create(n,stage,filled):
         c.drawRightString(W-M,24,f"{p}/{total}")
         c.showPage()
     c.save()
-for n,stage in STAGES.items():
-    for filled in (False,True): create(n,stage,filled)
+if __name__ == "__main__":
+    requested = [int(arg) for arg in sys.argv[1:]] or STAGES.keys()
+    for n in requested:
+        for filled in (False,True): create(n,STAGES[n],filled)
