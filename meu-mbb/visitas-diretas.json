@@ -2917,7 +2917,7 @@
   "pages/tcc/index.html": {
     "conteudo_id": "tcc-inicio",
     "titulo": "TCC — Da ideia à solução tecnológica",
-    "versao_conteudo": 3,
+    "versao_conteudo": 4,
     "localizacao_atual": "pages/tcc/index.html",
     "ancoras": [
       ":~:text=O%20trabalho%20tem%20duas%20partes%20que%20caminham%20juntas",
@@ -2933,7 +2933,7 @@
   "pages/tcc/01-por-onde-comecar.html": {
     "conteudo_id": "tcc-01",
     "titulo": "TCC — Etapa 1: O que é um TCC e por onde começar?",
-    "versao_conteudo": 2,
+    "versao_conteudo": 3,
     "localizacao_atual": "pages/tcc/01-por-onde-comecar.html",
     "ancoras": [
       ":~:text=Antes%20de%20escolher%20a%20tecnologia",
@@ -2959,7 +2959,7 @@
   "pages/tcc/02-encontrando-problema-real.html": {
     "conteudo_id": "tcc-02",
     "titulo": "TCC — Etapa 2: Encontrando um problema real",
-    "versao_conteudo": 1,
+    "versao_conteudo": 2,
     "localizacao_atual": "pages/tcc/02-encontrando-problema-real.html",
     "ancoras": [
       ":~:text=Ter%20uma%20ideia%20de%20aplicativo%20n%C3%A3o%20%C3%A9%20o%20mesmo%20que%20encontrar%20um%20problema",
@@ -2970,6 +2970,7 @@
       "sintomas-causas",
       ":~:text=O%20que%20sabemos%20e%20o%20que%20precisamos%20descobrir",
       "cenario-profissional",
+      ":~:text=O%20setor%20tamb%C3%A9m%20muda%20com%20o%20tempo",
       "observar-sem-inventar",
       ":~:text=Cuidado%20durante%20a%20investiga%C3%A7%C3%A3o",
       "escrever-problema",
@@ -2989,7 +2990,7 @@
   "pages/tcc/03-escolhendo-delimitando-tema.html": {
     "conteudo_id": "tcc-03",
     "titulo": "TCC — Etapa 3: Escolhendo e delimitando o tema",
-    "versao_conteudo": 1,
+    "versao_conteudo": 2,
     "localizacao_atual": "pages/tcc/03-escolhendo-delimitando-tema.html",
     "ancoras": [
       ":~:text=Por%20que%20precisamos%20escolher%20um%20foco%3F",
@@ -3011,6 +3012,33 @@
       ":~:text=O%20que%20deve%20constar%20no%20documento",
       ":~:text=Como%20fazer%20e%20entregar",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20aprender%20a%20pesquisar"
+    ]
+  },
+  "pages/tcc/04-aprendendo-a-pesquisar.html": {
+    "conteudo_id": "tcc-04",
+    "titulo": "TCC — Etapa 4: Aprendendo a pesquisar",
+    "versao_conteudo": 1,
+    "localizacao_atual": "pages/tcc/04-aprendendo-a-pesquisar.html",
+    "ancoras": [
+      ":~:text=O%20que%20precisamos%20descobrir%20antes%20de%20come%C3%A7ar%20a%20construir%3F",
+      "tipos-pesquisa",
+      ":~:text=Pesquisa%20bibliogr%C3%A1fica",
+      ":~:text=Pesquisa%20documental",
+      ":~:text=E%20a%20pesquisa%20emp%C3%ADrica%3F",
+      "buscar-fontes",
+      "avaliar-fontes",
+      "fichamento",
+      "exemplo-fontes",
+      ":~:text=Fonte%20bibliogr%C3%A1fica%3A%20um%20livro%20de%20banco%20de%20dados",
+      ":~:text=Fonte%20documental%3A%20um%20procedimento%20publicado%20de%20reparo",
+      ":~:text=Passando%20do%20fichamento%20para%20a%20escrita%20acad%C3%AAmica",
+      ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20procure%20e%20registre%20duas%20fontes%20reais",
+      ":~:text=Checkpoint%20%E2%80%94%20Uma%20fonte%20j%C3%A1%20comprova%20o%20problema%3F",
+      ":~:text=Antes%20de%20avan%C3%A7ar",
+      "entrega-documento",
+      ":~:text=O%20que%20deve%20constar%20no%20documento",
+      ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Pr%C3%B3xima%20necessidade%3A%20investigar%20a%20realidade"
     ]
   }
 }
