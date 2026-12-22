@@ -82,6 +82,16 @@
     ["treino-objetivos", "7. Exercício didático - reescrita"],
     ["revisao-objetivos", "8. Revisão e próximos passos"]
   ]);
+  configurarRegistro('caderno-justificativa','justificativa-status',9,'Justificativa (rascunho para revisão)',[
+    ["foco-justificativa", "1. Pergunta central e objetivo geral"],
+    ["base-justificativa", "2. Evidências que sustentam a relevância"],
+    ["relevancia-justificativa", "3. Por que estudar o problema e para quem?"],
+    ["contribuicao-justificativa", "4. Contribuições esperadas do trabalho"],
+    ["recorte-justificativa", "5. Por que este recorte e não outro?"],
+    ["limites-justificativa", "6. Condições, limites e o que falta comprovar"],
+    ["treino-justificativa", "7. Exercício didático - reescrita"],
+    ["texto-justificativa", "8. Texto preliminar da justificativa"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -133,4 +143,7 @@
   configurarCheckpoint('conferir-objetivos','feedback-objetivos','checkpoint-objetivos','b',
     'Correto. O objetivo indica a finalidade do trabalho e prevê desenvolvimento e avaliação, sem escolher a tecnologia ou garantir melhoria.',
     'Reveja: uma lista de funções ou uma promessa de 100% não define um objetivo investigável. Procure a finalidade delimitada, que possa ser avaliada.');
+  configurarCheckpoint('conferir-justificativa','feedback-justificativa','checkpoint-justificativa','c',
+    'Correto. A frase apresenta o motivo, as pessoas envolvidas e uma contribuição possível, separando a simulação de uma comprovação real.',
+    'Reveja: interesse pessoal e promessa de sucesso não bastam. Procure uma justificativa baseada na situação e nos dados, com contribuição a avaliar.');
 })();

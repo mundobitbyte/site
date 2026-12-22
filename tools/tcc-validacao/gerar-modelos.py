@@ -184,6 +184,21 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
       ("treino-objetivos", "7. Exercício didático - reescrita", "Corrija as duas frases do exercício da biblioteca e explique o que mudou.", "Biblioteca (treino, separado do TCC da Conecta). A: Identificar como os registros de empréstimos são organizados e consultados. B: Comparar a localização correta dos registros e o número de fontes buscadas antes e depois da alteração, em tarefas equivalentes. A primeira frase ficou clara e investigável, sem escolher aplicativo; a segunda não promete eficiência de 100%, mas prevê uma comparação."),
       ("revisao-objetivos", "8. Revisão e próximos passos", "Registre o ajuste que fez, ou por que manteve os objetivos, e o que falta confirmar.", "Retirei do rascunho a ideia de criar um aplicativo com todas as funções. O objetivo geral responde à mesma pergunta do Registro 6, e os cinco objetivos específicos articulam pesquisa, comparação, seleção, produto e avaliação. H1 e H2 continuam provisórias. Ainda precisamos confirmar recursos, acesso e prazo. A Etapa 9 justificará a relevância do trabalho; a Etapa 10 avaliará a viabilidade. Caso a investigação mude o problema, revisaremos os Registros 6, 7 e 8."),
     ]
+  },
+  9: {
+    "title": "Justificando o projeto",
+    "deliverable": "Registro de justificativa do TCC",
+    "team": "Equipe exemplo - 3º DS (simulação)",
+    "fields": [
+      ("foco-justificativa", "1. Pergunta central e objetivo geral", "Transcreva a pergunta do Registro 6 e o objetivo geral do Registro 8.", "Pergunta: Como facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada?\nObjetivo geral: Desenvolver e avaliar uma solução tecnológica para facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada."),
+      ("base-justificativa", "2. Evidências que sustentam a relevância", "Identifique fontes, dados, o que mostram e seus limites (Registros 4 a 6).", "Registro 4: Marins e Guarienti (2019), Unidade 1, introdução, explicam registros; o guia da Samsung, seção Acompanhar o status do reparo, mostra um procedimento externo. Registro 5: simulação de cinco consultas; E02, E03 e E05 envolveram mais de uma fonte; quatro localizaram a informação e E04 não localizou. Não houve coleta real. Não comprovam causa, desatualização nem eficácia; tempo não medido."),
+      ("relevancia-justificativa", "3. Por que estudar o problema e para quem?", "Relacione a necessidade ao contexto e às pessoas, sem generalizar.", "O atendimento depende de informações de andamento localizáveis e atualizadas. Vale investigar se a organização e a atualização podem facilitar a consulta. Beneficiários diretos potenciais: atendentes e responsáveis pela atualização. Beneficiários indiretos potenciais: clientes que recebem informações do atendimento. Nenhum benefício foi comprovado."),
+      ("contribuicao-justificativa", "4. Contribuições esperadas do trabalho", "Explique a contribuição prática, da pesquisa e da formação técnica.", "Pesquisa: compreender como os registros são consultados e atualizados e comparar alternativas. Prática: orientar o desenvolvimento de um produto ou protótipo funcional para a consulta e avaliar acertos e fontes buscadas, conforme os Registros 7 e 8. Formação: aplicar pesquisa, requisitos, desenvolvimento e testes à realidade de uma atividade profissional. Não se promete reduzir tempo ou resolver todos os problemas."),
+      ("recorte-justificativa", "5. Por que este recorte e não outro?", "Explique por que o estudo se limita a essa necessidade e como considera alternativas.", "Escolhemos estudar a consulta ao andamento dos consertos no atendimento porque as ocorrências simuladas indicam pontos de investigação nessa atividade. Estoque, pagamentos e diagnóstico técnico não fazem parte do recorte. H1 (reunir informações) e H2 (rotina de atualização) serão consideradas sem escolher previamente tecnologia. A escolha final dependerá da investigação e da análise de viabilidade."),
+      ("limites-justificativa", "6. Condições, limites e o que falta comprovar", "Separe os benefícios esperados do que ainda precisa ser testado ou confirmado.", "Confirmar acesso autorizado aos registros, dados de teste, tempo, equipe, equipamentos e custos. Os indicadores previstos são acertos em relação à referência atualizada e número de fontes buscadas; para H2, a correspondência do status à referência. Não há teste real de produto. A Etapa 10 avaliará a viabilidade; a justificativa não comprova que a solução funciona."),
+      ("treino-justificativa", "7. Exercício didático - reescrita", "Reescreva a justificativa da biblioteca e explique por que a nova versão é adequada.", "Treino fictício (biblioteca): na simulação, duas de quatro consultas recorreram à ficha e ao caderno. Vale investigar a organização dos registros para apoiar os responsáveis pela consulta e, indiretamente, os estudantes. Uma solução poderá facilitar a localização, mas a melhoria deverá ser avaliada. A versão identifica a situação, o dado ilustrativo, quem pode se beneficiar e a contribuição esperada, sem afirmar que a tecnologia resolve tudo."),
+      ("texto-justificativa", "8. Texto preliminar da justificativa", "Reúna os itens 2 a 6 em um texto coerente, com fontes, relevância, contribuição e limites.", "No cenário fictício da assistência técnica Conecta, a consulta ao andamento de consertos exige informações que sejam localizáveis e atualizadas. Na simulação do Registro 5, três das cinco consultas envolveram mais de uma fonte e uma não localizou a informação solicitada. Esses dados ilustram uma necessidade a investigar, mas não demonstram a causa das dificuldades nem representam uma empresa real. Marins e Guarienti (2019), estudados no Registro 4, ajudam a compreender a organização de dados em registros; o guia da Samsung apresenta um exemplo externo de acompanhamento de reparos.\n\nJustifica-se, portanto, investigar alternativas de organização e atualização das informações e desenvolver e avaliar uma solução voltada aos atendentes e aos responsáveis pela atualização, com possível benefício indireto aos clientes. O estudo se limita à consulta do andamento, sem abranger estoque, pagamentos ou diagnóstico técnico. A tecnologia será escolhida após comparar alternativas e analisar a viabilidade. O trabalho pode contribuir para compreender o fluxo de consulta, orientar o desenvolvimento de um produto e verificar a localização correta do status e o número de fontes consultadas. Para a formação em Desenvolvimento de Sistemas, permite aplicar pesquisa, levantamento de requisitos, desenvolvimento e testes a uma necessidade delimitada. A contribuição será avaliada, não presumida; o acesso autorizado, os recursos e a viabilidade ainda precisam ser verificados."),
+    ]
   }
 }
 W,H=A4
@@ -205,9 +220,12 @@ def text_lines(c,txt,x,y,font='Helvetica',size=10.5,maxw=CW,leading=14):
     for line in wrap(txt,font,size,maxw):
         c.drawString(x,y,line); y-=leading
     return y
-def answer_lines(c,txt,x,y,size=11,maxw=CW,leading=15):
+def answer_lines(c,txt,x,y,size=11,maxw=CW,leading=15,paragraph_gap=0):
     # Referências em linhas próprias: URL inteira, legível e clicável no PDF.
     for paragraph in txt.split("\n"):
+        if not paragraph.strip():
+            y-=paragraph_gap
+            continue
         if paragraph.startswith("https://"):
             link_size=min(size,(maxw-1)/stringWidth(paragraph,'Helvetica',1))
             if link_size<9: raise RuntimeError("URL extensa demais para leitura")
@@ -229,6 +247,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 9:
+        groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:]]
     elif n == 8:
         groups = [stage["fields"][:3],stage["fields"][3:5],stage["fields"][5:]]
     elif n in (6, 7):
@@ -264,6 +284,9 @@ def create(n,stage,filled):
         if n==8:
             intro = ("CASO FICTÍCIO: objetivos e evidências previstas, sem coleta real nem resultado de produto."
                      if filled else "Use os Registros 6 e 7. Se faltar espaço, acrescente páginas em um editor de texto. Salve em PDF.")
+        if n==9:
+            intro = ("CASO FICTÍCIO: razões e contribuições esperadas, sem coleta real nem resultados comprovados."
+                     if filled else "Use os Registros 4 a 8. Se faltar espaço, acrescente páginas em um editor de texto. Salve em PDF.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -290,11 +313,15 @@ def create(n,stage,filled):
                 height={"pergunta-objetivos":92,"base-objetivos":145,"geral-objetivos":115,
                         "especificos-objetivos":225,"evidencias-objetivos":225,
                         "limites-objetivos":135,"treino-objetivos":145,"revisao-objetivos":150}[key]
+            if n==9:
+                height={"foco-justificativa":125,"base-justificativa":145,"relevancia-justificativa":120,
+                        "contribuicao-justificativa":135,"recorte-justificativa":135,"limites-justificativa":135,
+                        "treino-justificativa":140,"texto-justificativa":365}[key]
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
                 c.setFillColor(PALE); c.setStrokeColor(BORDER); c.roundRect(M,box_y,CW,height,6,fill=1,stroke=1)
-                end=answer_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20)
+                end=answer_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20,paragraph_gap=8 if key=="texto-justificativa" else 0)
                 if n==5 and key=="leitura-campo":
                     # Gráfico com escala comum de cinco consultas e valores exatos.
                     c.setFillColor(INK); c.setFont("Helvetica-Bold",10)
@@ -308,7 +335,7 @@ def create(n,stage,filled):
                     end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key=="dados-campo" else 1500)
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa") else 1500)
             y=box_y-21
         c.setStrokeColor(BORDER); c.line(M,39,W-M,39)
         c.setFont('Helvetica',9); c.setFillColor(MUTED); c.drawString(M,24,"Caderno do TCC - Professor Ronaldo Lavestein | Mundo bit Byte")

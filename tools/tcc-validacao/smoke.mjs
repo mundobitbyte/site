@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04','05','06','07','08']) {
+    for (const stage of ['01','02','03','04','05','06','07','08','09']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -238,6 +238,28 @@ try {
           for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-objetivos','#objetivos-status',[/REGISTRO 8/,/Desenvolver e avaliar uma solução tecnológica/,/produto e testes/,/Retirei a escolha antecipada/]);
+      } else if (stage==='08') {
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-09');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 9: '+width);
+        assert.equal(await page.$eval('#justificativa-pratica ~ .tcc-example',n=>n.open),false);
+        await clicar('#justificativa-pratica ~ .tcc-example summary');
+        assert.equal(await page.$eval('#justificativa-pratica ~ .tcc-example',n=>n.open),true);
+        await clicar('#conferir-justificativa');
+        assert.match(await page.$eval('#feedback-justificativa',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-justificativa"][value="a"]');
+        await clicar('#conferir-justificativa');
+        assert.equal(await page.$eval('#feedback-justificativa',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-justificativa"][value="c"]');
+        await clicar('#conferir-justificativa');
+        assert.equal(await page.$eval('#feedback-justificativa',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'foco-justificativa':'Pergunta e objetivo de avaliar consulta','base-justificativa':'Dados identificáveis; sem generalizar','relevancia-justificativa':'Responsáveis pela consulta e estudantes','contribuicao-justificativa':'Compreender os registros e avaliar o produto','recorte-justificativa':'Consulta aos empréstimos; fora compras','limites-justificativa':'Acesso autorizado a confirmar','treino-justificativa':'Treino fictício; não prometer sucesso','texto-justificativa':'Justifica-se investigar a consulta com evidências e avaliar uma solução.'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-justificativa','#justificativa-status',[/REGISTRO 9/,/Responsáveis pela consulta/,/avaliar o produto/,/Justifica-se investigar/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -253,6 +275,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/06-formulando-o-problema.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/07-construindo-hipoteses.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/08-definindo-objetivos.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/09-justificando-projeto.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }
