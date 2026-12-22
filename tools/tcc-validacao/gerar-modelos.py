@@ -74,21 +74,21 @@ STAGES = {
       ("busca-pesquisa","2. Palavras-chave e locais de busca","Indique os termos e onde procurou.",
        "Registros banco de dados; ordem de serviço acompanhamento reparo. Buscamos material bibliográfico no eduCAPES e documentação pública de serviços em portal de suporte técnico."),
       ("criterios-pesquisa","3. Critérios de seleção","Avalie autoria, pertinência, fundamentação, data e finalidade.",
-       "Escolhemos um livro didático identificado com autoras e universidade, útil para compreender registros, e um documento institucional da Microsoft sobre ordens de reparo, publicado pelo próprio serviço. O livro é de 2019; não identificamos a data de publicação do documento online. Nenhum comprova a situação da Conecta."),
+       "Escolhemos um livro didático identificado com autoras e universidade, útil para compreender registros, e um guia da Samsung sobre acompanhamento de reparos, publicado pelo próprio serviço. O livro é de 2019; o guia foi atualizado em 01/09/2026. Nenhum comprova a situação da Conecta."),
       ("bib-ref","4. Fonte bibliográfica - identificação e trecho lido","Autor, título, ano, publicação/endereço, página/seção e consulta online.",
-       "MARINS, Joyce Aline de Oliveira; GUARIENTI, Gracyeli Santos Souza. Introdução a Banco de Dados. UFMT, 2019. Unidade 1, seção 1 (Introdução). Disponível em: https://educapes.capes.gov.br/handle/capes/564494. Consulta: 22/12/2026."),
+       "MARINS, Joyce Aline de Oliveira; GUARIENTI, Gracyeli Santos Souza. Introdução a Banco de Dados. UFMT, 2019. Unidade 1, seção 1 (Introdução). Disponível em:\nhttps://educapes.capes.gov.br/handle/capes/564494\nConsulta: 22/12/2026."),
       ("bib-sintese","5. Fonte bibliográfica - síntese","Explique com suas palavras a ideia compreendida.",
        "O texto distingue os dados individuais das informações interpretadas e explica que um registro reúne diferentes itens de dados relacionados a algo. Isso ajuda a entender como agrupar as informações necessárias ao acompanhamento de um serviço."),
       ("bib-limite","6. Fonte bibliográfica - utilidade e limites","Como ajuda o tema? O que não permite afirmar?",
        "Ajuda a identificar quais informações poderiam compor um registro de conserto. A fonte não informa como a assistência Conecta trabalha, quais campos são necessários nem qual ferramenta deve ser usada."),
       ("doc-ref","7. Fonte documental - identificação e trecho lido","Instituição, título, data, endereço/origem, seção e consulta.",
-       "MICROSOFT. Opções de envio e reparo para ordens de serviço. Sem data identificada. Seções sobre consulta e significado dos status de pedidos. Disponível em: https://support.microsoft.com/pt-br/surface/shipping-and-repair-options-for-service-orders\nConsulta: 22/12/2026."),
+       "SAMSUNG. Como usar Garantia e cuidados em seus dispositivos Samsung Galaxy. Atualizado em 01/09/2026. Seção Acompanhar o status do reparo. Disponível em:\nhttps://www.samsung.com/br/support/mobile-devices/use-warranty-and-care-on-samsung-galaxy-devices/\nConsulta: 22/12/2026."),
       ("doc-sintese","8. Fonte documental - síntese","Explique o que o documento mostra, com suas palavras.",
-       "O suporte descreve como consultar uma ordem de serviço ativa e apresenta diferentes situações do pedido, como a chegada do equipamento, a inspeção e a devolução. As situações servem para comunicar o andamento ao cliente."),
+       "O guia explica como acompanhar um conserto pelo dispositivo e mostra as mudanças de situação no reparo por envio: da solicitação à atribuição de um técnico, à execução e ao envio do aparelho reparado."),
       ("doc-limite","9. Fonte documental - utilidade e limites","Como ajuda? O que não pode ser generalizado?",
-       "Oferece um exemplo de procedimento de atendimento e comunicação de etapas. Refere-se ao serviço da Microsoft, não a todas as assistências técnicas. Não demonstra que o mesmo fluxo seja adequado à Conecta."),
+       "Oferece um exemplo de procedimento de atendimento e comunicação de etapas. Refere-se ao serviço da Samsung, com recursos que variam por país; não descreve todas as assistências técnicas. Não demonstra que o mesmo fluxo seja adequado à Conecta."),
       ("sintese-pesquisa","10. Síntese inicial e o que investigar","Relacione fontes e tema, atribua as ideias e indique o próximo passo.",
-       "Marins e Guarienti (2019) ajudam a entender a composição de um registro. A documentação pública da Microsoft mostra uma forma de comunicar etapas de um reparo. Precisamos investigar quais informações as pessoas consultam, quando são atualizadas e como o andamento é informado na realidade da equipe.")
+       "Marins e Guarienti (2019) ajudam a entender a composição de um registro. A documentação pública da Samsung (2026) mostra uma forma de comunicar etapas de um reparo. Precisamos investigar quais informações as pessoas consultam, quando são atualizadas e como o andamento é informado na realidade da equipe.")
     ]
   }
 }
@@ -110,6 +110,23 @@ def text_lines(c,txt,x,y,font='Helvetica',size=10.5,maxw=CW,leading=14):
     c.setFillColor(INK); c.setFont(font,size)
     for line in wrap(txt,font,size,maxw):
         c.drawString(x,y,line); y-=leading
+    return y
+def answer_lines(c,txt,x,y,size=11,maxw=CW,leading=15):
+    # Referências em linhas próprias: URL inteira, legível e clicável no PDF.
+    for paragraph in txt.split("\n"):
+        if paragraph.startswith("https://"):
+            link_size=min(size,(maxw-1)/stringWidth(paragraph,'Helvetica',1))
+            if link_size<9: raise RuntimeError("URL extensa demais para leitura")
+            c.saveState()
+            c.setFont('Helvetica',link_size); c.setFillColor(BLUE)
+            c.drawString(x,y,paragraph)
+            width=stringWidth(paragraph,'Helvetica',link_size)
+            c.setStrokeColor(BLUE); c.setLineWidth(.5); c.line(x,y-1,x+width,y-1)
+            c.linkURL(paragraph,(x,y-3,x+width,y+link_size),relative=0)
+            c.restoreState()
+            y-=leading
+        else:
+            y=text_lines(c,paragraph,x,y,size=size,maxw=maxw,leading=leading)
     return y
 def create(n,stage,filled):
     fname=f"etapa-{n:02d}-"+("exemplo-preenchido" if filled else "modelo")+".pdf"
@@ -146,7 +163,7 @@ def create(n,stage,filled):
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
                 c.setFillColor(PALE); c.setStrokeColor(BORDER); c.roundRect(M,box_y,CW,height,6,fill=1,stroke=1)
-                end=text_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20)
+                end=answer_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20)
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
                 c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=1500)

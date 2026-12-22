@@ -123,7 +123,7 @@ try {
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 4: '+width);
         const sources=await page.$$eval('#exemplo-fontes ~ .card a',n=>n.map(a=>a.href));
         assert.ok(sources.some(url=>url.includes('educapes.capes.gov.br/bitstream/')));
-        assert.ok(sources.some(url=>url.includes('support.microsoft.com/pt-br/surface/')));
+        assert.ok(sources.includes('https://www.samsung.com/br/support/mobile-devices/use-warranty-and-care-on-samsung-galaxy-devices/'));
         await clicar('#conferir-pesquisa');
         assert.match(await page.$eval('#feedback-pesquisa',n=>n.textContent),/Escolha/);
         await clicar('input[name="checkpoint-pesquisa"][value="a"]');
