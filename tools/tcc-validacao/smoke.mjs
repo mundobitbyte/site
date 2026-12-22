@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04','05']) {
+    for (const stage of ['01','02','03','04','05','06']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -79,7 +79,7 @@ try {
         assert.equal(Buffer.from(await res.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
         const href=await page.$eval('#entregavel', (n,url)=>Array.from(n.querySelectorAll('a[download]')).map(a=>a.href).find(href=>new URL(href).pathname===new URL(url).pathname),url);
         assert.ok(href,url);
-        if(stage==='05'||(stage==='04'&&type==='exemplo-preenchido')) assert.ok(new URL(href).searchParams.has('v'),'Link revisado deve ter versão');
+        if(['05','06'].includes(stage)||(stage==='04'&&type==='exemplo-preenchido')) assert.ok(new URL(href).searchParams.has('v'),'Link revisado deve ter versão');
         const linked=await fetch(href);assert.ok(linked.ok);
         assert.equal(Buffer.from(await linked.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
       }
@@ -162,6 +162,25 @@ try {
           for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-campo','#campo-status',[/REGISTRO 5/,/Código, fonte e resultado/,/E01: ficha, sim/,/Não generalizar/]);
+      } else if (stage==='05') {
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-06');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 6: '+width);
+        await clicar('#conferir-questao');
+        assert.match(await page.$eval('#feedback-questao',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-questao"][value="a"]');
+        await clicar('#conferir-questao');
+        assert.equal(await page.$eval('#feedback-questao',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-questao"][value="b"]');
+        await clicar('#conferir-questao');
+        assert.equal(await page.$eval('#feedback-questao',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'tema-questao':'Consulta de empréstimos','evidencias-questao':'Cinco registros; não generalizar','duvida-questao':'Onde estão os registros?','recorte-questao':'Biblioteca da escola','rascunho-questao':'Retirar escolha antecipada do aplicativo','central-questao':'Como facilitar a consulta de empréstimos?','viabilidade-questao':'Comparar buscas corretas','paragrafo-questao':'Contexto, evidência limitada e pergunta central.'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-questao','#questao-status',[/REGISTRO 6/,/Como facilitar a consulta de empréstimos/,/Comparar buscas corretas/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -174,6 +193,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/03-escolhendo-delimitando-tema.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/04-aprendendo-a-pesquisar.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/05-investigando-a-realidade.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/06-formulando-o-problema.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }

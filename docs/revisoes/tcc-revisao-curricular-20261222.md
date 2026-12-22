@@ -12,17 +12,19 @@ A carga total indicada para o componente é 120 horas-aula. A divisão das ativi
 4. Consultar fontes bibliográficas e documentais, avaliá-las e fichá-las (registro de pesquisa e fichamento). Material real consultado, caso fictício identificado; nenhuma coleta empírica simulada é apresentada como verdadeira.
 5. Planejar e realizar investigação empírica com orientação docente. A investigação exploratória ajuda a refinar o problema; retomar a coleta após sua formulação se necessário. Antes de qualquer coleta, definir questão inicial, instrumento, participantes/amostra e autorizações.
 
+6. Formular o problema de pesquisa a partir do tema, das fontes e dos dados exploratórios, com pergunta investigável, recorte e critérios iniciais de avaliação (registro de problematização).
+
 Todos os registros são rascunhos de trabalho e não capítulos finais. Cada etapa inclui um modelo em branco em PDF preenchível e um exemplo completo para comparação após a produção independente. A revisão dos registros é parte da aprendizagem.
 
 ## Matriz de acompanhamento
 
 | Plano de Curso | Onde desenvolver | Estado nesta revisão |
 |---|---|---|
-| 1º semestre, C1 / H1.1: demandas e situações-problema; contexto profissional, características regionais, avanços, ciclo, tendências e lacunas | 1–3; aprofundar fontes e verificação nas 4–5 | Introduzido, evidências a coletar |
+| 1º semestre, C1 / H1.1: demandas e situações-problema; contexto profissional, características regionais, avanços, ciclo, tendências e lacunas | 1–3; aprofundar fontes e verificação nas 4–6 | Problematização orientada na 6; evidências reais a coletar pelas equipes |
 | C1 / H1.2: identificar fontes; técnicas de pesquisa indireta, documental e bibliográfica; fichamento | 4, retomada na 12 | Prática orientada na 4 |
 | C1 / H1.3–1.5: instrumentos, amostra criteriosa e aplicação de pesquisa de campo; documentação direta, laboratório, observação, entrevistas, questionários, formulários | 5–6; consolidar procedimentos na 13 | Conteúdo e prática orientada na 5; coleta real depende da equipe |
-| C2 / H2.1–2.2: registro das etapas e dados em textos, planilhas, gráficos e esquemas | Caderno 1–5; dados na 5–6 e análise na 17 | Registro e primeira organização orientados na 5; aprofundar gráficos e análise |
-| C2: proposição de soluções com viabilidade técnica e econômica; problematização, hipóteses, objetivos e justificativa | 6–10 | Previsto |
+| C2 / H2.1–2.2: registro das etapas e dados em textos, planilhas, gráficos e esquemas | Caderno 1–6; dados na 5–6 e análise na 17 | Registro e primeira organização orientados na 5; síntese fundamentada na 6; aprofundar gráficos e análise |
+| C2: proposição de soluções com viabilidade técnica e econômica; problematização, hipóteses, objetivos e justificativa | 6–10 | Problematização na 6; demais bases e viabilidade técnica/econômica previstas |
 | C3 / H3.1: normas, regulamentos, gestão ambiental e segurança do trabalho | 10; retomar no produto | Previsto |
 | C4 / H4.1–4.2: projeto de software, empreendedorismo, modelo de negócios, ferramentas como Canvas; cronograma | 11; iniciar cronograma simples antes da coleta; retomar no desenvolvimento | Previsto |
 | 2º semestre C1 / H1.1–1.2: consultar fontes técnicas, comunicar por escrito e oralmente; referencial teórico e definições técnicas | 12–13, 18–19 | Previsto |
@@ -44,3 +46,12 @@ Conferência do Plano nº 612, versão provisória atualizada em 09/02/2024, com
 - H2.1 e H2.2: registro das etapas e primeira organização/leitura dos dados (itens 4, 7–10), introduzindo listas, tabelas, contagens e temas recorrentes; análise aprofundada e gráficos serão desenvolvidos posteriormente.
 - Bases: documentação direta, campo e laboratório, observação, entrevista, questionário, formulários; retomada da questão inicial e do fichamento. A etapa seguinte deverá formular o problema a partir das evidências, sem obrigar que os primeiros dados confirmem a ideia inicial.
 - Implementação didática não equivale à comprovação de competência da turma; a coleta real e o feedback docente ainda são necessários.
+
+
+## Revisão de aderência — Etapa 6
+
+- Plano nº 612, III.14, p. 168: base tecnológica problematização, anterior a hipóteses, objetivos e justificativa. A pergunta conecta a investigação ao planejamento de soluções (C2), sem antecipar produto ou declarar viabilidade técnica/econômica.
+- H1.1: distinguir situação-problema, tema e pergunta de pesquisa; delimitar atividade, contexto e pessoas; revisar a pergunta após a leitura dos dados.
+- H2.1–2.2: organizar a síntese com evidências e limites em registro escrito; elaborar o primeiro parágrafo de problematização com a própria pergunta.
+- Coerência do exemplo: mantém as cinco consultas simuladas do Registro 5 (três em mais de uma fonte, quatro informações localizadas, uma não localizada). Não generaliza nem inventa tempo, causas ou coleta real. Permite retorno à investigação se a evidência for insuficiente.
+- O modelo e exemplo contêm os mesmos oito campos e identificação da equipe; material intermediário, não capítulo definitivo em ABNT. A futura etapa de hipóteses dependerá da pergunta central validada pelo professor.
