@@ -66,6 +66,21 @@
     ['rascunho-questao','5. Rascunho da pergunta e revisão'],['central-questao','6. Problema de pesquisa — pergunta central'],
     ['viabilidade-questao','7. Como investigar e avaliar a resposta'],['paragrafo-questao','8. Parágrafo de problematização']
   ]);
+  // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
+  for (const review of document.querySelectorAll('.tcc-autoreview')) {
+    const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
+    const feedback=review.querySelector('.tcc-review-status');
+    if (!feedback || !checks.length) continue;
+    const atualizar=()=>{
+      const checked=checks.filter(c=>c.checked).length;
+      feedback.dataset.result=checked===checks.length?'complete':'pending';
+      feedback.textContent=checked+' de '+checks.length+' critérios marcados. '+(checked===checks.length
+        ?'Se cada marca está sustentada no seu PDF, guarde a versão revisada e prepare o próximo passo. A avaliação docente continua necessária.'
+        :'Use as orientações de retorno para revisar os critérios ainda não demonstrados.');
+    };
+    checks.forEach(c=>c.addEventListener('change',atualizar));
+    atualizar();
+  }
   function configurarCheckpoint(botaoId,feedbackId,nome,correta,positivo,negativo) {
     const check=document.getElementById(botaoId);
     if(!check) return;

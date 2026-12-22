@@ -55,3 +55,16 @@ Conferência do Plano nº 612, versão provisória atualizada em 09/02/2024, com
 - H2.1–2.2: organizar a síntese com evidências e limites em registro escrito; elaborar o primeiro parágrafo de problematização com a própria pergunta.
 - Coerência do exemplo: mantém as cinco consultas simuladas do Registro 5 (três em mais de uma fonte, quatro informações localizadas, uma não localizada). Não generaliza nem inventa tempo, causas ou coleta real. Permite retorno à investigação se a evidência for insuficiente.
 - O modelo e exemplo contêm os mesmos oito campos e identificação da equipe; material intermediário, não capítulo definitivo em ABNT. A futura etapa de hipóteses dependerá da pergunta central validada pelo professor.
+
+
+## Revisão circular e espiral — autonomia (etapas 1–6)
+
+- Mantidos os 44 campos do Caderno e a identidade das seis etapas. A revisão não exige refazer PDFs anteriores que satisfizerem os novos critérios; complementar, versionar e preservar o histórico.
+- Entrada explícita (registros anteriores), autoavaliação após o PDF e a comparação do exemplo, três critérios verificáveis por etapa, links para refazer o item ou retornar à etapa correspondente, indicação de como aproveitar cada registro.
+- H1.1 / cenário profissional: as Etapas 2 e 4 pedem registro explícito de setor, região, avanços, ciclo de vida, demandas, tendências e lacunas, com fontes, comparação regional/temporal quando possível e limites honestos. O exemplo não inventa região ou tendência da Conecta. A investigação pode revelar que as primeiras hipóteses eram inadequadas.
+- H1.3–1.5: treino independente com dados fictícios e coleta efetivamente realizada pelo aluno, separado do levantamento aprovado do TCC. Autorização e orientação continuam indispensáveis conforme o contexto.
+- H2.1–2.2: Etapa 5 inclui planilha de exemplo (cinco ocorrências simuladas), tabela-resumo, gráfico de barras com quatro Sim e um Não, e procedimento para produção própria; representação qualitativa por temas/esquema quando gráfico não for adequado. A análise aprofundada fica para o segundo semestre.
+- Etapa 6: trilha verificável da afirmação à fonte/registro e limite; a pergunta só deve avançar quando fundamentada. Se contradita, revisar registros anteriores, não fabricar resultados.
+- PDFs 2, 4, 5 e 6 revisados em pares; os 1 e 3 preservados. O modelo em branco permanece preenchível e o exemplo estático. Links versionados para evitar cache.
+- Autoavaliação não atribui nota, não prova competência nem substitui controle, orientação e avaliação docente, conforme seção 4.8 do Plano nº 612. O objetivo é trabalho independente entre encontros, não dispensa de acompanhamento institucional.
+- Nas etapas seguintes aplicar a estrutura: entrada, explicação, exemplo, procedimento, registro, comparação, autoavaliação, retorno e aproveitamento na documentação/produto. A autonomia real deve ser verificada posteriormente com estudantes, não inferida apenas de testes técnicos.

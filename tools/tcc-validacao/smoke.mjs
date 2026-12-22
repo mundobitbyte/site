@@ -79,12 +79,25 @@ try {
         assert.equal(Buffer.from(await res.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
         const href=await page.$eval('#entregavel', (n,url)=>Array.from(n.querySelectorAll('a[download]')).map(a=>a.href).find(href=>new URL(href).pathname===new URL(url).pathname),url);
         assert.ok(href,url);
-        if(['05','06'].includes(stage)||(stage==='04'&&type==='exemplo-preenchido')) assert.ok(new URL(href).searchParams.has('v'),'Link revisado deve ter versão');
+        if(['02','04','05','06'].includes(stage)) assert.equal(new URL(href).searchParams.get('v'),'2','Link revisado deve ter versão');
         const linked=await fetch(href);assert.ok(linked.ok);
         assert.equal(Buffer.from(await linked.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
       }
       await clicar('#entregavel summary');
       assert.equal(await page.$eval('#entregavel details',n=>n.open),true);
+      assert.equal(await page.$$eval('#autoavaliacao input[type=checkbox]',n=>n.length),3);
+      // O aluno deve conseguir marcar, desfazer e localizar o caminho de retorno sem emitir nota.
+      assert.match(await page.$eval('.tcc-review-status',n=>n.textContent),/0 de 3/);
+      for (const n of [1,2,3]) await clicar('#autoavaliacao input[value="'+n+'"]');
+      assert.equal(await page.$eval('.tcc-review-status',n=>n.dataset.result),'complete');
+      assert.match(await page.$eval('.tcc-review-status',n=>n.textContent),/avaliação docente/);
+      await clicar('#autoavaliacao input[value="2"]');
+      assert.match(await page.$eval('.tcc-review-status',n=>n.textContent),/2 de 3/);
+      // Verifica se os destinos dos retornos existem (inclusive a âncora na página).
+      for(const href of await page.$$eval('#autoavaliacao a',els=>els.map(e=>e.href))){
+        const u=new URL(href);const res=await fetch(u.href);assert.ok(res.ok,href);
+        assert.ok((await res.text()).includes('id="'+decodeURIComponent(u.hash.slice(1))+'"'),href);
+      }
       if(stage==='01'){
         await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
         assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-02');

@@ -190,3 +190,20 @@ test('Etapas 1 a 6 oferecem entregável em PDF e exemplo, com identidade e ânco
   }
   assert.equal(core.progresso(catalogo, {}).total,12);
 });
+
+
+test('Revisão circular do TCC: seis autoavaliações e retornos com âncoras válidas', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = path.join(__dirname,'..','pages','tcc');
+  for (const file of fs.readdirSync(dir).filter(n=>/^0[1-6]-.*\.html$/.test(n))) {
+    const html=fs.readFileSync(path.join(dir,file),'utf8');
+    const section=html.split('id="autoavaliacao"')[1].split('<div class="card next-card">')[0];
+    assert.equal((section.match(/name="revisao"/g)||[]).length,3,file);
+    assert.match(section,/não uma nota ou aprovação docente/);
+    for(const m of section.matchAll(/href="([^"#]+)\#([^"]+)"/g)) {
+      const dest=fs.readFileSync(path.join(dir,m[1]),'utf8');
+      assert.ok(dest.includes('id="'+m[2]+'"'), m[0]);
+    }
+  }
+});
