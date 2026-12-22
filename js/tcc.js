@@ -66,6 +66,12 @@
     ['rascunho-questao','5. Rascunho da pergunta e revisão'],['central-questao','6. Problema de pesquisa — pergunta central'],
     ['viabilidade-questao','7. Como investigar e avaliar a resposta'],['paragrafo-questao','8. Parágrafo de problematização']
   ]);
+  configurarRegistro('caderno-hipoteses','hipoteses-status',7,'Hipóteses (rascunho para revisão)',[
+    ['pergunta-hipotese','1. Pergunta central'],['base-hipotese','2. Evidências e limites'],
+    ['principal-hipotese','3. Hipótese principal (H1)'],['alternativa-hipotese','4. Outra possibilidade (H2 ou explicação alternativa)'],
+    ['prioridade-hipotese','5. Prioridade e motivo'],['verificacao-hipotese','6. Plano inicial de verificação'],
+    ['treino-hipotese','7. Exercício didático — registro separado'],['paragrafo-hipotese','8. Parágrafo de hipóteses']
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -111,4 +117,7 @@
   configurarCheckpoint('conferir-questao','feedback-questao','checkpoint-questao','b',
     'Correto. A pergunta delimita a atividade, permite investigar e avaliar respostas e não escolhe previamente uma tecnologia.',
     'Reveja: não escolha uma solução antes de investigar nem atribua culpa sem evidências. Delimite o que precisa descobrir.');
+  configurarCheckpoint('conferir-hipoteses','feedback-hipoteses','checkpoint-hipoteses','b',
+    'Correto. A hipótese apresenta uma condição e um resultado observável, sem ter sido comprovada e sem escolher antecipadamente a tecnologia.',
+    'Reveja: criar um aplicativo é uma ação; afirmar que tudo já foi resolvido é uma conclusão não demonstrada. Procure a resposta provisória que poderá ser investigada.');
 })();

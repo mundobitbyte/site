@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sétima etapa do TCC: elaboração de hipóteses, alternativas, evidências, indicadores e plano de verificação.">
+<title>Etapa 7 — Construindo hipóteses | Mundo bit Byte</title>
+<link rel="stylesheet" href="../../css/analise-sistemas.css">
+<link rel="stylesheet" href="../../css/tcc.css?v=revisao-autonomia-1">
+</head><body class="tcc" data-stage="7" data-mbb-area="Programação e Desenvolvimento" data-mbb-modulo="TCC" data-mbb-trilha="Planejamento e Desenvolvimento" data-conteudo-id="tcc-07" data-versao-conteudo="1">
+<a class="tcc-skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="course-header">
+<div class="header-left"><a class="portal-link" href="../../index.html">← Mundo bit Byte</a><span class="course-title">TCC</span></div>
+<div class="header-right"><span class="brand">Professor Ronaldo Lavestein</span><button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="courseNav">☰ Etapas</button></div>
+</header>
+<div class="course-shell">
+<nav class="course-nav" id="courseNav" aria-label="Etapas do TCC">
+<div class="nav-project"><strong>Da ideia à solução</strong><span>3º DS · Planejamento e desenvolvimento</span></div>
+<a class="stage-link" href="index.html">Visão geral</a>
+<div class="nav-group-title">1º semestre</div>
+<a class="stage-link" href="01-por-onde-comecar.html"><span class="stage-number">1</span><span>O que é um TCC?</span></a>
+<a class="stage-link" href="02-encontrando-problema-real.html"><span class="stage-number">2</span><span>Encontrando um problema real</span></a>
+<a class="stage-link" href="03-escolhendo-delimitando-tema.html"><span class="stage-number">3</span><span>Escolhendo e delimitando o tema</span></a>
+<a class="stage-link" href="04-aprendendo-a-pesquisar.html"><span class="stage-number">4</span><span>Aprendendo a pesquisar</span></a>
+<a class="stage-link" href="05-investigando-a-realidade.html"><span class="stage-number">5</span><span>Investigando a realidade</span></a>
+<a class="stage-link" href="06-formulando-o-problema.html"><span class="stage-number">6</span><span>Formulando o problema</span></a>
+<a class="stage-link active" aria-current="page" href="07-construindo-hipoteses.html"><span class="stage-number">7</span><span>Construindo hipóteses</span></a>
+<a class="stage-link" href="index.html#planejamento">Ver etapas de planejamento</a>
+<div class="nav-group-title">2º semestre</div>
+<a class="stage-link" href="index.html#desenvolvimento">Ver etapas de desenvolvimento</a>
+</nav>
+<main class="course-main" id="conteudo" tabindex="-1"><div class="content-wrap">
+<section class="hero"><p class="small">Etapa 7 · Planejamento</p><h1>Construindo hipóteses</h1><p>Na etapa anterior você chegou a uma pergunta de pesquisa. Agora, antes de definir os objetivos e escolher o produto, vamos pensar em respostas possíveis e descobrir como verificar se fazem sentido.</p></section>
+<div class="card tcc-start"><p><strong>Antes de começar:</strong> Abra o Registro 6, principalmente os itens 2, 6 e 7 (evidências, pergunta central e critérios de investigação), e tenha os Registros 4 e 5 à mão. Se a pergunta ainda não está clara ou não tem evidências suficientes, <a href="06-formulando-o-problema.html#pergunta-central">retome a Etapa 6</a>.</p></div>
+<article class="chapter">
+<h2 id="hipotese-conceito">Da pergunta a uma resposta provisória</h2>
+<p>Imagine que você precise facilitar a consulta de informações de um atendimento. Há várias maneiras possíveis de fazer isso. Antes de construir um sistema, precisamos explicar o que achamos que pode ajudar e verificar se essa ideia funciona.</p>
+<p>Uma <strong>hipótese</strong> é uma resposta provisória à pergunta de pesquisa, fundamentada no que já sabemos e que pode ser examinada com dados. Ela não é um fato comprovado, uma promessa nem uma resposta que o trabalho é obrigado a confirmar.</p>
+<div class="card context-card"><h3>Retomando a Conecta</h3><p><strong>Pergunta do Registro 6:</strong> Como facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada?</p><p><strong>Hipótese inicial:</strong> Se as informações necessárias forem reunidas em um registro de consulta atualizado, os atendentes poderão localizar corretamente o andamento dos consertos com menos buscas.</p><p>A hipótese propõe uma condição (reunir informações atualizadas) e um resultado esperado (localização correta com menos buscas). Não define ainda a ferramenta, não afirma que o registro será suficiente e não promete melhoria.</p></div>
+<p>Compare: “Criar um aplicativo” é uma ação ou ideia de produto, e não explica o resultado esperado. “O sistema resolveu o problema” seria uma conclusão, que só poderia ser escrita após a investigação e a avaliação. A hipótese fica entre esses dois momentos: <strong>o que pode acontecer, se determinadas condições forem atendidas.</strong></p>
+
+<h2 id="hipotese-evidencias">Passo 1 — Procure razões para a sua ideia</h2>
+<p>Volte ao Registro 4 e leia as fontes que ajudam a compreender o tema. No Registro 5, busque dados ou relatos diretamente ligados à pergunta. Anote a origem e o limite de cada evidência, como aprendeu na Etapa 6.</p>
+<div class="card evidence-card"><h3>O que sabemos no exemplo fictício?</h3><ul><li>No Registro 4, Marins e Guarienti (2019), Unidade 1, introdução, explicam a organização de dados em registros; o guia da Samsung, seção “Acompanhar o status do reparo”, exemplifica um procedimento de acompanhamento externo.</li><li>No Registro 5, apenas uma simulação: três de cinco consultas (E02, E03 e E05) recorreram a mais de uma fonte, quatro localizaram a informação e E04 não localizou.</li><li>Essas fontes e contagens sugerem uma ideia a investigar, mas não comprovam que a dispersão de informações seja a causa, que o status esteja desatualizado ou que reunir registros resolva o problema. O tempo não foi medido.</li></ul></div>
+<p>Use os dados reais do seu estudo: se as evidências não justificam a hipótese, não tente forçá-las. Formule outra hipótese ou planeje complementar a investigação com orientação docente. <a href="04-aprendendo-a-pesquisar.html#entrega-documento">Reveja o fichamento</a> e <a href="05-investigando-a-realidade.html#organizar-dados">os dados da coleta</a>.</p>
+
+<h2 id="hipotese-formulacao">Passo 2 — Escreva a hipótese e considere outra possibilidade</h2>
+<p>Experimente completar esta frase: <strong>Se [condição que pode ser investigada], então [resultado esperado que pode ser observado], no [contexto delimitado].</strong> Você pode usar outra estrutura, desde que a ideia e o resultado sejam claros. Evite “sempre”, “todos”, “perfeito” ou números de melhoria que você não tem como justificar.</p>
+<div class="card practice-card"><h3>Hipótese principal (H1)</h3><p>Se as informações necessárias forem reunidas em um registro de consulta atualizado, os atendentes poderão localizar corretamente o andamento dos consertos com menos buscas.</p><h3>Outra possibilidade (H2)</h3><p>Se houver uma rotina clara de atualização das informações, os atendentes poderão localizar o status atualizado com maior frequência, mesmo sem reunir todos os registros em um só lugar.</p><p>As duas hipóteses são provisórias. Uma trata da organização da consulta, a outra da atualização dos dados. Podem ser complementares; nenhuma está comprovada. A equipe pode rever sua prioridade ou manter mais de uma se houver tempo e condições de investigar.</p></div>
+<p>Não é necessário inventar uma segunda hipótese para todo tipo de estudo. Neste exercício do TCC, considere pelo menos outra explicação ou alternativa e justifique por que investigará primeiro a hipótese escolhida. Em pesquisas exploratórias, a própria investigação pode levar a uma hipótese mais precisa. Se a pergunta mudar, atualize o Registro 6 antes de avançar.</p>
+
+<h2 id="hipotese-teste">Passo 3 — Planeje como verificar sem escolher o produto</h2>
+<p>Uma hipótese útil permite imaginar o que observar se ela estiver adequada e o que poderia contrariá-la. Escolha um <strong>indicador</strong>, isto é, uma informação observável ou medida que ajude a avaliar o resultado. Ele precisa corresponder àquilo que a hipótese diz.</p>
+<div class="card evidence-card"><h3>Plano inicial para H1, na Conecta fictícia</h3><ol><li><strong>Condição a comparar:</strong> consultas em registros separados e consultas em registros reunidos, com as mesmas informações atualizadas.</li><li><strong>Indicadores:</strong> quantidade de consultas em que o status correto é localizado e número de fontes buscadas em cada consulta. O status correto deverá corresponder a um registro de referência autorizado e atualizado.</li><li><strong>Comparação justa:</strong> usar tarefas equivalentes, mesmo conjunto de informações e critérios iguais nas duas condições. As tarefas não podem ficar mais fáceis só porque já foram resolvidas antes; alternar as condições ou usar tarefas equivalentes com códigos diferentes ajuda a reduzir o efeito da aprendizagem.</li><li><strong>Interpretação:</strong> se localizar o status correto pelo menos com a mesma frequência e precisar de menos buscas, a comparação dará apoio à H1 nas condições testadas. Se houver mais respostas erradas ou não houver redução de buscas, a hipótese, como formulada, não receberá esse apoio. Se faltarem registros, a comparação for injusta ou os dados forem insuficientes, o resultado será inconclusivo.</li></ol></div>
+<p>Para H2, comparar registros com e sem uma rotina de atualização, em situações equivalentes, conferindo quantas consultas correspondem à referência atualizada. Ainda não há resultados: são planos para estudar alternativas. O procedimento completo, os recursos necessários e a viabilidade serão construídos nas etapas seguintes. Coleta real requer autorização e orientação do professor.</p>
+
+<h2 id="hipotese-pratica">Passo 4 — Treine a interpretação com um miniexperimento</h2>
+<p>Faça este exercício em papel, em uma planilha ou em um editor de texto. Ele usa <strong>registros fictícios de treinamento</strong> e é independente dos dados simulados E01–E05 da Etapa 5. Não é uma pesquisa da empresa Conecta nem um teste do seu futuro produto.</p>
+<div class="card context-card"><h3>Dados do exercício</h3><p>Referência de conferência: A01 = Em análise; A02 = Aguardando peça; A03 = Concluído.</p><p><strong>Condição A:</strong> ficha contém “A01 — Em análise” e “A02 — Aguardando peça”; mensagens contêm “A03 — Concluído”. Consulte primeiro a ficha e, se necessário, as mensagens.</p><p><strong>Condição B:</strong> uma lista reúne os três status da referência, com as mesmas informações.</p></div>
+<ol><li>Sem consultar a referência durante a busca, encontre o status de cada código em A e B. Anote o status encontrado e quantas fontes abriu (uma ficha, uma lista ou um conjunto de mensagens vale uma fonte por consulta; consultar ficha e mensagens vale duas).</li><li>Depois, compare cada resposta com a referência. Conte os acertos em cada condição e some as fontes consultadas.</li><li>Escreva uma frase dizendo se o resultado do exercício apoia a hipótese neste exemplo e uma frase sobre o que ele não permite afirmar.</li></ol>
+<details class="card evidence-card tcc-example"><summary><strong>Terminei o exercício — conferir a interpretação</strong></summary><p>Se seguir o roteiro, A01 e A02 exigem uma fonte cada em A e A03 exige duas, totalizando quatro fontes; em B, uma fonte por consulta, total de três. Em ambas as condições os três status devem estar corretos. Esse resultado esperado decorre da montagem do exercício, dá apoio à ideia apenas nesse pequeno cenário e não é dado de uma empresa. O aluno deve anotar seus próprios resultados efetivos, inclusive erros. Não permite concluir que algum sistema real será mais rápido, melhor ou viável.</p></details>
+<p>Agora pense no seu TCC: quais condições precisariam ser comparadas? O que você registraria em cada tentativa? Não transfira os números do exercício para a documentação real.</p>
+
+<h2 id="hipotese-escrita">Passo 5 — Escreva e revise um parágrafo</h2>
+<p>Escreva com suas palavras: retome a pergunta central, apresente a hipótese prioritária, explique por que faz sentido estudá-la e diga como pretende verificar. Use linguagem provisória, como “supõe-se”, “poderá” e “será investigado”. Não escreva “comprovou-se” antes de obter evidências.</p>
+<div class="card evidence-card"><h3>Exemplo de escrita — caso fictício</h3><p>Para responder à pergunta sobre como facilitar a consulta a informações atualizadas sobre os consertos, supõe-se que reunir as informações necessárias em um registro atualizado poderá permitir aos atendentes localizar corretamente o andamento com menos buscas. A hipótese se relaciona à simulação do Registro 5, em que três de cinco consultas recorreram a mais de uma fonte, e ao conceito de registro estudado no Registro 4. Será investigada comparando consultas equivalentes, por meio da localização correta do status e do número de fontes buscadas. A rotina de atualização também será considerada, pois os dados simulados não comprovam causas nem resultados reais.</p></div>
+<p>Quando os testes forem realizados, a hipótese poderá receber apoio, ser contrariada, ser reformulada ou ficar inconclusiva. Registre o que realmente acontecer; um resultado diferente do esperado também é aprendizagem.</p>
+</article>
+<section class="chapter" id="atividade">
+<h2>Agora é sua vez: registre as hipóteses do TCC</h2>
+<p>Complete os oito itens. Os itens 1 a 6 e 8 são sobre o tema da sua equipe; o item 7 registra o exercício didático, separado da investigação real. O formulário é um apoio para escrever o rascunho; as informações não ficam salvas.</p>
+<form class="notebook tcc-form" id="caderno-hipoteses">
+<div class="notebook-label">Caderno do TCC · Registro 7</div>
+<label for="pergunta-hipotese">1. Pergunta central</label><textarea id="pergunta-hipotese" rows="3" placeholder="Transcreva a mesma pergunta central do Registro 6." required maxlength="400"></textarea>
+<label for="base-hipotese">2. Evidências e limites</label><textarea id="base-hipotese" rows="5" placeholder="Identifique as fontes/trechos do Registro 4 e os dados do Registro 5. O que já sabemos? O que ainda não foi comprovado?" required maxlength="1200"></textarea>
+<label for="principal-hipotese">3. Hipótese principal (H1)</label><textarea id="principal-hipotese" rows="4" placeholder="Qual condição poderá produzir qual resultado, em qual contexto? Escreva como resposta provisória." required maxlength="800"></textarea>
+<label for="alternativa-hipotese">4. Outra possibilidade (H2 ou explicação alternativa)</label><textarea id="alternativa-hipotese" rows="4" placeholder="O que mais poderia explicar ou ajudar a resolver a dificuldade? Escreva uma possibilidade a investigar." required maxlength="800"></textarea>
+<label for="prioridade-hipotese">5. Prioridade e motivo</label><textarea id="prioridade-hipotese" rows="4" placeholder="Qual hipótese investigará primeiro e por quê? O que precisa ser verificado na alternativa?" required maxlength="900"></textarea>
+<label for="verificacao-hipotese">6. Plano inicial de verificação</label><textarea id="verificacao-hipotese" rows="7" placeholder="Condições ou observações, indicadores e referência, comparação justa, resultados que apoiariam ou contrariariam a hipótese e o que seria inconclusivo." required maxlength="1500"></textarea>
+<label for="treino-hipotese">7. Exercício didático — registro separado</label><textarea id="treino-hipotese" rows="5" placeholder="Registre seus resultados de A e B, acertos, total de fontes consultadas, interpretação e limites. Identifique como treino com dados fictícios." required maxlength="1200"></textarea>
+<label for="paragrafo-hipotese">8. Parágrafo de hipóteses</label><textarea id="paragrafo-hipotese" rows="6" placeholder="Relacione pergunta, hipótese prioritária, fundamento e como pretende verificá-la. Não apresente resultados ainda não obtidos." required maxlength="1500"></textarea>
+<p class="small">O site não envia nem guarda as respostas. Revise com o professor e use o documento da equipe para a entrega em PDF.</p>
+<button class="tcc-button" type="submit">Baixar rascunho editável (.txt)</button><p role="status" id="hipoteses-status" aria-live="polite"></p>
+</form></section>
+<section class="chapter" id="checkpoint">
+<h2>Checkpoint — Qual é uma hipótese investigável?</h2>
+<div class="tcc-quiz"><p>Uma equipe estuda como facilitar a localização de informações de empréstimos na biblioteca escolar. Qual formulação é uma resposta provisória que pode ser verificada?</p>
+<fieldset><legend class="tcc-sr">Escolha a melhor resposta</legend>
+<label><input type="radio" name="checkpoint-hipoteses" value="a"> Desenvolver um aplicativo de biblioteca com muitas funções.</label>
+<label><input type="radio" name="checkpoint-hipoteses" value="b"> Se os empréstimos forem registrados com identificadores padronizados, os responsáveis poderão localizar os registros corretos com menos buscas.</label>
+<label><input type="radio" name="checkpoint-hipoteses" value="c"> A biblioteca já resolveu todos os problemas de empréstimos e ficou 100% eficiente.</label>
+</fieldset><button class="tcc-button tcc-secondary" id="conferir-hipoteses" type="button">Conferir resposta</button><p role="status" id="feedback-hipoteses" aria-live="polite"></p></div>
+<p class="small">Depois de elaborar o PDF e comparar com o exemplo, faça a autoavaliação ao final da etapa.</p>
+</section>
+<section class="chapter" id="entregavel">
+<h2 id="entrega-documento">Entrega da etapa — Registro de hipóteses do TCC</h2>
+<p>Este é um documento intermediário. Ele registra as respostas provisórias que orientarão os objetivos, a escolha e a futura avaliação da solução; não é o TCC final em formato ABNT.</p>
+<h3>O que deve constar no documento</h3>
+<ul><li>Identificação da equipe/turma, pergunta do Registro 6 e evidências com limites.</li><li>Hipótese principal, outra possibilidade, escolha da prioridade e motivo.</li><li>Plano de verificação e como interpretar possíveis resultados.</li><li>Resultado e interpretação do exercício didático separado; parágrafo sobre as hipóteses do próprio TCC.</li></ul>
+<h3>Como fazer e entregar</h3>
+<ol><li>Baixe o modelo em branco e abra-o em um leitor de PDF com preenchimento de campos; se não funcionar no celular, reproduza as mesmas seções em um editor de texto e exporte para PDF.</li><li>Preencha todos os itens com suas próprias palavras. Amplie o espaço em páginas adicionais se necessário. Não copie as evidências ou as hipóteses da Conecta nem trate o exercício como dado real.</li><li>Salve ou exporte como <strong>TCC-Etapa-07-Equipe.pdf</strong>. Confira o arquivo e entregue conforme a orientação docente.</li></ol>
+<p><a class="tcc-button" href="../../assets/pdf/tcc/etapa-07-modelo.pdf?v=1" download>Baixar modelo em branco (PDF)</a></p>
+<details class="card evidence-card tcc-example"><summary><strong>Já concluí meu documento — comparar com o exemplo</strong></summary><p>Compare os mesmos oito itens. A Conecta é fictícia; o exemplo demonstra a elaboração do planejamento e a interpretação esperada do treino, sem simular uma comprovação real.</p><p><a class="tcc-button tcc-secondary" href="../../assets/pdf/tcc/etapa-07-exemplo-preenchido.pdf?v=1" download>Baixar exemplo completamente preenchido (PDF)</a></p></details>
+<div class="card evidence-card tcc-autoreview" id="autoavaliacao"><h3>Autoavaliação — posso avançar?</h3><p>Com seu PDF aberto, marque somente o que consegue demonstrar no próprio documento. Use os links de retorno quando uma resposta ainda não estiver adequada. A marcação é um apoio de estudo, não uma nota ou aprovação docente; não fica salva.</p>
+<ul class="tcc-review-list">
+<li><label><input type="checkbox" name="revisao" value="1"><span>Minha hipótese prioritária responde à mesma pergunta do Registro 6 e tem fundamento identificável, sem transformar a suposição em fato.</span></label><p class="small">Compare os itens 1, 2, 3 e 5. Se a pergunta mudou, ajuste o Registro 6; se faltam evidências, consulte os Registros 4 e 5. <a href="06-formulando-o-problema.html#pergunta-central">Retomar Etapa 6</a>.</p></li>
+<li><label><input type="checkbox" name="revisao" value="2"><span>Considerei outra possibilidade e planejei uma verificação com indicadores, comparação justa e critérios para apoio, contradição ou resultado inconclusivo.</span></label><p class="small">Compare os itens 4, 5 e 6; retire promessas impossíveis ou números não justificados. <a href="07-construindo-hipoteses.html#hipotese-teste">Retomar o plano de verificação</a>.</p></li>
+<li><label><input type="checkbox" name="revisao" value="3"><span>Registrei o treino à parte, sem usar os dados fictícios como evidência real, e escrevi um parágrafo coerente, sem antecipar conclusão nem escolher tecnologia.</span></label><p class="small">Confira os itens 7 e 8. Se necessário, refaça o exercício e revise o texto. <a href="07-construindo-hipoteses.html#hipotese-pratica">Retomar o exercício</a>.</p></li>
+</ul><p class="tcc-review-status" role="status" aria-live="polite"></p>
+<p><strong>O que levar para a frente:</strong> Guarde a pergunta, a hipótese prioritária, a outra possibilidade e os indicadores. Na Etapa 8, eles orientarão o objetivo geral e os objetivos específicos; não são ainda as metas ou requisitos do produto.</p>
+<p class="small">Se revisou algo, salve uma nova versão e anote o motivo. Se mudar a pergunta, retome a Etapa 6 e alinhe os registros que dependem dela.</p></div>
+<div class="card next-card"><h3>Próxima necessidade: definir objetivos</h3><p>Agora temos uma pergunta e possíveis respostas. Na etapa seguinte, vamos transformar o que precisamos descobrir e avaliar em ações claras que orientem o trabalho.</p><p class="small">Próxima etapa em desenvolvimento.</p><p><a class="action" href="06-formulando-o-problema.html">← Etapa 6</a> · <a class="action" href="index.html">Ver trilha do TCC</a></p></div>
+</section></div></main></div>
+<script src="../../js/tcc.js?v=etapa-07-1"></script>
+<script src="../../js/mbb-busca-global.js?v=mbb-busca-2"></script>
+</body></html>

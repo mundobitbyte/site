@@ -140,6 +140,35 @@ STAGES = {
       ("paragrafo-questao","8. Parágrafo de problematização","Contextualize, apresente evidências e limites e termine com a pergunta.",
        "No cenário fictício da assistência técnica Conecta, o atendimento ao cliente envolve a consulta de informações sobre o andamento dos consertos. Na simulação do Registro 5, três das cinco consultas envolveram mais de uma fonte e em uma a informação solicitada não foi localizada; esses dados apenas ilustram a situação, sem demonstrar sua causa ou comprovar problemas de uma empresa real. Diante desse recorte, formula-se a pergunta: como facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada?")
     ]
+  },
+  7: {
+    "title": "Construindo hipóteses",
+    "deliverable": "Registro de hipóteses do TCC",
+    "team": "Equipe exemplo - 3º DS (simulação)",
+    "fields": [
+      ("pergunta-hipotese","1. Pergunta central","Transcreva a pergunta central do Registro 6.",
+       "Como facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada?"),
+      ("base-hipotese","2. Evidências e limites","Identifique fontes/trechos do Registro 4, dados do Registro 5 e seus limites.",
+       "Registro 4: Marins e Guarienti (2019), Unidade 1, introdução, explicam registros; Samsung (2026), seção Acompanhar o status do reparo, descreve um procedimento externo. Registro 5 (simulação): três consultas (E02, E03, E05) recorreram a mais de uma fonte; quatro de cinco localizaram a informação; E04 não localizou. Isso motiva investigar organização e atualização, mas não demonstra a causa nem eficácia. O tempo não foi medido. Não houve coleta real."),
+      ("principal-hipotese","3. Hipótese principal (H1)","Indique condição, resultado esperado e contexto, em linguagem provisória.",
+       "Se as informações necessárias forem reunidas em um registro de consulta atualizado, os atendentes poderão localizar corretamente o andamento dos consertos com menos buscas."),
+      ("alternativa-hipotese","4. Outra possibilidade (H2 ou explicação alternativa)","O que mais poderia explicar ou ajudar a resolver a dificuldade?",
+       "Se houver uma rotina clara de atualização das informações, os atendentes poderão localizar o status atualizado com maior frequência, mesmo sem reunir todos os registros em um só lugar."),
+      ("prioridade-hipotese","5. Prioridade e motivo","Qual hipótese investigar primeiro? Por quê? O que falta verificar na alternativa?",
+       "Vamos investigar H1 primeiro, pois o Registro 5 simula consultas em múltiplas fontes. O Registro 4 ajuda a pensar na organização dos dados. Precisamos verificar se a atualização dos registros também influencia a consulta (H2); a simulação não mostra isso. Nenhuma hipótese está comprovada."),
+      ("verificacao-hipotese","6. Plano inicial de verificação","Condições, indicadores, comparação, critérios de apoio, contradição e inconclusão.",
+       """H1: comparar consultas em registros separados e reunidos, com as mesmas informações atualizadas, tarefas equivalentes, alternando condições ou usando códigos diferentes. Registrar o acerto do status (referência autorizada e atualizada) e número de fontes buscadas.
+Apoio: frequência de acertos igual ou maior e menos buscas. Sem apoio: mais erros ou nenhuma redução. Inconclusivo: dados insuficientes, referência ausente ou comparação injusta. Para H2, comparar uma rotina de atualização com outra condição equivalente, conferindo a correspondência do status com a referência. Autorização e planejamento antes da coleta; não houve teste real."""),
+      ("treino-hipotese","7. Exercício didático - registro separado","Registre respostas, acertos e fontes em A e B; interprete e delimite o resultado.",
+       """TREINO COM DADOS FICTÍCIOS - resultado esperado ao seguir o roteiro.
+Código | Status | Fontes em A | Fontes em B
+A01 | Em análise | 1 | 1
+A02 | Aguardando peça | 1 | 1
+A03 | Concluído | 2 | 1
+A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O exercício apoia H1 somente nesse cenário montado: os acertos permanecem iguais e as buscas diminuem. Não é evidência de empresa real, não mede tempo e não avalia um produto. No registro do aluno, usar seus próprios resultados, inclusive eventuais erros."""),
+      ("paragrafo-hipotese","8. Parágrafo de hipóteses","Relacione pergunta, hipótese prioritária, fundamento e forma de verificação.",
+       "Para responder à pergunta sobre como facilitar a consulta a informações atualizadas sobre os consertos, supõe-se que reunir as informações necessárias em um registro atualizado poderá permitir aos atendentes localizar corretamente o andamento com menos buscas. A hipótese se relaciona à simulação do Registro 5, em que três de cinco consultas recorreram a mais de uma fonte, e ao conceito de registro estudado no Registro 4. Será investigada comparando consultas equivalentes, por meio da localização correta do status e do número de fontes buscadas. A rotina de atualização também será considerada, pois os dados simulados não comprovam causas nem resultados reais.")
+    ]
   }
 }
 W,H=A4
@@ -185,7 +214,7 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
-    elif n == 6:
+    elif n in (6, 7):
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:]]
     else:
         groups = [stage["fields"]] if n==1 else ([stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:]] if n==4 else [stage["fields"][:3],stage["fields"][3:]])
@@ -209,9 +238,12 @@ def create(n,stage,filled):
             y=H-130
         intro=(("SIMULAÇÃO DIDÁTICA: planejamento e dados fictícios. Não houve coleta de dados reais." if n==5 else ("Exemplo de fichamento de fontes reais. O caso Conecta é fictício; não houve coleta empírica." if n==4 else "Referência para comparação após concluir o próprio registro. Nenhum dado real foi coletado neste exemplo."))
                if filled else ("Planeje e obtenha orientação antes de coletar. Registre dados reais sem identificar pessoas. Se faltar espaço, acrescente páginas em um editor de texto." if n==5 else "Escreva com suas próprias palavras. Guarde este documento em PDF e entregue conforme orientação do professor."))
-        if n==6:
+        if n in (6, 7):
             intro = ("SIMULAÇÃO DIDÁTICA: as evidências da Conecta são fictícias. Não houve coleta real."
                      if filled else "Use as evidências do seu Caderno do TCC. Se faltar espaço, acrescente páginas em um editor de texto. Salve em PDF.")
+        if n==7:
+            intro = ("CASO FICTÍCIO: hipóteses e plano provisórios; treino separado, sem coleta ou teste real de produto."
+                     if filled else "Use as evidências do Caderno e registre o treino à parte. Se faltar espaço, acrescente páginas em um editor de texto.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -230,6 +262,10 @@ def create(n,stage,filled):
                 height={"tema-questao":120,"evidencias-questao":145,"duvida-questao":110,
                         "recorte-questao":130,"rascunho-questao":135,"central-questao":100,
                         "viabilidade-questao":190,"paragrafo-questao":210}[key]
+            if n==7:
+                height={"pergunta-hipotese":100,"base-hipotese":150,"principal-hipotese":115,
+                        "alternativa-hipotese":100,"prioridade-hipotese":115,"verificacao-hipotese":210,
+                        "treino-hipotese":210,"paragrafo-hipotese":210}[key]
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:

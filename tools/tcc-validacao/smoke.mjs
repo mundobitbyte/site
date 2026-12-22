@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04','05','06']) {
+    for (const stage of ['01','02','03','04','05','06','07']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -194,6 +194,28 @@ try {
           for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-questao','#questao-status',[/REGISTRO 6/,/Como facilitar a consulta de empréstimos/,/Comparar buscas corretas/]);
+      } else if (stage==='06') {
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-07');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 7: '+width);
+        assert.equal(await page.$eval('#hipotese-pratica ~ .tcc-example',n=>n.open),false);
+        await clicar('#hipotese-pratica ~ .tcc-example summary');
+        assert.equal(await page.$eval('#hipotese-pratica ~ .tcc-example',n=>n.open),true);
+        await clicar('#conferir-hipoteses');
+        assert.match(await page.$eval('#feedback-hipoteses',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-hipoteses"][value="a"]');
+        await clicar('#conferir-hipoteses');
+        assert.equal(await page.$eval('#feedback-hipoteses',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-hipoteses"][value="b"]');
+        await clicar('#conferir-hipoteses');
+        assert.equal(await page.$eval('#feedback-hipoteses',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'pergunta-hipotese':'Como facilitar a consulta de empréstimos?', 'base-hipotese':'Dados identificáveis; limites', 'principal-hipotese':'Identificadores padronizados poderão reduzir buscas', 'alternativa-hipotese':'Uma rotina de atualização pode ajudar', 'prioridade-hipotese':'Investigar identificação primeiro', 'verificacao-hipotese':'Comparar acertos e buscas; registrar limitações', 'treino-hipotese':'Treino fictício: A 4 fontes, B 3; não generalizar', 'paragrafo-hipotese':'Hipótese provisória, baseada nos registros.'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-hipoteses','#hipoteses-status',[/REGISTRO 7/,/Identificadores padronizados/,/Treino fictício/,/Comparar acertos e buscas/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -207,6 +229,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/04-aprendendo-a-pesquisar.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/05-investigando-a-realidade.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/06-formulando-o-problema.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/07-construindo-hipoteses.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }

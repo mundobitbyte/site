@@ -175,8 +175,8 @@ test('TCC possui unidade pesquisável, visita e identidade estável sem alterar 
   assert.equal(core.progresso(catalogo, {}).total, 12);
 });
 
-test('Etapas 1 a 6 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
-  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06']) {
+test('Etapas 1 a 7 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
+  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07']) {
     const unidade = catalogo.unidades.find(item => item.conteudo_id === id);
     assert.ok(unidade);
     assert.ok(core.pesquisar(catalogo, 'TCC').some(item => item.conteudo_id === id));
@@ -192,11 +192,11 @@ test('Etapas 1 a 6 oferecem entregável em PDF e exemplo, com identidade e ânco
 });
 
 
-test('Revisão circular do TCC: seis autoavaliações e retornos com âncoras válidas', () => {
+test('Revisão circular do TCC: sete autoavaliações e retornos com âncoras válidas', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const dir = path.join(__dirname,'..','pages','tcc');
-  for (const file of fs.readdirSync(dir).filter(n=>/^0[1-6]-.*\.html$/.test(n))) {
+  for (const file of fs.readdirSync(dir).filter(n=>/^0[1-7]-.*\.html$/.test(n))) {
     const html=fs.readFileSync(path.join(dir,file),'utf8');
     const section=html.split('id="autoavaliacao"')[1].split('<div class="card next-card">')[0];
     assert.equal((section.match(/name="revisao"/g)||[]).length,3,file);
@@ -206,4 +206,19 @@ test('Revisão circular do TCC: seis autoavaliações e retornos com âncoras v�
       assert.ok(dest.includes('id="'+m[2]+'"'), m[0]);
     }
   }
+});
+
+test('TCC Etapa 7: hipótese e objetivos encadeados; identidade e termos pesquisáveis', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = path.join(__dirname,'..','pages','tcc');
+  const html = fs.readFileSync(path.join(dir,'07-construindo-hipoteses.html'),'utf8');
+  const anterior = fs.readFileSync(path.join(dir,'06-formulando-o-problema.html'),'utf8');
+  const indice = fs.readFileSync(path.join(dir,'index.html'),'utf8');
+  assert.match(anterior,/href="07-construindo-hipoteses.html">Avançar/);
+  assert.match(indice,/class="stage-card" href="07-construindo-hipoteses.html"/);
+  assert.match(indice,/class="tcc-roadmap" start="8"><li>Definindo objetivos/);
+  assert.match(html,/Próxima necessidade: definir objetivos/);
+  assert.ok(core.pesquisar(catalogo, 'hipóteses').some(item=>item.conteudo_id==='tcc-07'));
+  assert.equal((html.match(/<textarea /g)||[]).length,8);
 });
