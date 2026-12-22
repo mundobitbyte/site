@@ -53,6 +53,13 @@
     ['doc-ref','7. Fonte documental - identificação e trecho lido'],['doc-sintese','8. Fonte documental - síntese'],
     ['doc-limite','9. Fonte documental - utilidade e limites'],['sintese-pesquisa','10. Síntese inicial e o que investigar']
   ]);
+  configurarRegistro('caderno-campo','campo-status',5,'Investigação e coleta de dados (rascunho para revisão)',[
+    ['questao-campo','1. Tema e questão inicial'],['tecnica-campo','2. Técnica escolhida e motivo'],
+    ['amostra-campo','3. População, unidade e amostra'],['plano-campo','4. Plano, cronograma e autorizações'],
+    ['instrumento-campo','5. Instrumento de coleta'],['preteste-campo','6. Pré-teste e ajustes'],
+    ['aplicacao-campo','7. Aplicação realizada'],['dados-campo','8. Dados obtidos'],
+    ['leitura-campo','9. Organização e leitura inicial'],['limites-campo','10. Limites e próximo passo']
+  ]);
   function configurarCheckpoint(botaoId,feedbackId,nome,correta,positivo,negativo) {
     const check=document.getElementById(botaoId);
     if(!check) return;
@@ -77,4 +84,7 @@
   configurarCheckpoint('conferir-pesquisa','feedback-pesquisa','checkpoint-pesquisa','c',
     'Correto. A fonte documental permite conhecer um procedimento, mas não substitui a investigação da biblioteca escolhida.',
     'Reveja: não podemos copiar informação sem atribuição nem generalizar dados de uma instituição para todas. Identifique a fonte e investigue a realidade.');
+  configurarCheckpoint('conferir-campo','feedback-campo','checkpoint-campo','b',
+    'Correto. Três de cinco é uma evidência limitada ao conjunto observado. Registre a amostra e não generalize para outros contextos.',
+    'Reveja: não altere resultados nem extrapole cinco observações para todo o setor. Descreva os dados como foram registrados.');
 })();
