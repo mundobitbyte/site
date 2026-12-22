@@ -265,4 +265,13 @@ test('TCC Etapa 10: viabilidade, organização e pesquisa encadeadas', () => {
   assert.equal((html.match(/<textarea /g)||[]).length,10);
   assert.match(html,/3 × 2 × 8 = <strong>48 horas-pessoa/);
   assert.match(html,/R\$ 20 \+ 2 meses × R\$ 25 de hospedagem = <strong>R\$ 70/);
+  assert.match(html,/Temos como fazer\?/);
+  assert.match(html,/Cabe no dinheiro e no tempo\?/);
+  assert.match(html,/Baixe o modelo em branco/);
+  assert.ok(html.indexOf('id="viabilidade-pratica"') < html.indexOf('id="viabilidade-decisao"'));
+  assert.match(html,/etapa-10-modelo\.pdf\?v=2/);
+  assert.match(html,/etapa-10-exemplo-preenchido\.pdf\?v=2/);
+  for (let n=1;n<=10;n++) assert.match(html,new RegExp('item '+n+'(?:</strong>|:)'));
+  assert.match(html,/normas-regulamentadora\/normas-regulamentadoras-vigentes\/norma-regulamentadora-no-17-nr-17/);
+  assert.match(html,/nr-17-atualizada-2023\.pdf/);
 });
