@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04','05','06','07','08','09','10']) {
+    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -282,6 +282,28 @@ try {
           for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-viabilidade','#viabilidade-status',[/REGISTRO 10/,/24 horas-pessoa/,/Ergonomia e descarte/,/Viável com condições/]);
+      } else if (stage==='10') {
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-11');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 11: '+width);
+        assert.equal(await page.$eval('#planejamento-pratica ~ .tcc-example',n=>n.open),false);
+        await clicar('#planejamento-pratica ~ .tcc-example summary');
+        assert.equal(await page.$eval('#planejamento-pratica ~ .tcc-example',n=>n.open),true);
+        await clicar('#conferir-planejamento');
+        assert.match(await page.$eval('#feedback-planejamento',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-planejamento"][value="a"]');
+        await clicar('#conferir-planejamento');
+        assert.equal(await page.$eval('#feedback-planejamento',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-planejamento"][value="b"]');
+        await clicar('#conferir-planejamento');
+        assert.equal(await page.$eval('#feedback-planejamento',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'foco-planejamento':'Consulta de empréstimos e objetivo','tarefas-planejamento':'Pesquisar, desenvolver, testar e documentar','equipe-planejamento':'Três integrantes, duas horas por semana','cronograma-planejamento':'48 horas-pessoa em oito semanas','recursos-planejamento':'R$ 20 previstos, verificar autorização','publico-canvas':'Canvas: biblioteca; atender estudantes','operacao-canvas':'Atividades, recursos e parceiros','financas-canvas':'Hipótese de manutenção; sem venda','treino-planejamento':'Treino fictício, prazo sem margem','revisao-planejamento':'Revisar cronograma semanalmente'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-planejamento','#planejamento-status',[/REGISTRO 11/,/48 horas-pessoa/,/Canvas/,/Revisar cronograma/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -299,6 +321,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/08-definindo-objetivos.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/09-justificando-projeto.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/10-avaliando-viabilidade.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/11-organizando-trabalho.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }
