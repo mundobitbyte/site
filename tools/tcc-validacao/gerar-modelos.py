@@ -199,6 +199,23 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
       ("treino-justificativa", "7. Exercício didático - reescrita", "Reescreva a justificativa da biblioteca e explique por que a nova versão é adequada.", "Treino fictício (biblioteca): na simulação, duas de quatro consultas recorreram à ficha e ao caderno. Vale investigar a organização dos registros para apoiar os responsáveis pela consulta e, indiretamente, os estudantes. Uma solução poderá facilitar a localização, mas a melhoria deverá ser avaliada. A versão identifica a situação, o dado ilustrativo, quem pode se beneficiar e a contribuição esperada, sem afirmar que a tecnologia resolve tudo."),
       ("texto-justificativa", "8. Texto preliminar da justificativa", "Reúna os itens 2 a 6 em um texto coerente, com fontes, relevância, contribuição e limites.", "No cenário fictício da assistência técnica Conecta, a consulta ao andamento de consertos exige informações que sejam localizáveis e atualizadas. Na simulação do Registro 5, três das cinco consultas envolveram mais de uma fonte e uma não localizou a informação solicitada. Esses dados ilustram uma necessidade a investigar, mas não demonstram a causa das dificuldades nem representam uma empresa real. Marins e Guarienti (2019), estudados no Registro 4, ajudam a compreender a organização de dados em registros; o guia da Samsung apresenta um exemplo externo de acompanhamento de reparos.\n\nJustifica-se, portanto, investigar alternativas de organização e atualização das informações e desenvolver e avaliar uma solução voltada aos atendentes e aos responsáveis pela atualização, com possível benefício indireto aos clientes. O estudo se limita à consulta do andamento, sem abranger estoque, pagamentos ou diagnóstico técnico. A tecnologia será escolhida após comparar alternativas e analisar a viabilidade. O trabalho pode contribuir para compreender o fluxo de consulta, orientar o desenvolvimento de um produto e verificar a localização correta do status e o número de fontes consultadas. Para a formação em Desenvolvimento de Sistemas, permite aplicar pesquisa, levantamento de requisitos, desenvolvimento e testes a uma necessidade delimitada. A contribuição será avaliada, não presumida; o acesso autorizado, os recursos e a viabilidade ainda precisam ser verificados."),
     ]
+  },
+  10: {
+    "title": "Avaliando a viabilidade do projeto",
+    "deliverable": "Registro de viabilidade do TCC",
+    "team": "Equipe exemplo - 3º DS (simulação)",
+    "fields": [
+      ("foco-viabilidade", "1. Pergunta, objetivo e recorte", "Retome a pergunta (Registro 6), o objetivo geral (8) e o recorte (9).", "Pergunta: Como facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada?\nObjetivo geral: Desenvolver e avaliar uma solução tecnológica para facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada.\nRecorte: consulta ao andamento dos consertos; não inclui estoque, pagamentos ou diagnóstico."),
+      ("alternativas-viabilidade", "2. Alternativas e critério de comparação", "Descreva ao menos duas alternativas. O que cada uma permite investigar ou desenvolver?", "A: manter registros separados com rotina de atualização (H2), comparador para o estudo. B: protótipo funcional local com consulta reunida e rotina de atualização (H1/H2). C: protótipo hospedado, com funções equivalentes. Comparar localização correta do status, fontes buscadas, correspondência à referência atualizada e condições de execução. A, por si só, não substitui o produto tecnológico exigido."),
+      ("recursos-viabilidade", "3. Recursos e verificação técnica", "Liste recursos, quantidade, disponibilidade, acesso, pendências e como verificar.", "3 integrantes; 1 computador e ambiente de desenvolvimento da escola a confirmar; ferramenta compatível e licenciada, armazenamento de cópias autorizado; acesso a registros somente com aprovação. Usar dados sintéticos para treino. Para B, verificar instalação, gravação, atualização e consulta de três registros fictícios V01-V03 e restauração de uma cópia, com orientação. Nenhum teste real executado; ainda falta autorização."),
+      ("custos-viabilidade", "4. Estimativa de custos e orçamento", "Registre item, quantidade, valor unitário, total, fonte/data, custos recorrentes e limite disponível.", "Valores e orçamento fictícios para 2 meses, não são cotações: A: 2 impressões x R$ 5 = R$ 10; reserva R$ 10; total R$ 20. B: mesmas impressões e reserva; ferramentas/computador existentes, R$ 0 adicional se autorizados; total R$ 20. C: mesmos R$ 20 + 2 meses x R$ 25 de hospedagem = R$ 70. Orçamento simulado R$ 50: A/B cabem, C excede R$ 20. Na prática, pesquisar valores datados, licenças, limites de serviços, infraestrutura, manutenção e fonte de recursos; horas da equipe são recurso, não despesa em dinheiro neste exemplo."),
+      ("tempo-viabilidade", "5. Tempo e capacidade da equipe", "Calcule horas disponíveis e estime o esforço por atividade, incluindo margem.", "Cenário fictício de 8 semanas: 3 integrantes x 2 h por semana x 8 = 48 horas-pessoa. Estimativa: pesquisa/comparação 8 h; requisitos e planejamento 8 h; desenvolvimento 14 h; testes 8 h; documentação 6 h; margem 4 h = 48 h-pessoa. A estimativa vale para o recorte inicial do protótipo e testes, não para todo o curso. Confirmar calendário, dependências e disponibilidade real."),
+      ("normas-viabilidade", "6. Normas, regulamentos e proteção de dados", "Indique fonte, requisito/cuidado, ação prevista e como verificar; não declare conformidade.", "Lei 13.709/2018 (LGPD), arts. 6 e 46: minimizar dados e proteger acesso. Guia ANPD, medidas técnicas (fontes consultadas em 22/12/2026); usar registros sintéticos, não expor dados de clientes, verificar perfis de acesso e cópia/restauração. Regulamento escolar e licenças: pedir autorização para uso de rede, computador e ferramentas; guardar as condições aplicáveis. Validar com professor e responsáveis antes de coleta ou publicação. Não há declaração de conformidade."),
+      ("seguranca-viabilidade", "7. Segurança do trabalho e meio ambiente", "Identifique riscos/impactos aplicáveis, fonte e ação preventiva; explique o que não se aplica.", "NR-17, ergonomia: organizar posto, ajustar cadeira/tela, observar iluminação e alternar períodos conforme orientação da escola. Não abrir equipamentos energizados; comunicar cabos danificados. SINIR, eletroeletrônicos (fontes consultadas em 22/12/2026): priorizar equipamento existente, evitar impressão desnecessária e encaminhar eventuais resíduos conforme orientação institucional e destinação apropriada. O recorte é software, não prevê descarte ou reparo de equipamentos; não afirmar economia de energia sem medir."),
+      ("riscos-viabilidade", "8. Riscos e plano de ação", "Liste riscos, chance, impacto, prevenção, alternativa e responsável (por função).", "Acesso não autorizado: chance média, impacto alto; usar dados sintéticos e não iniciar coleta real; responsável pela pesquisa confirma autorizações. Perda de dados: chance média, impacto alto; cópia em local aprovado e teste de restauração; responsável técnico. Atraso: chance média, impacto médio; dividir tarefas e preservar funções essenciais, usar margem; coordenador da equipe. Classificações ilustrativas; revisar após verificações."),
+      ("treino-viabilidade", "9. Exercício didático - decisão", "Registre as contas e a conclusão do exercício da biblioteca, separadas do TCC.", "Treino fictício: 2 integrantes x 3 h/semana x 4 semanas = 24 h-pessoa. Alternativa A: R$ 10 + R$ 5 de reserva = R$ 15; 18 h + 4 h de margem = 22 h. Alternativa B: R$ 15 + 2 x R$ 20 = R$ 55; 26 h + 4 h = 30 h. Limites R$ 40 e 24 h: A cabe em dinheiro e tempo; B excede R$ 15 e 6 h. A só poderá avançar se acesso autorizado, recursos e requisitos mínimos forem confirmados."),
+      ("decisao-viabilidade", "10. Decisão provisória e ajustes", "Classifique a viabilidade, justifique com critérios, indique pendências e registros a revisar.", "B parece viável com condições, apenas no cenário fictício: atende à proposta de produto funcional, estimativa R$ 20 <= R$ 50 e 48 h-pessoa incluindo margem, se recursos existentes forem confirmados. A será condição de comparação para H2; C fica fora pelo custo simulado. Antes de desenvolver, responsável técnico verifica ambiente, licenças e teste local; coordenador confirma prazo e recursos antes do cronograma; responsável pela pesquisa confirma autorização antes da coleta. Sem autorização ou requisitos essenciais, ajustar ou pausar; não iniciar coleta real. Manter o recorte, revisar Registros 3, 6-9 se as condições mudarem. Na Etapa 11, detalhar cronograma e modelo do projeto."),
+    ]
   }
 }
 W,H=A4
@@ -247,6 +264,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 10:
+        groups = [stage["fields"][:3],stage["fields"][3:5],stage["fields"][5:8],stage["fields"][8:]]
     elif n == 9:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:]]
     elif n == 8:
@@ -287,6 +306,9 @@ def create(n,stage,filled):
         if n==9:
             intro = ("CASO FICTÍCIO: razões e contribuições esperadas, sem coleta real nem resultados comprovados."
                      if filled else "Use os Registros 4 a 8. Se faltar espaço, acrescente páginas em um editor de texto. Salve em PDF.")
+        if n==10:
+            intro = ("CASO FICTÍCIO: valores, horas, condições e decisão simulados; não são cotações nem verificações reais."
+                     if filled else "Use os Registros 3 a 9. Registre fontes e datas reais. Se faltar espaço, acrescente páginas em editor de texto.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -317,6 +339,11 @@ def create(n,stage,filled):
                 height={"foco-justificativa":125,"base-justificativa":145,"relevancia-justificativa":120,
                         "contribuicao-justificativa":135,"recorte-justificativa":135,"limites-justificativa":135,
                         "treino-justificativa":140,"texto-justificativa":365}[key]
+            if n==10:
+                height={"foco-viabilidade":119,"alternativas-viabilidade":145,"recursos-viabilidade":145,
+                        "custos-viabilidade":255,"tempo-viabilidade":220,"normas-viabilidade":145,
+                        "seguranca-viabilidade":160,"riscos-viabilidade":160,
+                        "treino-viabilidade":195,"decisao-viabilidade":255}[key]
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
@@ -335,7 +362,7 @@ def create(n,stage,filled):
                     end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa") else 1500)
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else 1500)
             y=box_y-21
         c.setStrokeColor(BORDER); c.line(M,39,W-M,39)
         c.setFont('Helvetica',9); c.setFillColor(MUTED); c.drawString(M,24,"Caderno do TCC - Professor Ronaldo Lavestein | Mundo bit Byte")

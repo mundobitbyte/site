@@ -92,6 +92,18 @@
     ["treino-justificativa", "7. Exercício didático - reescrita"],
     ["texto-justificativa", "8. Texto preliminar da justificativa"]
   ]);
+  configurarRegistro('caderno-viabilidade','viabilidade-status',10,'Viabilidade (rascunho para revisão)',[
+    ["foco-viabilidade", "1. Pergunta, objetivo e recorte"],
+    ["alternativas-viabilidade", "2. Alternativas e critério de comparação"],
+    ["recursos-viabilidade", "3. Recursos e verificação técnica"],
+    ["custos-viabilidade", "4. Estimativa de custos e orçamento"],
+    ["tempo-viabilidade", "5. Tempo e capacidade da equipe"],
+    ["normas-viabilidade", "6. Normas, regulamentos e proteção de dados"],
+    ["seguranca-viabilidade", "7. Segurança do trabalho e meio ambiente"],
+    ["riscos-viabilidade", "8. Riscos e plano de ação"],
+    ["treino-viabilidade", "9. Exercício didático - decisão"],
+    ["decisao-viabilidade", "10. Decisão provisória e ajustes"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -146,4 +158,7 @@
   configurarCheckpoint('conferir-justificativa','feedback-justificativa','checkpoint-justificativa','c',
     'Correto. A frase apresenta o motivo, as pessoas envolvidas e uma contribuição possível, separando a simulação de uma comprovação real.',
     'Reveja: interesse pessoal e promessa de sucesso não bastam. Procure uma justificativa baseada na situação e nos dados, com contribuição a avaliar.');
+  configurarCheckpoint('conferir-viabilidade','feedback-viabilidade','checkpoint-viabilidade','a',
+    'Correto. Prazo e custo não bastam: as condições técnicas, autorizações e cuidados aplicáveis devem ser confirmados antes de executar as atividades que dependem deles.',
+    'Reveja: não se deve usar dados reais sem as autorizações e cuidados aplicáveis. Registre as pendências e condicione a execução a sua verificação.');
 })();
