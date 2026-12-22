@@ -117,6 +117,29 @@ STAGES = {
       ("limites-campo","10. Limites e próximo passo","O que não pode concluir? O que ainda precisa investigar ou refinar?",
        "O exemplo é fictício. Mesmo se a amostra fosse real, cinco consultas de um único período não permitiriam generalizar para todo o setor. Seria preciso verificar como e quando os registros são atualizados, ouvir os responsáveis se necessário e comparar outros períodos, com autorização. A próxima etapa delimitará o problema de pesquisa sem escolher ainda um produto.")
     ]
+  },
+  6: {
+    "title": "Formulando o problema de pesquisa",
+    "deliverable": "Registro de problematização do TCC",
+    "team": "Equipe exemplo - 3º DS (simulação)",
+    "fields": [
+      ("tema-questao","1. Tema e situação-problema","Retome o tema delimitado e a situação que levou à investigação.",
+       "Tema: organização e consulta das informações sobre o andamento de consertos no atendimento de uma assistência técnica de informática. Na Conecta fictícia, o atendente busca informações em registros e com o técnico para responder ao cliente."),
+      ("evidencias-questao","2. Evidências e limites","O que as fontes e os dados indicam? O que ainda não comprovam?",
+       "O Registro 4 mostra exemplos de organização de registros e de consulta ao andamento. No Registro 5, das cinco consultas simuladas, três (E02, E03 e E05) usaram mais de uma fonte; em quatro a informação foi localizada e em uma (E04), não. São dados fictícios. Não comprovam causas, dificuldade em todas as consultas ou problemas de uma empresa real. O tempo de consulta não foi medido."),
+      ("duvida-questao","3. Dúvida que ainda precisa ser respondida","Escreva o que ainda precisa descobrir, sem antecipar a resposta.",
+       "Como as informações são atualizadas, quais são necessárias ao atendimento e de que maneira sua consulta poderia ser facilitada? A necessidade de consultar mais de uma fonte, por si só, não comprova dificuldade."),
+      ("recorte-questao","4. Recorte da investigação","Defina a atividade, o contexto, as pessoas e os limites.",
+       "Dentro: consulta ao andamento de consertos no atendimento da assistência técnica estudada; atendentes e responsáveis por atualizar as informações. Fora: estoque, pagamentos, diagnóstico técnico e todos os demais processos da empresa. O estudo não representa outras assistências técnicas."),
+      ("rascunho-questao","5. Rascunho da pergunta e revisão","Escreva a primeira pergunta e explique o que precisou ajustar.",
+       "Rascunho: Como criar um aplicativo para resolver todos os problemas da assistência técnica?\nRevisão: a pergunta já escolhia um aplicativo e prometia resolver tudo. Retirei a tecnologia e delimitei o estudo à consulta de informações de andamento."),
+      ("central-questao","6. Problema de pesquisa - pergunta central","Escreva uma pergunta clara, delimitada e investigável.",
+       "Como facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada?"),
+      ("viabilidade-questao","7. Como investigar e avaliar a resposta","Que dados e critérios permitirão investigar e avaliar uma possível resposta?",
+       "Retomar a ficha do Registro 5 e verificar quais informações são necessárias, onde estão e quando são atualizadas, com autorização. Identificar se a informação encontrada corresponde a uma referência atualizada e autorizada. Comparar a localização correta e o número de buscas em condições equivalentes, em um teste futuro. O tempo só será comparado se for medido. A viabilidade técnica e econômica da solução será estudada depois. Não houve investigação real neste exemplo."),
+      ("paragrafo-questao","8. Parágrafo de problematização","Contextualize, apresente evidências e limites e termine com a pergunta.",
+       "No cenário fictício da assistência técnica Conecta, o atendimento ao cliente envolve a consulta de informações sobre o andamento dos consertos. Na simulação do Registro 5, três das cinco consultas envolveram mais de uma fonte e em uma a informação solicitada não foi localizada; esses dados apenas ilustram a situação, sem demonstrar sua causa ou comprovar problemas de uma empresa real. Diante desse recorte, formula-se a pergunta: como facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada?")
+    ]
   }
 }
 W,H=A4
@@ -162,6 +185,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 6:
+        groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:]]
     else:
         groups = [stage["fields"]] if n==1 else ([stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:]] if n==4 else [stage["fields"][:3],stage["fields"][3:]])
     total=len(groups)
@@ -184,6 +209,9 @@ def create(n,stage,filled):
             y=H-130
         intro=(("SIMULAÇÃO DIDÁTICA: planejamento e dados fictícios. Não houve coleta de dados reais." if n==5 else ("Exemplo de fichamento de fontes reais. O caso Conecta é fictício; não houve coleta empírica." if n==4 else "Referência para comparação após concluir o próprio registro. Nenhum dado real foi coletado neste exemplo."))
                if filled else ("Planeje e obtenha orientação antes de coletar. Registre dados reais sem identificar pessoas. Se faltar espaço, acrescente páginas em um editor de texto." if n==5 else "Escreva com suas próprias palavras. Guarde este documento em PDF e entregue conforme orientação do professor."))
+        if n==6:
+            intro = ("SIMULAÇÃO DIDÁTICA: as evidências da Conecta são fictícias. Não houve coleta real."
+                     if filled else "Use as evidências do seu Caderno do TCC. Se faltar espaço, acrescente páginas em um editor de texto. Salve em PDF.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -196,6 +224,10 @@ def create(n,stage,filled):
                         "plano-campo":142,"instrumento-campo":173,"preteste-campo":105,
                         "aplicacao-campo":140,"dados-campo":245,"leitura-campo":170,
                         "limites-campo":170}[key]
+            if n==6:
+                height={"tema-questao":120,"evidencias-questao":145,"duvida-questao":110,
+                        "recorte-questao":130,"rascunho-questao":135,"central-questao":100,
+                        "viabilidade-questao":190,"paragrafo-questao":210}[key]
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:

@@ -60,6 +60,12 @@
     ['aplicacao-campo','7. Aplicação realizada'],['dados-campo','8. Dados obtidos'],
     ['leitura-campo','9. Organização e leitura inicial'],['limites-campo','10. Limites e próximo passo']
   ]);
+  configurarRegistro('caderno-questao','questao-status',6,'Problematização (rascunho para revisão)',[
+    ['tema-questao','1. Tema e situação-problema'],['evidencias-questao','2. Evidências e limites'],
+    ['duvida-questao','3. Dúvida que ainda precisa ser respondida'],['recorte-questao','4. Recorte da investigação'],
+    ['rascunho-questao','5. Rascunho da pergunta e revisão'],['central-questao','6. Problema de pesquisa — pergunta central'],
+    ['viabilidade-questao','7. Como investigar e avaliar a resposta'],['paragrafo-questao','8. Parágrafo de problematização']
+  ]);
   function configurarCheckpoint(botaoId,feedbackId,nome,correta,positivo,negativo) {
     const check=document.getElementById(botaoId);
     if(!check) return;
@@ -87,4 +93,7 @@
   configurarCheckpoint('conferir-campo','feedback-campo','checkpoint-campo','b',
     'Correto. Três de cinco é uma evidência limitada ao conjunto observado. Registre a amostra e não generalize para outros contextos.',
     'Reveja: não altere resultados nem extrapole cinco observações para todo o setor. Descreva os dados como foram registrados.');
+  configurarCheckpoint('conferir-questao','feedback-questao','checkpoint-questao','b',
+    'Correto. A pergunta delimita a atividade, permite investigar e avaliar respostas e não escolhe previamente uma tecnologia.',
+    'Reveja: não escolha uma solução antes de investigar nem atribua culpa sem evidências. Delimite o que precisa descobrir.');
 })();
