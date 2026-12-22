@@ -72,6 +72,16 @@
     ['prioridade-hipotese','5. Prioridade e motivo'],['verificacao-hipotese','6. Plano inicial de verificação'],
     ['treino-hipotese','7. Exercício didático — registro separado'],['paragrafo-hipotese','8. Parágrafo de hipóteses']
   ]);
+  configurarRegistro('caderno-objetivos','objetivos-status',8,'Objetivos (rascunho para revisão)',[
+    ["pergunta-objetivos", "1. Pergunta central"],
+    ["base-objetivos", "2. Hipóteses e indicadores"],
+    ["geral-objetivos", "3. Objetivo geral"],
+    ["especificos-objetivos", "4. Objetivos específicos"],
+    ["evidencias-objetivos", "5. Como saber se cada objetivo foi cumprido?"],
+    ["limites-objetivos", "6. Recorte e condições de realização"],
+    ["treino-objetivos", "7. Exercício didático - reescrita"],
+    ["revisao-objetivos", "8. Revisão e próximos passos"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -120,4 +130,7 @@
   configurarCheckpoint('conferir-hipoteses','feedback-hipoteses','checkpoint-hipoteses','b',
     'Correto. A hipótese apresenta uma condição e um resultado observável, sem ter sido comprovada e sem escolher antecipadamente a tecnologia.',
     'Reveja: criar um aplicativo é uma ação; afirmar que tudo já foi resolvido é uma conclusão não demonstrada. Procure a resposta provisória que poderá ser investigada.');
+  configurarCheckpoint('conferir-objetivos','feedback-objetivos','checkpoint-objetivos','b',
+    'Correto. O objetivo indica a finalidade do trabalho e prevê desenvolvimento e avaliação, sem escolher a tecnologia ou garantir melhoria.',
+    'Reveja: uma lista de funções ou uma promessa de 100% não define um objetivo investigável. Procure a finalidade delimitada, que possa ser avaliada.');
 })();

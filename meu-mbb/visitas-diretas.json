@@ -3133,5 +3133,30 @@
       ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20definir%20objetivos"
     ]
+  },
+  "pages/tcc/08-definindo-objetivos.html": {
+    "conteudo_id": "tcc-08",
+    "titulo": "TCC — Etapa 8: Definindo objetivos gerais e específicos",
+    "versao_conteudo": 1,
+    "localizacao_atual": "pages/tcc/08-definindo-objetivos.html",
+    "ancoras": [
+      "objetivos-conceito",
+      ":~:text=Retomando%20a%20Conecta",
+      "objetivo-geral",
+      ":~:text=Objetivo%20geral%20%E2%80%94%20caso%20fict%C3%ADcio",
+      "objetivos-especificos",
+      ":~:text=Objetivos%20espec%C3%ADficos%20%E2%80%94%20caso%20fict%C3%ADcio",
+      "objetivos-evidencias",
+      ":~:text=Conecta%20%E2%80%94%20evid%C3%AAncias%20previstas%20para%20os%20cinco%20objetivos",
+      "objetivos-recorte",
+      "objetivos-pratica",
+      ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20registre%20os%20objetivos%20do%20TCC",
+      ":~:text=Checkpoint%20%E2%80%94%20Qual%20%C3%A9%20um%20objetivo%20geral%20adequado%3F",
+      "entrega-documento",
+      ":~:text=O%20que%20deve%20constar%20no%20documento",
+      ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
+      ":~:text=Pr%C3%B3xima%20necessidade%3A%20justificar%20o%20projeto"
+    ]
   }
 }

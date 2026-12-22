@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04','05','06','07']) {
+    for (const stage of ['01','02','03','04','05','06','07','08']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -216,6 +216,28 @@ try {
           for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-hipoteses','#hipoteses-status',[/REGISTRO 7/,/Identificadores padronizados/,/Treino fictício/,/Comparar acertos e buscas/]);
+      } else if (stage==='07') {
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-08');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 8: '+width);
+        assert.equal(await page.$eval('#objetivos-pratica ~ .tcc-example',n=>n.open),false);
+        await clicar('#objetivos-pratica ~ .tcc-example summary');
+        assert.equal(await page.$eval('#objetivos-pratica ~ .tcc-example',n=>n.open),true);
+        await clicar('#conferir-objetivos');
+        assert.match(await page.$eval('#feedback-objetivos',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-objetivos"][value="a"]');
+        await clicar('#conferir-objetivos');
+        assert.equal(await page.$eval('#feedback-objetivos',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-objetivos"][value="b"]');
+        await clicar('#conferir-objetivos');
+        assert.equal(await page.$eval('#feedback-objetivos',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'pergunta-objetivos':'Como facilitar a consulta de empréstimos?', 'base-objetivos':'Hipóteses provisórias; acertos e buscas', 'geral-objetivos':'Desenvolver e avaliar uma solução tecnológica', 'especificos-objetivos':'Identificar, comparar, definir, desenvolver e avaliar', 'evidencias-objetivos':'Registros, requisitos, produto e testes', 'limites-objetivos':'Biblioteca; acesso autorizado a confirmar', 'treino-objetivos':'Treino fictício: reescrever sem prometer sucesso', 'revisao-objetivos':'Retirei a escolha antecipada do aplicativo'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-objetivos','#objetivos-status',[/REGISTRO 8/,/Desenvolver e avaliar uma solução tecnológica/,/produto e testes/,/Retirei a escolha antecipada/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -230,6 +252,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/05-investigando-a-realidade.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/06-formulando-o-problema.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/07-construindo-hipoteses.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/08-definindo-objetivos.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }
