@@ -169,6 +169,21 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
       ("paragrafo-hipotese","8. Parágrafo de hipóteses","Relacione pergunta, hipótese prioritária, fundamento e forma de verificação.",
        "Para responder à pergunta sobre como facilitar a consulta a informações atualizadas sobre os consertos, supõe-se que reunir as informações necessárias em um registro atualizado poderá permitir aos atendentes localizar corretamente o andamento com menos buscas. A hipótese se relaciona à simulação do Registro 5, em que três de cinco consultas recorreram a mais de uma fonte, e ao conceito de registro estudado no Registro 4. Será investigada comparando consultas equivalentes, por meio da localização correta do status e do número de fontes buscadas. A rotina de atualização também será considerada, pois os dados simulados não comprovam causas nem resultados reais.")
     ]
+  },
+  8: {
+    "title": "Definindo objetivos gerais e específicos",
+    "deliverable": "Registro de objetivos do TCC",
+    "team": "Equipe exemplo - 3º DS (simulação)",
+    "fields": [
+      ("pergunta-objetivos", "1. Pergunta central", "Transcreva a pergunta do Registro 6.", "Como facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada?"),
+      ("base-objetivos", "2. Hipóteses e indicadores", "Retome H1, a alternativa e os critérios de verificação do Registro 7.", "H1: reunir registros atualizados poderá facilitar a localização correta com menos buscas. H2: uma rotina de atualização poderá aumentar a frequência de localização do status atualizado, mesmo com registros separados. Comparar acertos (referência autorizada e atualizada) e fontes buscadas. H1 recebe apoio com acertos iguais ou melhores e menos buscas; H2, com maior correspondência à referência. Dados insuficientes: inconclusivo. As cinco consultas do Registro 5 foram simuladas."),
+      ("geral-objetivos", "3. Objetivo geral", "Escreva o que o TCC pretende alcançar, sem garantir um resultado.", "Desenvolver e avaliar uma solução tecnológica para facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada."),
+      ("especificos-objetivos", "4. Objetivos específicos", "Enumere ações necessárias, em ordem lógica, começando por verbos no infinitivo.", "1. Identificar as informações necessárias ao atendimento e como são registradas, atualizadas e consultadas.\n2. Comparar alternativas de organização e atualização das informações, considerando as hipóteses do Registro 7.\n3. Definir os requisitos da solução e selecionar uma alternativa técnica e economicamente viável.\n4. Desenvolver um produto ou protótipo funcional de acordo com os requisitos definidos.\n5. Avaliar a solução em consultas equivalentes, considerando a localização correta do status, o número de fontes buscadas e os limites dos resultados."),
+      ("evidencias-objetivos", "5. Como saber se cada objetivo foi cumprido?", "Para cada número do item 4, indique o registro, produto ou evidência prevista.", "1. Fichamento, registros autorizados e descrição do fluxo de consulta e atualização.\n2. Quadro comparativo das alternativas; registrar acertos, fontes consultadas e correspondência do status com a referência atualizada.\n3. Requisitos, análise de recursos e custos e motivo da escolha.\n4. Produto ou protótipo funcional e registro das funções implementadas.\n5. Fichas dos testes em condições equivalentes, comparação dos indicadores e discussão dos limites, inclusive se a hipótese não receber apoio."),
+      ("limites-objetivos", "6. Recorte e condições de realização", "O que fica de fora? Que recursos, acesso, tempo ou autorizações precisam ser verificados?", "Dentro: consulta ao andamento de consertos no atendimento; atendentes e responsáveis pela atualização. Fora: estoque, pagamentos e diagnóstico técnico. Confirmar acesso autorizado, disponibilidade da equipe, dados de teste, prazo, equipamentos e custos; avaliar a viabilidade na Etapa 10. Não definir linguagem, plataforma ou tecnologia nesta etapa."),
+      ("treino-objetivos", "7. Exercício didático - reescrita", "Corrija as duas frases do exercício da biblioteca e explique o que mudou.", "Biblioteca (treino, separado do TCC da Conecta). A: Identificar como os registros de empréstimos são organizados e consultados. B: Comparar a localização correta dos registros e o número de fontes buscadas antes e depois da alteração, em tarefas equivalentes. A primeira frase ficou clara e investigável, sem escolher aplicativo; a segunda não promete eficiência de 100%, mas prevê uma comparação."),
+      ("revisao-objetivos", "8. Revisão e próximos passos", "Registre o ajuste que fez, ou por que manteve os objetivos, e o que falta confirmar.", "Retirei do rascunho a ideia de criar um aplicativo com todas as funções. O objetivo geral responde à mesma pergunta do Registro 6, e os cinco objetivos específicos articulam pesquisa, comparação, seleção, produto e avaliação. H1 e H2 continuam provisórias. Ainda precisamos confirmar recursos, acesso e prazo. A Etapa 9 justificará a relevância do trabalho; a Etapa 10 avaliará a viabilidade. Caso a investigação mude o problema, revisaremos os Registros 6, 7 e 8."),
+    ]
   }
 }
 W,H=A4
@@ -214,6 +229,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 8:
+        groups = [stage["fields"][:3],stage["fields"][3:5],stage["fields"][5:]]
     elif n in (6, 7):
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:]]
     else:
@@ -244,6 +261,9 @@ def create(n,stage,filled):
         if n==7:
             intro = ("CASO FICTÍCIO: hipóteses e plano provisórios; treino separado, sem coleta ou teste real de produto."
                      if filled else "Use as evidências do Caderno e registre o treino à parte. Se faltar espaço, acrescente páginas em um editor de texto.")
+        if n==8:
+            intro = ("CASO FICTÍCIO: objetivos e evidências previstas, sem coleta real nem resultado de produto."
+                     if filled else "Use os Registros 6 e 7. Se faltar espaço, acrescente páginas em um editor de texto. Salve em PDF.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -266,6 +286,10 @@ def create(n,stage,filled):
                 height={"pergunta-hipotese":100,"base-hipotese":150,"principal-hipotese":115,
                         "alternativa-hipotese":100,"prioridade-hipotese":115,"verificacao-hipotese":210,
                         "treino-hipotese":210,"paragrafo-hipotese":210}[key]
+            if n==8:
+                height={"pergunta-objetivos":92,"base-objetivos":145,"geral-objetivos":115,
+                        "especificos-objetivos":225,"evidencias-objetivos":225,
+                        "limites-objetivos":135,"treino-objetivos":145,"revisao-objetivos":150}[key]
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
