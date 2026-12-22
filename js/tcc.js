@@ -41,6 +41,11 @@
     ['situacao','1. Contexto e atividade'],['dificuldade','2. Dificuldade e pessoas afetadas'],['origem','3. Origem da informação'],
     ['necessidade','4. Necessidade e possíveis causas'],['verificar','5. O que ainda falta verificar'],['paragrafo','6. Parágrafo inicial']
   ]);
+  configurarRegistro('caderno-tema','tema-status',3,'Tema delimitado (rascunho para revisão)',[
+    ['assunto','1. Assunto amplo'],['tema-inicial','2. Tema inicial e relação com a dificuldade'],
+    ['contexto-tema','3. Atividade, contexto e pessoas'],['limites','4. Limites do estudo (dentro e fora)'],
+    ['escolha','5. Motivo da escolha'],['tema-final','6. Tema delimitado provisório']
+  ]);
   function configurarCheckpoint(botaoId,feedbackId,nome,correta,positivo,negativo) {
     const check=document.getElementById(botaoId);
     if(!check) return;
@@ -59,4 +64,7 @@
   configurarCheckpoint('conferir-problema','feedback-problema','checkpoint-problema','c',
     'Correto. Essa alternativa descreve uma atividade e uma dificuldade que podem ser verificadas, sem decidir o software.',
     'Reveja: a falta de um aplicativo ou a promessa de eliminar atrasos não descreve a situação concreta. Procure o relato que mostra o que acontece.');
+  configurarCheckpoint('conferir-tema','feedback-tema','checkpoint-tema','b',
+    'Correto. O tema indica qual atividade será estudada e em qual contexto, sem prometer uma solução.',
+    'Reveja: um tema delimitado nasce da dificuldade identificada e indica o recorte do estudo, não uma lista de funções ou uma área ampla.');
 })();

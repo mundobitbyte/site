@@ -2917,7 +2917,7 @@
   "pages/tcc/index.html": {
     "conteudo_id": "tcc-inicio",
     "titulo": "TCC — Da ideia à solução tecnológica",
-    "versao_conteudo": 2,
+    "versao_conteudo": 3,
     "localizacao_atual": "pages/tcc/index.html",
     "ancoras": [
       ":~:text=O%20trabalho%20tem%20duas%20partes%20que%20caminham%20juntas",
@@ -2984,6 +2984,33 @@
       ":~:text=O%20que%20deve%20constar%20no%20documento",
       ":~:text=Como%20fazer%20e%20entregar",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20escolher%20e%20delimitar%20o%20tema"
+    ]
+  },
+  "pages/tcc/03-escolhendo-delimitando-tema.html": {
+    "conteudo_id": "tcc-03",
+    "titulo": "TCC — Etapa 3: Escolhendo e delimitando o tema",
+    "versao_conteudo": 1,
+    "localizacao_atual": "pages/tcc/03-escolhendo-delimitando-tema.html",
+    "ancoras": [
+      ":~:text=Por%20que%20precisamos%20escolher%20um%20foco%3F",
+      "tema-e-delimitacao",
+      ":~:text=Do%20amplo%20ao%20espec%C3%ADfico",
+      "escolher-tema",
+      "limites-do-estudo",
+      ":~:text=Qual%20atividade%3F",
+      ":~:text=Em%20qual%20contexto%3F",
+      ":~:text=Quem%20est%C3%A1%20envolvido%3F",
+      ":~:text=O%20que%20ficar%C3%A1%20de%20fora%3F",
+      ":~:text=Um%20erro%20comum%3A%20confundir%20tema%20com%20lista%20de%20funcionalidades",
+      "escrever-tema",
+      ":~:text=Exemplo%20de%20tema%20delimitado",
+      ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20delimite%20o%20tema%20do%20seu%20TCC",
+      ":~:text=Checkpoint%20%E2%80%94%20Qual%20tema%20est%C3%A1%20melhor%20delimitado%3F",
+      ":~:text=Antes%20de%20avan%C3%A7ar",
+      "entrega-documento",
+      ":~:text=O%20que%20deve%20constar%20no%20documento",
+      ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Pr%C3%B3xima%20necessidade%3A%20aprender%20a%20pesquisar"
     ]
   }
 }

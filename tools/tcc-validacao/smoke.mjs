@@ -12,6 +12,27 @@ assert.ok(executablePath, 'Chromium não encontrado');
 const browser = await puppeteer.launch({executablePath, headless:true, args:['--no-sandbox','--disable-dev-shm-usage']});
 try {
   const page = await browser.newPage();
+  // Use movimento reduzido na automação e centralize o alvo antes de clicar:
+  // uma posição dentro da viewport pode estar encoberta pelo cabeçalho fixo.
+  await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+  async function clicar(selector) {
+    await page.$eval(selector, node=>node.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+    await page.waitForFunction(selector=>{
+      const node=document.querySelector(selector);
+      if(!node) return false;
+      const r=node.getBoundingClientRect();
+      return node.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+    },{timeout:10000},selector);
+    await page.click(selector);
+  }
+  async function conferirRegistro(formSelector,statusSelector,expressions) {
+    assert.ok(await page.$eval(formSelector,form=>form.checkValidity()),'Formulário inválido: '+formSelector);
+    await clicar(formSelector+' button[type="submit"]');
+    await page.waitForFunction(()=>window.registroTeste instanceof Promise,{timeout:10000});
+    const registro=await page.evaluate(()=>window.registroTeste);
+    for(const expression of expressions) assert.match(registro,expression);
+    assert.match(await page.$eval(statusSelector,node=>node.textContent),/Download solicitado/);
+  }
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   // A validação é pública, offline em relação a serviços externos e não usa conta real.
@@ -23,35 +44,32 @@ try {
     await page.goto(base+'/pages/tcc/index.html', {waitUntil:'networkidle0'});
     assert.equal(await page.$eval('h1', n=>n.textContent), 'Da ideia à solução tecnológica');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Overflow inicial: '+width);
-    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('.tcc-hero-action a')]);
+    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.tcc-hero-action a')]);
     assert.ok(page.url().endsWith('/01-por-onde-comecar.html'));
     assert.equal(await page.$eval('body', n=>n.dataset.conteudoId), 'tcc-01');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Overflow Etapa 1: '+width);
     assert.equal(await page.$$eval('.mbb-busca-global', n=>n.length),1);
     if(width<=820){
-      await page.click('#menuToggle');
+      await clicar('#menuToggle');
       assert.equal(await page.$eval('#menuToggle',n=>n.getAttribute('aria-expanded')),'true');
       await page.keyboard.press('Escape');
       assert.equal(await page.$eval('#menuToggle',n=>n.getAttribute('aria-expanded')),'false');
     }
-    await page.click('#conferir');
+    await clicar('#conferir');
     assert.match(await page.$eval('#feedback',n=>n.textContent),/Escolha/);
-    await page.click('input[name="checkpoint"][value="a"]');
-    await page.click('#conferir');
+    await clicar('input[name="checkpoint"][value="a"]');
+    await clicar('#conferir');
     assert.equal(await page.$eval('#feedback',n=>n.dataset.result),'incorrect');
-    await page.click('input[name="checkpoint"][value="b"]');
-    await page.click('#conferir');
+    await clicar('input[name="checkpoint"][value="b"]');
+    await clicar('#conferir');
     assert.equal(await page.$eval('#feedback',n=>n.dataset.result),'correct');
     await page.evaluate(()=>{
       const original=URL.createObjectURL.bind(URL);
       URL.createObjectURL=blob=>{ window.registroTeste=blob.text(); return original(blob); };
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
-    await page.click('#caderno button[type="submit"]');
-    const registro=await page.evaluate(()=>window.registroTeste);
-    assert.match(registro,/Empréstimos em papel/);
-    assert.match(registro,/Como são registrados/);
-    for (const stage of ['01','02']) {
+    await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
+    for (const stage of ['01','02','03']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -61,28 +79,44 @@ try {
         assert.equal(Buffer.from(await res.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
         assert.ok(await page.$eval('#entregavel', (n,url)=>Array.from(n.querySelectorAll('a')).some(a=>a.href===url),url));
       }
-      await page.click('#entregavel summary');
+      await clicar('#entregavel summary');
       assert.equal(await page.$eval('#entregavel details',n=>n.open),true);
       if(stage==='01'){
-        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('.next-card a.tcc-button')]);
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
         assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-02');
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 2: '+width);
-        await page.click('#conferir-problema');
+        await clicar('#conferir-problema');
         assert.match(await page.$eval('#feedback-problema',n=>n.textContent),/Escolha/);
-        await page.click('input[name="checkpoint-problema"][value="a"]');
-        await page.click('#conferir-problema');
+        await clicar('input[name="checkpoint-problema"][value="a"]');
+        await clicar('#conferir-problema');
         assert.equal(await page.$eval('#feedback-problema',n=>n.dataset.result),'incorrect');
-        await page.click('input[name="checkpoint-problema"][value="c"]');
-        await page.click('#conferir-problema');
+        await clicar('input[name="checkpoint-problema"][value="c"]');
+        await clicar('#conferir-problema');
         assert.equal(await page.$eval('#feedback-problema',n=>n.dataset.result),'correct');
         await page.evaluate(()=>{
           const original=URL.createObjectURL.bind(URL);
           URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
           for(const [id,value] of Object.entries({situacao:'Biblioteca',dificuldade:'Empréstimos em papel',origem:'Relato informal',necessidade:'Localizar os registros',verificar:'Observar com autorização',paragrafo:'A biblioteca usa fichas. A consulta exige busca nos registros. Ainda falta verificar a organização.'})) document.getElementById(id).value=value;
         });
-        await page.click('#caderno-problema button[type="submit"]');
-        assert.match(await page.evaluate(()=>window.registroTeste),/Relato informal/);
-        assert.match(await page.evaluate(()=>window.registroTeste),/Ainda falta verificar/);
+        await conferirRegistro('#caderno-problema','#problema-status',[/Relato informal/,/Ainda falta verificar/]);
+      } else if (stage==='02') {
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-03');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 3: '+width);
+        await clicar('#conferir-tema');
+        assert.match(await page.$eval('#feedback-tema',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-tema"][value="a"]');
+        await clicar('#conferir-tema');
+        assert.equal(await page.$eval('#feedback-tema',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-tema"][value="b"]');
+        await clicar('#conferir-tema');
+        assert.equal(await page.$eval('#feedback-tema',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          for(const [id,value] of Object.entries({assunto:'Sistemas de informação','tema-inicial':'Registros de empréstimos','contexto-tema':'Biblioteca da escola; responsáveis e estudantes',limites:'Dentro: empréstimos. Fora: compras de livros.',escolha:'Necessidade a verificar; acesso a confirmar.','tema-final':'Organização e consulta dos registros de empréstimos na biblioteca da escola.'})) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-tema','#tema-status',[/Fora: compras de livros/,/Organização e consulta dos registros/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -92,6 +126,7 @@ try {
   await page.goto(base+'/meu-mbb/pesquisar.html?q=TCC',{waitUntil:'networkidle0'});
   await page.waitForSelector('#resultados a[href*="pages/tcc/01-por-onde-comecar.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/02-encontrando-problema-real.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/03-escolhendo-delimitando-tema.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }
