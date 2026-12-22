@@ -6,7 +6,7 @@
 <meta name="description" content="Segunda etapa de TCC: aprenda a reconhecer necessidades reais, distinguir problemas de soluções e registrar evidências iniciais.">
 <title>Etapa 2 — Encontrando um problema real | Mundo bit Byte</title>
 <link rel="stylesheet" href="../../css/analise-sistemas.css">
-<link rel="stylesheet" href="../../css/tcc.css?v=etapa-02">
+<link rel="stylesheet" href="../../css/tcc.css?v=revisao-autonomia-1">
 </head><body class="tcc" data-stage="2" data-mbb-area="Programação e Desenvolvimento" data-mbb-modulo="TCC" data-mbb-trilha="Planejamento e Desenvolvimento" data-conteudo-id="tcc-02" data-versao-conteudo="2">
 <a class="tcc-skip" href="#conteudo">Ir para o conteúdo</a>
 <header class="course-header">
@@ -30,6 +30,7 @@
 </nav>
 <main class="course-main" id="conteudo" tabindex="-1"><div class="content-wrap">
 <section class="hero"><p class="small">Etapa 2 · Planejamento</p><h1>Encontrando um problema real</h1><p>Você já fez o primeiro registro do seu TCC. Agora vamos verificar se a situação que descreveu representa uma dificuldade concreta e merece ser investigada.</p></section>
+<div class="card tcc-start"><p><strong>Antes de começar:</strong> Abra o Registro 1. Confira a atividade, as pessoas e a dúvida inicial. Se ainda não concluiu o registro necessário, <a href="01-por-onde-comecar.html">retome a etapa anterior</a>.</p></div>
 
 <article class="chapter">
 <h2>Ter uma ideia de aplicativo não é o mesmo que encontrar um problema</h2>
@@ -70,6 +71,7 @@
 <p>No exemplo Conecta, podemos investigar se os procedimentos de atendimento acompanham a mudança nas formas de contato dos clientes e nos equipamentos que chegam para conserto. Não podemos afirmar que essa mudança acontece em toda assistência: procure dados do setor e observe o contexto local. Na etapa de pesquisa, vamos buscar fontes para compreender demandas, avanços e tendências, registrando o que ainda é apenas uma possibilidade.</p>
 <p>Considere também a realidade do ambiente: acesso à internet, equipamentos disponíveis, tempo das pessoas, segurança da informação e eventuais riscos à segurança ou ao meio ambiente. Esses fatores ajudarão a avaliar a viabilidade mais adiante.</p>
 
+<div class="card context-card" id="cenario-setor"><h3>Registre o cenário profissional, mesmo que ainda faltem respostas</h3><p>No item 1, indique o setor (tipo de atividade), município ou região e o ambiente. No item 5, escreva uma primeira hipótese ou dúvida para cada ponto:</p><ul><li><strong>Região:</strong> o que muda entre a realidade local e uma região mais ampla (estado ou país)?</li><li><strong>Avanços e ciclo de vida:</strong> como o serviço era feito, que tecnologias existem hoje e o que pode mudar?</li><li><strong>Demandas, tendências e lacunas:</strong> o que as pessoas procuram, que mudanças estão ocorrendo e o que ainda não é atendido?</li></ul><p><strong>Conecta:</strong> o setor é reparo de informática; a cidade do caso fictício não foi informada. A consulta de andamento é uma possível lacuna; investigar novas formas de acompanhamento, diferenças entre serviços locais e redes maiores e mudanças ao longo do tempo. A Etapa 4 buscará fontes reais; não suponha dados regionais.</p><p>Se não souber, escreva “a verificar” e indique como pretende descobrir. Ainda não é necessário concluir sobre o setor.</p></div>
 <h2 id="observar-sem-inventar">Como registrar o que já sabemos</h2>
 <p>O primeiro registro não precisa trazer uma pesquisa completa. Ele precisa mostrar honestamente de onde veio cada informação.</p>
 <ul>
@@ -95,11 +97,11 @@
 <p>Preencha o Registro 2. Respostas curtas e honestas são melhores que um texto bonito sem fundamento. Use funções e tipos de usuários, nunca dados pessoais ou informações confidenciais.</p>
 <form class="notebook tcc-form" id="caderno-problema">
 <div class="notebook-label">Caderno do TCC · Registro 2</div>
-<label for="situacao">1. Em qual ambiente e atividade a dificuldade aparece?</label><textarea id="situacao" rows="2" placeholder="Ex.: Atendimento em uma assistência técnica." required maxlength="600"></textarea>
+<label for="situacao">1. Em qual setor, região, ambiente e atividade a dificuldade aparece?</label><textarea id="situacao" rows="2" placeholder="Ex.: setor de reparo de informática, município/região, atendimento ao cliente." required maxlength="600"></textarea>
 <label for="dificuldade">2. O que acontece de concreto e quem pode ser afetado?</label><textarea id="dificuldade" rows="3" placeholder="Descreva a situação e a consequência, sem propor uma ferramenta." required maxlength="1000"></textarea>
 <label for="origem">3. Como vocês souberam disso?</label><textarea id="origem" rows="2" placeholder="Observação própria, relato informal ou ideia ainda a confirmar. Indique a origem sem dados pessoais." required maxlength="600"></textarea>
 <label for="necessidade">4. O que precisa melhorar e qual pode ser a causa?</label><textarea id="necessidade" rows="3" placeholder="Apresente a necessidade e a possível causa; se não souber a causa, escreva isso." required maxlength="1000"></textarea>
-<label for="verificar">5. O que falta verificar e como pretendem verificar, com orientação do professor?</label><textarea id="verificar" rows="3" placeholder="Ex.: Com autorização, observar como as informações são registradas." required maxlength="1000"></textarea>
+<label for="verificar">5. Que demandas, mudanças e lacunas precisam ser verificadas e como?</label><textarea id="verificar" rows="3" placeholder="Ex.: comparar região local e mais ampla, verificar mudanças, demanda e lacuna; indicar fontes e coleta autorizada." required maxlength="1000"></textarea>
 <label for="paragrafo">6. Escreva seu parágrafo de três frases.</label><textarea id="paragrafo" rows="5" placeholder="Contexto. Dificuldade. O que ainda precisa ser investigado." required maxlength="1800"></textarea>
 <p class="small">Este formulário não envia nem salva respostas no site. Baixe o registro e guarde junto com o Registro 1. Se modificar algo, identifique a nova versão no seu Caderno.</p>
 <button class="tcc-button" type="submit">Baixar rascunho editável (.txt)</button>
@@ -118,21 +120,21 @@
 </fieldset>
 <button class="tcc-button tcc-secondary" id="conferir-problema" type="button">Conferir resposta</button><p role="status" id="feedback-problema" aria-live="polite"></p>
 </div>
-<h3>Antes de avançar</h3>
-<ul class="tcc-checklist"><li>Descrevi uma dificuldade sem começar pelo software.</li><li>Separei o que observei, o que me relataram e o que ainda é suposição.</li><li>Identifiquei as pessoas que podem ser afetadas e a necessidade de melhoria.</li><li>Escrevi e guardei o Registro 2, sem inventar evidências.</li></ul>
+<p class="small">Depois de elaborar o PDF e comparar com o exemplo, faça a autoavaliação ao final da etapa.</p>
 </section>
 <section class="chapter" id="entregavel">
 <h2 id="entrega-documento">Entrega da etapa — Registro da situação-problema</h2>
 <p>Agora produza o documento da sua equipe com o que você aprendeu e registre as próprias respostas. O rascunho acima é apenas um auxílio; o entregável é o PDF concluído.</p>
 <h3>O que deve constar no documento</h3>
-<ul><li>Identificação da equipe e turma.</li><li>Contexto e atividade.</li><li>Dificuldade e pessoas afetadas.</li><li>Origem da informação: observação, relato ou possibilidade a confirmar.</li><li>Necessidade e possíveis causas.</li><li>O que ainda falta verificar e como.</li><li>Parágrafo inicial de três frases: contexto, dificuldade e investigação.</li></ul>
+<ul><li>Identificação da equipe e turma.</li><li>Contexto, setor, região e atividade.</li><li>Dificuldade e pessoas afetadas.</li><li>Origem da informação: observação, relato ou possibilidade a confirmar.</li><li>Necessidade e possíveis causas.</li><li>O que ainda falta verificar: contexto regional, avanços, ciclo de vida, demandas, tendências e lacunas, com plano de consulta a fontes e coleta autorizada.</li><li>Parágrafo inicial de três frases: contexto, dificuldade e investigação.</li></ul>
 <h3>Como fazer e entregar</h3>
 <ol><li>Baixe o modelo em branco e abra-o em um leitor de PDF que permita preencher campos. Se preferir, reproduza as mesmas seções em um editor de texto.</li><li>Preencha cada campo com suas próprias palavras. Revise se as informações estão claras e se não há dados inventados.</li><li>Salve ou exporte o documento em PDF, confira se todas as respostas estão visíveis e guarde-o com o nome <strong>TCC-Etapa-02-Equipe.pdf</strong>. Entregue o arquivo conforme orientação do professor.</li></ol>
-<p><a class="tcc-button" href="../../assets/pdf/tcc/etapa-02-modelo.pdf" download>Baixar modelo em branco (PDF)</a></p>
-<details class="card evidence-card tcc-example"><summary><strong>Já concluí meu documento — comparar com o exemplo</strong></summary><p>Consulte este modelo preenchido, elaborado para a aula com o caso fictício Conecta. Compare com seu próprio documento: você respondeu a todas as partes? Seu texto está claro? Você distinguiu fatos de suposições? Revise o que for necessário, sem copiar as respostas do exemplo.</p><p><a class="tcc-button tcc-secondary" href="../../assets/pdf/tcc/etapa-02-exemplo-preenchido.pdf" download>Baixar exemplo completamente preenchido (PDF)</a></p></details>
+<p><a class="tcc-button" href="../../assets/pdf/tcc/etapa-02-modelo.pdf?v=2" download>Baixar modelo em branco (PDF)</a></p>
+<details class="card evidence-card tcc-example"><summary><strong>Já concluí meu documento — comparar com o exemplo</strong></summary><p>Consulte este modelo preenchido, elaborado para a aula com o caso fictício Conecta. Compare com seu próprio documento: você respondeu a todas as partes? Seu texto está claro? Você distinguiu fatos de suposições? Revise o que for necessário, sem copiar as respostas do exemplo.</p><p><a class="tcc-button tcc-secondary" href="../../assets/pdf/tcc/etapa-02-exemplo-preenchido.pdf?v=2" download>Baixar exemplo completamente preenchido (PDF)</a></p></details>
+<div class="card evidence-card tcc-autoreview" id="autoavaliacao"><h3>Autoavaliação — posso avançar?</h3><p>Com seu PDF aberto, marque somente o que consegue demonstrar no próprio documento. Use os links de retorno quando uma resposta ainda não estiver adequada. A marcação é um apoio de estudo, não uma nota ou aprovação docente; não fica salva.</p><ul class="tcc-review-list"><li><label><input type="checkbox" name="revisao" value="1"><span>A descrição distingue dificuldade, necessidade, causas possíveis e origem da informação.</span></label><p class="small">Se não consigo indicar como soube da situação, revise o Registro 1 e não trate a suposição como fato. <a href="01-por-onde-comecar.html#entrega-documento">Retomar Etapa 1</a>.</p></li><li><label><input type="checkbox" name="revisao" value="2"><span>Localizei a atividade no setor e na região, registrei demandas, mudanças e lacunas ou indiquei o que falta pesquisar.</span></label><p class="small">Complete os itens 1 e 5; o que ainda não estiver confirmado deverá virar questão de pesquisa na Etapa 4. <a href="02-encontrando-problema-real.html#cenario-setor">Retomar Etapa 2</a>.</p></li><li><label><input type="checkbox" name="revisao" value="3"><span>O parágrafo traz contexto, dificuldade e o que verificar; não promete uma solução.</span></label><p class="small">Reescreva o item 6, com três frases, após conferir os itens 1 a 5. <a href="02-encontrando-problema-real.html#escrever-problema">Retomar Etapa 2</a>.</p></li></ul><p class="tcc-review-status" role="status" aria-live="polite"></p><p><strong>O que levar para a frente:</strong> O Registro 2 fundamentará a escolha do tema e a futura introdução; as causas ainda serão investigadas.</p><p class="small">Se revisou algo, salve a nova versão (por exemplo, v2) na pasta do Caderno, sem apagar a anterior. Anote o que mudou e por quê.</p></div>
 <div class="card next-card"><h3>Próxima necessidade: escolher e delimitar o tema</h3><p>Agora que você tem uma situação que pode investigar, precisaremos transformá-la em um tema possível de desenvolver durante o curso. Aprenderemos a definir limites para não tentar resolver tudo de uma vez.</p><p><a class="tcc-button" href="03-escolhendo-delimitando-tema.html">Etapa 3 — Escolhendo e delimitando o tema →</a></p><p><a class="action" href="01-por-onde-comecar.html">← Etapa 1</a> · <a class="action" href="index.html">Ver trilha do TCC</a></p></div>
 </section>
 </div></main></div>
-<script src="../../js/tcc.js?v=etapa-04"></script>
+<script src="../../js/tcc.js?v=revisao-autonomia-1"></script>
 <script src="../../js/mbb-busca-global.js?v=mbb-busca-2"></script>
 </body></html>

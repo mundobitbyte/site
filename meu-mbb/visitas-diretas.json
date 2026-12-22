@@ -2927,6 +2927,8 @@
       ":~:text=1%C2%BA%20semestre%20%E2%80%94%20Planejamento",
       ":~:text=2%C2%BA%20semestre%20%E2%80%94%20Desenvolvimento",
       ":~:text=O%20Caderno%20do%20TCC",
+      ":~:text=Como%20estudar%20e%20revisar%20por%20conta%20pr%C3%B3pria",
+      ":~:text=Uma%20mudan%C3%A7a%20pode%20afetar%20mais%20de%20um%20registro",
       ":~:text=Primeiro%20registro"
     ]
   },
@@ -2949,10 +2951,10 @@
       ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20primeiro%20registro",
       ":~:text=O%20que%20deve%20ficar%20guardado",
       ":~:text=Checkpoint%20%E2%80%94%20Voc%C3%AA%20entendeu%20por%20onde%20come%C3%A7ar%3F",
-      ":~:text=Antes%20de%20avan%C3%A7ar",
       "entrega-documento",
       ":~:text=O%20que%20deve%20constar%20no%20documento",
       ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20encontrar%20um%20problema%20real"
     ]
   },
@@ -2971,6 +2973,7 @@
       ":~:text=O%20que%20sabemos%20e%20o%20que%20precisamos%20descobrir",
       "cenario-profissional",
       ":~:text=O%20setor%20tamb%C3%A9m%20muda%20com%20o%20tempo",
+      ":~:text=Registre%20o%20cen%C3%A1rio%20profissional%2C%20mesmo%20que%20ainda%20faltem%20respostas",
       "observar-sem-inventar",
       ":~:text=Cuidado%20durante%20a%20investiga%C3%A7%C3%A3o",
       "escrever-problema",
@@ -2980,10 +2983,10 @@
       ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20escolha%20uma%20situa%C3%A7%C3%A3o%20para%20investigar",
       ":~:text=O%20que%20voc%C3%AA%20produziu%20nesta%20etapa%3F",
       ":~:text=Checkpoint%20%E2%80%94%20Voc%C3%AA%20consegue%20separar%20problema%20de%20solu%C3%A7%C3%A3o%3F",
-      ":~:text=Antes%20de%20avan%C3%A7ar",
       "entrega-documento",
       ":~:text=O%20que%20deve%20constar%20no%20documento",
       ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20escolher%20e%20delimitar%20o%20tema"
     ]
   },
@@ -3007,10 +3010,10 @@
       ":~:text=Exemplo%20de%20tema%20delimitado",
       ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20delimite%20o%20tema%20do%20seu%20TCC",
       ":~:text=Checkpoint%20%E2%80%94%20Qual%20tema%20est%C3%A1%20melhor%20delimitado%3F",
-      ":~:text=Antes%20de%20avan%C3%A7ar",
       "entrega-documento",
       ":~:text=O%20que%20deve%20constar%20no%20documento",
       ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20aprender%20a%20pesquisar"
     ]
   },
@@ -3026,6 +3029,7 @@
       ":~:text=Pesquisa%20documental",
       ":~:text=E%20a%20pesquisa%20emp%C3%ADrica%3F",
       "buscar-fontes",
+      ":~:text=Da%20d%C3%BAvida%20do%20setor%20%C3%A0%20evid%C3%AAncia",
       "avaliar-fontes",
       "fichamento",
       "exemplo-fontes",
@@ -3034,10 +3038,10 @@
       ":~:text=Passando%20do%20fichamento%20para%20a%20escrita%20acad%C3%AAmica",
       ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20procure%20e%20registre%20duas%20fontes%20reais",
       ":~:text=Checkpoint%20%E2%80%94%20Uma%20fonte%20j%C3%A1%20comprova%20o%20problema%3F",
-      ":~:text=Antes%20de%20avan%C3%A7ar",
       "entrega-documento",
       ":~:text=O%20que%20deve%20constar%20no%20documento",
       ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20investigar%20a%20realidade"
     ]
   },
@@ -3060,15 +3064,17 @@
       ":~:text=Perguntas%20que%20ajudam%20a%20investigar",
       ":~:text=Uma%20ficha%20de%20observa%C3%A7%C3%A3o%20para%20a%20Conecta",
       "planejar-coleta",
+      ":~:text=Treine%20sozinho%20enquanto%20aguarda%20autoriza%C3%A7%C3%A3o",
       "organizar-dados",
       ":~:text=Exemplo%20exclusivamente%20simulado%20%E2%80%94%20n%C3%A3o%20%C3%A9%20pesquisa%20real",
+      ":~:text=Organize%20em%20planilha%2C%20tabela%20e%20gr%C3%A1fico",
       ":~:text=Escreva%20a%20primeira%20leitura%20em%20tr%C3%AAs%20frases",
       ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20investigue%20sua%20situa%C3%A7%C3%A3o",
       ":~:text=Checkpoint%20%E2%80%94%20Uma%20pesquisa%20pequena%20prova%20uma%20regra%20geral%3F",
-      ":~:text=Antes%20de%20avan%C3%A7ar",
       "entrega-documento",
       ":~:text=O%20que%20deve%20constar%20no%20documento",
       ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20formular%20o%20problema%20de%20pesquisa"
     ]
   },
@@ -3083,6 +3089,7 @@
       ":~:text=Problema%20de%20pesquisa",
       "evidencias",
       ":~:text=Retomando%20a%20Conecta%20%E2%80%94%20simula%C3%A7%C3%A3o%20did%C3%A1tica",
+      ":~:text=Saiba%20de%20onde%20veio%20cada%20afirma%C3%A7%C3%A3o",
       "recorte",
       "pergunta-central",
       ":~:text=Rascunho%20que%20precisa%20ser%20revisto",
@@ -3092,10 +3099,10 @@
       ":~:text=Exemplo%20de%20escrita%20%E2%80%94%20caso%20fict%C3%ADcio",
       ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20escreva%20a%20pergunta%20central%20do%20TCC",
       ":~:text=Checkpoint%20%E2%80%94%20Qual%20pergunta%20orienta%20melhor%20um%20TCC%3F",
-      ":~:text=Antes%20de%20avan%C3%A7ar",
       "entrega-documento",
       ":~:text=O%20que%20deve%20constar%20no%20documento",
       ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20construir%20hip%C3%B3teses"
     ]
   }

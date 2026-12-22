@@ -31,16 +31,16 @@ STAGES = {
     "deliverable":"Registro da situação-problema",
     "team":"Equipe exemplo - 3º DS (simulação)",
     "fields":[
-      ("situacao","1. Contexto e atividade","Em qual ambiente e atividade a dificuldade aparece?",
-       "Assistência técnica de informática. A atividade é consultar o andamento do conserto para responder às dúvidas dos clientes."),
+      ("situacao","1. Contexto e atividade","Em qual setor, região, ambiente e atividade a dificuldade aparece?",
+       "Setor: reparo de informática. Região: não informada no cenário fictício. Ambiente: atendimento de assistência técnica. Atividade: consultar o andamento do conserto para responder ao cliente."),
       ("dificuldade","2. Dificuldade e pessoas afetadas","O que acontece de concreto e quem pode ser afetado?",
        "No cenário fictício, o atendente procura informações em fichas e mensagens e consulta o técnico. Isso dificulta a localização das informações necessárias e afeta o atendimento e o cliente que aguarda uma resposta."),
       ("origem","3. Origem da informação","Observação, relato ou possibilidade ainda a confirmar?",
        "Descrição do caso fictício Conecta apresentada nas aulas. Não houve observação real, entrevistas ou coleta de dados; é um exercício de aprendizagem."),
       ("necessidade","4. Necessidade e possíveis causas","O que precisa melhorar e qual pode ser a causa?",
        "A necessidade é localizar informações confiáveis sobre o andamento do serviço. A separação ou desatualização dos registros pode ser uma causa; isso ainda precisa ser verificado."),
-      ("verificar","5. O que ainda falta verificar","O que investigar e como, com orientação do professor?",
-       "Em um ambiente real autorizado, observar como o registro é feito e atualizado e conversar com responsáveis sobre as consultas. Não coletar dados pessoais. A equipe deverá combinar o procedimento com o professor."),
+      ("verificar","5. O que ainda falta verificar","Indique região, mudanças, ciclo do setor, demandas, lacunas, fontes e como verificar.",
+       "A verificar: diferenças entre a assistência local e redes maiores; mudanças nas formas de atendimento e tecnologias ao longo do tempo; demanda de consulta ao status e possíveis lacunas. Buscar fontes públicas do setor e da região. Depois, em ambiente autorizado, observar registros e conversar com responsáveis, sem dados pessoais. Não há dados regionais ou tendências confirmadas no caso fictício."),
       ("paragrafo","6. Parágrafo inicial","Escreva três frases: contexto, dificuldade e investigação.",
        "No cenário apresentado da assistência técnica, o atendente consulta diferentes registros para informar o andamento do conserto ao cliente. Essa situação dificulta a localização das informações necessárias ao atendimento. É preciso verificar como os registros são organizados e atualizados para compreender os fatores envolvidos.")
     ]
@@ -87,8 +87,8 @@ STAGES = {
        "O guia explica como acompanhar um conserto pelo dispositivo e mostra as mudanças de situação no reparo por envio: da solicitação à atribuição de um técnico, à execução e ao envio do aparelho reparado."),
       ("doc-limite","9. Fonte documental - utilidade e limites","Como ajuda? O que não pode ser generalizado?",
        "Oferece um exemplo de procedimento de atendimento e comunicação de etapas. Refere-se ao serviço da Samsung, com recursos que variam por país; não descreve todas as assistências técnicas. Não demonstra que o mesmo fluxo seja adequado à Conecta."),
-      ("sintese-pesquisa","10. Síntese inicial e o que investigar","Relacione fontes e tema, atribua as ideias e indique o próximo passo.",
-       "Marins e Guarienti (2019) ajudam a entender a composição de um registro. A documentação pública da Samsung (2026) mostra uma forma de comunicar etapas de um reparo. Precisamos investigar quais informações as pessoas consultam, quando são atualizadas e como o andamento é informado na realidade da equipe.")
+      ("sintese-pesquisa","10. Síntese inicial e o que investigar","Relacione fontes, tema e cenário do setor/região; indique buscas, limites e próximo passo.",
+       "Marins e Guarienti (2019) explicam a composição de registros. Samsung (2026) mostra acompanhamento digital de reparo e informa que o recurso varia por país. É um exemplo de tecnologia, não uma tendência comprovada. A Conecta não tem região definida. Os dois textos não comprovam o ciclo do setor nem demandas locais. Em pesquisa real, buscar dados do município/estado no IBGE e fontes específicas do setor, comparando períodos quando possível; verificar na coleta quais informações são consultadas e atualizadas. Anexar fichas de fontes adicionais realmente consultadas.")
     ]
   },
   5: {
@@ -112,8 +112,8 @@ STAGES = {
        "Somente simulação didática no balcão fictício da Conecta (data e horário imaginados: 10/03/2027, 14h às 15h). Versão demonstrada: 2. Quantidade planejada: 5 consultas; quantidade simulada: 5. Nenhuma consulta real, visita, autorização ou participante real. Desvio ilustrativo: nenhum caso simulado foi excluído. No TCC da equipe, este item deverá registrar as datas, autorizações e quantidades efetivas."),
       ("dados-campo","8. Dados obtidos","Registre todos os dados sem identificação pessoal; use lista, tabela ou anexo.",
        "DADOS FICTÍCIOS - apenas demonstração de preenchimento.\nCódigo | Fontes | Localizou? | Observação\nE01 | F | Sim | Encontrou o andamento na ficha.\nE02 | F + M | Sim | Ficha sem a informação solicitada; encontrou nas mensagens.\nE03 | F + T | Sim | Ficha sem o status; consultou o técnico.\nE04 | F | Não | Ficha não mostrava a informação solicitada.\nE05 | F + M | Sim | Consultou a ficha e encontrou a informação nas mensagens.\nLegenda: F = ficha; M = mensagens; T = técnico. Nenhum dado real foi coletado."),
-      ("leitura-campo","9. Organização e leitura inicial","Apresente contagens e total ou temas recorrentes; indique o que os dados sugerem.",
-       "Nos cinco registros fictícios, três (E02, E03, E05) envolvem mais de uma fonte e dois (E01, E04) apenas a ficha. Em quatro, a informação foi localizada; em um, não. No cenário simulado, isso ilustraria a necessidade de investigar a organização e atualização dos registros. Essas contagens não são resultados reais e não demonstram causa ou eficácia de um sistema."),
+      ("leitura-campo","9. Organização e leitura inicial","Inclua tabela ou temas, gráfico/esquema pertinente (ou justificativa) e leitura inicial.",
+       "Tabela-resumo: localizou Sim = 4; Não = 1; total = 5. Três (E02, E03, E05) usaram mais de uma fonte; dois apenas a ficha. Conforme o gráfico, em uma consulta não se localizou a informação. Vale investigar a organização e atualização, sem concluir causa ou eficácia. Os dados são fictícios."),
       ("limites-campo","10. Limites e próximo passo","O que não pode concluir? O que ainda precisa investigar ou refinar?",
        "O exemplo é fictício. Mesmo se a amostra fosse real, cinco consultas de um único período não permitiriam generalizar para todo o setor. Seria preciso verificar como e quando os registros são atualizados, ouvir os responsáveis se necessário e comparar outros períodos, com autorização. A próxima etapa delimitará o problema de pesquisa sem escolher ainda um produto.")
     ]
@@ -125,8 +125,8 @@ STAGES = {
     "fields": [
       ("tema-questao","1. Tema e situação-problema","Retome o tema delimitado e a situação que levou à investigação.",
        "Tema: organização e consulta das informações sobre o andamento de consertos no atendimento de uma assistência técnica de informática. Na Conecta fictícia, o atendente busca informações em registros e com o técnico para responder ao cliente."),
-      ("evidencias-questao","2. Evidências e limites","O que as fontes e os dados indicam? O que ainda não comprovam?",
-       "O Registro 4 mostra exemplos de organização de registros e de consulta ao andamento. No Registro 5, das cinco consultas simuladas, três (E02, E03 e E05) usaram mais de uma fonte; em quatro a informação foi localizada e em uma (E04), não. São dados fictícios. Não comprovam causas, dificuldade em todas as consultas ou problemas de uma empresa real. O tempo de consulta não foi medido."),
+      ("evidencias-questao","2. Evidências e limites","Identifique fonte/trecho do Registro 4, códigos/tabela do Registro 5, resultados e limites.",
+       "Registro 4: Marins e Guarienti (2019), Unidade 1, introdução, explicam registros; Samsung (2026), seção Acompanhar o status do reparo, descreve um procedimento externo. Registro 5, tabela e gráfico simulados: três (E02, E03, E05) de cinco usaram mais de uma fonte; quatro localizaram e uma (E04), não. Não comprovam causas, problemas reais ou dificuldade em toda consulta. O tempo não foi medido."),
       ("duvida-questao","3. Dúvida que ainda precisa ser respondida","Escreva o que ainda precisa descobrir, sem antecipar a resposta.",
        "Como as informações são atualizadas, quais são necessárias ao atendimento e de que maneira sua consulta poderia ser facilitada? A necessidade de consultar mais de uma fonte, por si só, não comprova dificuldade."),
       ("recorte-questao","4. Recorte da investigação","Defina a atividade, o contexto, as pessoas e os limites.",
@@ -219,10 +219,12 @@ def create(n,stage,filled):
             c.setFillColor(BLUE); c.setFont("Helvetica-Bold",12); c.drawString(M,y,label); y-=15
             y=text_lines(c,prompt,M,y,size=10,leading=12)-6
             height=baseh if key!="paragrafo" else 145
+            if n==2 and key=="verificar": height=145
+            if n==4 and key=="sintese-pesquisa": height=140
             if n==5:
                 height={"questao-campo":121,"tecnica-campo":112,"amostra-campo":120,
                         "plano-campo":142,"instrumento-campo":173,"preteste-campo":105,
-                        "aplicacao-campo":140,"dados-campo":245,"leitura-campo":170,
+                        "aplicacao-campo":140,"dados-campo":245,"leitura-campo":200,
                         "limites-campo":170}[key]
             if n==6:
                 height={"tema-questao":120,"evidencias-questao":145,"duvida-questao":110,
@@ -233,6 +235,17 @@ def create(n,stage,filled):
             if filled:
                 c.setFillColor(PALE); c.setStrokeColor(BORDER); c.roundRect(M,box_y,CW,height,6,fill=1,stroke=1)
                 end=answer_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20)
+                if n==5 and key=="leitura-campo":
+                    # Gráfico com escala comum de cinco consultas e valores exatos.
+                    c.setFillColor(INK); c.setFont("Helvetica-Bold",10)
+                    c.drawString(M+10,end-3,"Localização da informação (5 consultas simuladas)")
+                    for i,(label,value) in enumerate([("Sim",4),("Não",1)]):
+                        yy=end-25-i*19
+                        c.setFont("Helvetica",10); c.setFillColor(INK); c.drawString(M+10,yy,label)
+                        c.setFillColor(BORDER); c.rect(M+58,yy-2,150,10,fill=1,stroke=0)
+                        c.setFillColor(BLUE); c.rect(M+58,yy-2,150*value/5,10,fill=1,stroke=0)
+                        c.setFillColor(INK); c.drawString(M+215,yy,str(value))
+                    end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
                 c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key=="dados-campo" else 1500)
