@@ -249,6 +249,23 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
       ('referencias-teoria', '8. Referências provisórias das fontes', 'Registre autoria, título, publicação, ano, endereço/DOI e data de acesso. Confira cada citação.', 'DE SORDI, José Osvaldo; CARANDINA, Thiago. Comportamento informacional: proposição de artefato para reflexão de interdependências entre dimensões de qualidade da informação. Perspectivas em Ciência da Informação, v. 20, n. 3, p. 152-177, 2015. DOI: 10.1590/1981-5344/2389.\nhttps://periodicos.ufmg.br/index.php/pci/article/view/23013\nAcesso: 22/12/2026.\n\nMARINS, Joyce Aline de Oliveira; GUARIENTI, Gracyeli Santos Souza. Introdução a Banco de Dados. Universidade Federal de Mato Grosso, Secretaria de Tecnologia Educacional, 2019.\nhttps://educapes.capes.gov.br/bitstream/capes/564494/2/FASCICULO_Introducao_Banco_Dados_30_08.pdf\nAcesso: 22/12/2026.\n\nSAMSUNG. Como usar Garantia e cuidados em seus dispositivos Samsung Galaxy. Atualizado em 1 set. 2026.\nhttps://www.samsung.com/br/support/mobile-devices/use-warranty-and-care-on-samsung-galaxy-devices/\nAcesso: 22/12/2026.\nReferências preliminares; padrão definitivo conforme a escola.'),
       ('revisao-teoria', '9. Conferência e próximos passos', 'Confira se as fontes sustentam o texto. O que ainda falta investigar? O que levar à metodologia?', 'As três fontes são reais; a Conecta e o cronograma anterior são fictícios. O texto diferencia conceitos/ideias de resultados da equipe. Não escolhe um banco de dados nem promete eficácia. Falta confirmar rotina, dados, acesso autorizado e requisitos do ambiente. Na metodologia, detalhar como coletar dados, comparar alternativas e avaliar acertos e fontes consultadas; revisar Registros 6-11 se as evidências exigirem.'),
     ]
+  },
+  13: {
+    "title": "Metodologia: procedimentos de pesquisa e desenvolvimento",
+    "deliverable": "Registro de metodologia do TCC",
+    "team": "Equipe exemplo - 3º DS (simulação)",
+    "fields": [
+      ('foco-metodo', '1. Pergunta, objetivo e hipóteses', 'Retome os Registros 6, 7 e 8. Indique o recorte e o que precisa verificar.', 'Pergunta: como facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada?\nObjetivo: desenvolver e avaliar uma solução tecnológica para facilitar essa consulta.\nH1: registro reunido e atualizado poderá manter/melhorar acertos com menos buscas. H2: rotina clara de atualização poderá aumentar a frequência de status atualizado. Recorte: consulta e atualização do andamento; sem estoque, pagamento ou diagnóstico.'),
+      ('tipo-metodo', '2. Tipo de pesquisa e fontes', 'Explique a finalidade, os procedimentos e como os dados serão analisados. Não apenas liste rótulos.', 'Aplicada: busca conhecimento para resolver necessidade prática. Exploratória no início, para conhecer a rotina; descritiva ao registrar o que ocorre. Pesquisa bibliográfica (livro e artigo do Registro 12), documental (procedimento público de reparos) e empírica (observação autorizada e avaliação em ambiente adequado). Contagens de acertos/fontes e interpretação das observações serão complementares. Fonte metodológica: Prodanov e Freitas (2013), cap. 3, seção 3.4.'),
+      ('coleta-metodo', '3. Coleta - seleção, instrumento e autorização', 'Retome o Registro 5. Indique contexto, quem/o que selecionar, quantidade, instrumento, pré-teste e condições.', 'População: consultas sobre o andamento dos consertos; unidade: uma consulta. Plano exploratório: primeiras cinco elegíveis no período combinado, sem extrapolar para todo o setor. O período, acesso autorizado e número necessário para complementar a coleta ainda serão confirmados. Ficha v2: código E01 etc., fontes F/M/T/O, localizou sim/não/não observado, observação; pré-testar campos adicionais de status/referência. Usar dados mínimos e códigos; não coletar sem autorização. As cinco ocorrências anteriores são fictícias.'),
+      ('dados-metodo', '4. Organização e análise dos dados', 'Explique como selecionar, codificar e tabular os dados, preservando registros e limites.', 'Selecionar consultas elegíveis sem excluir erros ou respostas contrárias; registrar exclusões e motivos. Usar códigos de ocorrências sem identificar pessoas; manter não observado separado de não. Em planilha: código da tarefa, condição, status de referência, status encontrado, acerto S/N/N-O, número de fontes e observação. Status errado ou não localizado com referência conhecida = não acerto. Sem referência ou observação = N-O, com motivo. Comparar tarefas equivalentes avaliáveis, incluindo erros; conferir totais. Não há resultados reais.'),
+      ('produto-metodo', '5. Procedimentos para desenvolver o produto', 'Transforme o plano em ações: requisitos, condições, construção, testes, revisão e documentação.', 'Revisar fontes e verificar condições/autorizações; investigar rotina, comparar A (registros separados com rotina) e B (protótipo local). Confirmar funções, dados e requisitos na Etapa 14, além de licenças, recursos e ambiente. Depois, construir versão que permita gravação, atualização e consulta; testar, corrigir, preservar versões e documentar. Registro 11: 8 semanas e 48 horas-pessoa no cenário fictício, R$ 20 previstos, limite R$ 50. Reconfirmar cronograma e orçamento; não iniciar atividades dependentes sem autorização.'),
+      ('avaliacao-metodo', '6. Plano de avaliação e critérios', 'Diga o que comparar, tarefas, referência, indicadores, critérios e limites. Registre o que falta confirmar.', 'H1: comparar A1 (registros separados, rotina de atualização) e B (registros reunidos, mesma rotina), usando dados equivalentes e atualizados. Planejar tarefas pareadas de consulta, códigos distintos e alternar a ordem para reduzir aprendizagem; confirmar quantidade, período e participantes autorizados antes do teste. Acerto = status conforme referência atualizada; contar fontes distintas consultadas por tarefa (definir regra antes). Apoio a H1: acertos iguais ou maiores e menos fontes no total das tarefas equivalentes avaliáveis (incluindo erros); mais erros ou ausência de redução não apoiam. Sem comparação justa, inconclusivo. H2: se viável, comparar A0 (sem rotina clara) e A1 em teste separado, sem prejudicar o serviço real; avaliar acertos em relação à referência. Caso não seja possível, registrar como não investigada.'),
+      ('fluxo-metodo', '7. Fluxograma do processo', 'Descreva as etapas e decisões. Desenhe o fluxograma no espaço abaixo ou anexe-o ao PDF.', 'Rever fontes e plano; confirmar autorização da coleta. Se faltar, pausar e revisar. Se houver, coletar e organizar. Definir requisitos e recursos; verificar condições de desenvolvimento e teste. Se faltarem, pausar e rever. Com condições confirmadas, desenvolver e testar; analisar e documentar. Retomar após resolver pendências. O desenho abaixo representa o processo do TCC, não a navegação do produto.'),
+      ('treino-metodo', '8. Exercício didático - avaliação', 'Resolva a comparação da biblioteca e conclua se ela permite apoiar a hipótese.', 'Treino fictício: condição A acertos 2/2, fontes 2+2=4; B acertos 1/2, fontes 1+1=2. Apesar de usar menos fontes, B errou mais. O resultado não apoia a hipótese formulada. Registrar o erro e conferir referência/tarefas; não apagar nem modificar a resposta. Se houver diferença de dificuldade, comparação inconclusiva. Não são dados do TCC.'),
+      ('texto-metodo', '9. Texto preliminar da metodologia', 'Escreva os procedimentos em ordem, com critérios, fontes, evidências previstas e limites.', 'Segundo a classificação de Prodanov e Freitas (2013, seção 3.4), será realizada uma pesquisa aplicada, inicialmente exploratória e descritiva, com consulta bibliográfica e documental e investigação empírica autorizada. Serão examinadas fontes sobre organização de registros, qualidade da informação e acompanhamento de reparos. A ficha do Registro 5 será revisada e pré-testada antes de eventual coleta complementar. A seleção e o período serão confirmados conforme o acesso real; as cinco ocorrências simuladas não são dados de campo.\n\nA partir dos dados organizados, serão comparadas as alternativas e definidos os requisitos do protótipo local, respeitando as condições de viabilidade. Após confirmar recursos, licenças e autorizações, a equipe planejará, construirá e testará a solução. As tarefas, prazos e gastos serão acompanhados conforme o Registro 11 e revistos quando necessário.\n\nA avaliação prevista para H1 comparará registros separados com rotina de atualização (A1) e registros reunidos no protótipo (B), usando tarefas equivalentes, informações igualmente atualizadas e critérios iguais. Serão registrados os acertos em relação à referência e o número de fontes consultadas por tarefa. A comparação de H2 entre A0 e A1 dependerá das condições e não prejudicará o serviço real. Os dados serão organizados em planilha e as observações analisadas; conclusões favoráveis, contrárias ou inconclusivas serão registradas com seus limites.'),
+      ('revisao-metodo', '10. Conferência e pendências', 'O que está planejado e o que foi de fato realizado? Que ajustes e autorizações ainda são necessários?', 'As fontes foram consultadas; todos os dados de campo e planos da Conecta são fictícios. Confirmar acesso, seleção, instrumentos, referência atualizada, tarefas pareadas, quantidade, responsáveis e condições técnicas. Revisar Registros 5-12 se necessário. Na Etapa 14 definir requisitos, recursos, UML e controle físico-financeiro. Nenhuma eficácia foi demonstrada.'),
+    ]
   }
 }
 W,H=A4
@@ -290,6 +307,54 @@ def answer_lines(c,txt,x,y,size=11,maxw=CW,leading=15,paragraph_gap=0):
         else:
             y=text_lines(c,paragraph,x,y,size=size,maxw=maxw,leading=leading)
     return y
+def draw_metodo_flowchart(c,x,y,w,h):
+    """Original teaching diagram: 520 x 560 logical units, top-down."""
+    import math
+    c.saveState()
+    c.translate(x,y); c.scale(w/520,h/560)
+    def center_text(cx,cy,lines,size=12):
+        c.setFont("Helvetica-Bold",size);c.setFillColor(INK)
+        for i,line in enumerate(lines):
+            c.drawCentredString(cx,cy+(len(lines)-1)*7-i*14-4,line)
+    def rect(cx,cy,bw,bh,lines,fill=PALE,oval=False):
+        c.setStrokeColor(BLUE);c.setLineWidth(1.3);c.setFillColor(fill)
+        if oval:c.ellipse(cx-bw/2,cy-bh/2,cx+bw/2,cy+bh/2,fill=1,stroke=1)
+        else:c.roundRect(cx-bw/2,cy-bh/2,bw,bh,4,fill=1,stroke=1)
+        center_text(cx,cy,lines)
+    def diamond(cx,cy,lines):
+        q=c.beginPath();q.moveTo(cx,cy+29);q.lineTo(cx+119,cy);q.lineTo(cx,cy-29);q.lineTo(cx-119,cy);q.close()
+        c.setStrokeColor(BLUE);c.setFillColor(HexColor("#e8f2ff"));c.setLineWidth(1.3);c.drawPath(q,fill=1,stroke=1)
+        center_text(cx,cy,lines,11.5)
+    def arrow(x1,y1,x2,y2):
+        c.setStrokeColor(INK);c.setFillColor(INK);c.setLineWidth(1.35);c.line(x1,y1,x2,y2)
+        ang=math.atan2(y2-y1,x2-x1);q=c.beginPath();q.moveTo(x2,y2)
+        for a in (ang+2.6,ang-2.6):q.lineTo(x2+7*math.cos(a),y2+7*math.sin(a))
+        q.close();c.drawPath(q,fill=1,stroke=0)
+    def label(x,y,t):
+        c.setFont("Helvetica-Bold",10);c.setFillColor(INK);c.drawString(x,y,t)
+    a=154;b=407
+    rect(a,540,115,26,["Início"],oval=True)
+    rect(a,494,220,34,["Rever fontes e plano"])
+    diamond(a,431,["Autorização para","a coleta?"])
+    rect(a,366,220,36,["Coletar e organizar","os dados"])
+    rect(a,310,220,36,["Definir requisitos","e recursos"])
+    diamond(a,246,["Condições de execução","e teste confirmadas?"])
+    rect(a,180,220,38,["Desenvolver e testar"])
+    rect(a,120,220,38,["Analisar e documentar"])
+    rect(a,61,115,27,["Fim"],oval=True)
+    # Both negative branches join a single path, ending in a pause.
+    rect(b,169,194,54,["Pausar a atividade","dependente e rever plano"],HexColor("#fff3dc"))
+    rect(b,84,182,34,["Fim provisório"],HexColor("#fff3dc"),True)
+    for yy,zz in [(527,511),(477,460),(402,384),(348,328),(292,275),(217,199),(161,139),(101,74.5)]:
+        arrow(a,yy,a,zz)
+    label(a+7,392,"Sim");label(a+7,206,"Sim")
+    c.setStrokeColor(INK);c.setLineWidth(1.35);c.line(a+119,431,b,431);c.line(b,431,b,196)
+    c.line(a+119,246,b,246);arrow(b,212,b,196)
+    label(288,438,"Não");label(288,253,"Não")
+    arrow(b,142,b,101)
+    c.setFont("Helvetica",10);c.setFillColor(MUTED);c.drawCentredString(b,49,"Retomar após resolver pendências.")
+    c.restoreState()
+
 def create(n,stage,filled):
     fname=f"etapa-{n:02d}-"+("exemplo-preenchido" if filled else "modelo")+".pdf"
     c=canvas.Canvas(str(OUT/fname),pagesize=A4)
@@ -297,6 +362,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 13:
+        groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:7],stage["fields"][7:]]
     elif n == 12:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:7],stage["fields"][7:]]
     elif n == 11:
@@ -352,6 +419,9 @@ def create(n,stage,filled):
         if n==12:
             intro = ("FONTES REAIS; caso Conecta fictício. Texto preliminar, não resultado do produto."
                      if filled else "Retome os registros 4, 6, 8 e 11. Use fontes reais. Se faltar espaço, acrescente páginas em editor de texto e salve em PDF.")
+        if n==13:
+            intro = ("CASO FICTÍCIO: procedimentos e critérios planejados; sem coleta ou teste real de produto."
+                     if filled else "Retome os registros 5, 7, 8, 10, 11 e 12. Anexe instrumento e fluxograma; acrescente páginas se necessário.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -394,11 +464,13 @@ def create(n,stage,filled):
                         "treino-planejamento":185,"revisao-planejamento":230}[key]
             if n==12:
                 height={"foco-teoria":155,"livro-teoria":130,"artigo-teoria":140,"documento-teoria":135,"conceitos-teoria":195,"treino-teoria":140,"texto-teoria":490,"referencias-teoria":360,"revisao-teoria":145}[key]
+            if n==13:
+                height={"foco-metodo":151,"tipo-metodo":146,"coleta-metodo":153,"dados-metodo":132,"produto-metodo":135,"avaliacao-metodo":195,"fluxo-metodo":111,"treino-metodo":88,"texto-metodo":305,"revisao-metodo":100}[key]
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
                 c.setFillColor(PALE); c.setStrokeColor(BORDER); c.roundRect(M,box_y,CW,height,6,fill=1,stroke=1)
-                end=answer_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20,paragraph_gap=8 if key in ("texto-justificativa","texto-teoria","referencias-teoria") else 0)
+                end=answer_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20,paragraph_gap=8 if key in ("texto-justificativa","texto-teoria","referencias-teoria","texto-metodo") else 0)
                 if n==5 and key=="leitura-campo":
                     # Gráfico com escala comum de cinco consultas e valores exatos.
                     c.setFillColor(INK); c.setFont("Helvetica-Bold",10)
@@ -412,7 +484,15 @@ def create(n,stage,filled):
                     end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key=="cronograma-planejamento" else 4000 if key in ("texto-teoria","referencias-teoria") else 2000 if n in (11,12) else 1500))
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key=="cronograma-planejamento" else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13) else 1500))
+            if n==13 and key=="fluxo-metodo":
+                diagram_y=50; diagram_h=box_y-28-diagram_y
+                if diagram_h<440: raise RuntimeError("Espaço insuficiente para fluxograma")
+                if filled: draw_metodo_flowchart(c,M,diagram_y,CW,diagram_h)
+                else:
+                    c.setStrokeColor(BORDER);c.setLineWidth(1);c.rect(M,diagram_y,CW,diagram_h,fill=0,stroke=1)
+                    c.setFillColor(MUTED);c.setFont("Helvetica",10)
+                    c.drawString(M+10,diagram_y+diagram_h-16,"Espaço para desenhar em papel ou anexar o fluxograma produzido em editor.")
             y=box_y-21
         c.setStrokeColor(BORDER); c.line(M,39,W-M,39)
         c.setFont('Helvetica',9); c.setFillColor(MUTED); c.drawString(M,24,"Caderno do TCC - Professor Ronaldo Lavestein | Mundo bit Byte")

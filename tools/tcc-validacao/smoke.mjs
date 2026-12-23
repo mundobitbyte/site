@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11','12']) {
+    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11','12','13']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -326,6 +326,30 @@ try {
           for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-teoria','#teoria-status',[/REGISTRO 12/,/Paráfrase atribuída/,/Texto fundamentado/,/Referências conferidas/,/metodologia/]);
+      } else if (stage==='12') {
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-13');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 13: '+width);
+        await page.waitForSelector('figure.flowchart-panel-v3[data-mbb-ampliavel]');
+        assert.ok(await page.$eval('figure.flowchart-panel-v3 img',n=>n.complete&&n.naturalWidth>0));
+        assert.equal(await page.$eval('#metodo-pratica ~ .tcc-example',n=>n.open),false);
+        await clicar('#metodo-pratica ~ .tcc-example summary');
+        assert.equal(await page.$eval('#metodo-pratica ~ .tcc-example',n=>n.open),true);
+        await clicar('#conferir-metodo');
+        assert.match(await page.$eval('#feedback-metodo',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-metodo"][value="a"]');
+        await clicar('#conferir-metodo');
+        assert.equal(await page.$eval('#feedback-metodo',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-metodo"][value="b"]');
+        await clicar('#conferir-metodo');
+        assert.equal(await page.$eval('#feedback-metodo',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'foco-metodo':'Consulta de empréstimos','tipo-metodo':'Pesquisa aplicada','coleta-metodo':'Instrumento e autorização','dados-metodo':'Codificar e tabular','produto-metodo':'Requisitos e testes','avaliacao-metodo':'Tarefas equivalentes e critérios','fluxo-metodo':'Fluxograma com decisões','treino-metodo':'Hipótese não apoiada','texto-metodo':'Procedimentos de pesquisa e desenvolvimento','revisao-metodo':'Confirmar condições'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-metodo','#metodo-status',[/REGISTRO 13/,/Pesquisa aplicada/,/Fluxograma com decisões/,/Hipótese não apoiada/,/Confirmar condições/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -345,6 +369,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/10-avaliando-viabilidade.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/11-organizando-trabalho.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/12-fundamentacao-teorica.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/13-metodologia.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }
