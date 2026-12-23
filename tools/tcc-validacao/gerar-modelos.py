@@ -216,6 +216,23 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
       ("treino-viabilidade", "9. Exercício didático - decisão", "Registre as contas e a conclusão do exercício da biblioteca, separadas do TCC.", "Capacidade: 2 x 3 h/semana x 4 semanas = 24 horas-pessoa.\nA: R$ 10 + R$ 5 = R$ 15; 18 h + 4 h = 22 horas-pessoa.\nB: R$ 15 + 2 x R$ 20 = R$ 55; 26 h + 4 h = 30 horas-pessoa.\nLimites: R$ 40 e 24 h. A cabe nos dois limites. B excede R$ 15 e 6 h. A depende de acesso autorizado, recursos e requisitos confirmados."),
       ("decisao-viabilidade", "10. Decisão provisória e ajustes", "Decida: viável, com condições ou inviável. Justifique e indique quem confirma as pendências e quando.", "B parece viável com condições: R$ 20 de R$ 50; 48 horas-pessoa com margem; permite o protótipo. A serve de comparação; C excede o orçamento fictício.\nAntes do desenvolvimento: responsável técnico verifica ferramentas, licença e teste local. Antes do cronograma: coordenador e equipe confirmam prazo e recursos. Antes da coleta: responsável pela pesquisa confirma autorização.\nSem condições essenciais, ajustar ou pausar. Não houve coleta ou verificação real. Manter recorte; revisar Registros 3, 6-9 se mudar. O cronograma e o modelo do projeto serão detalhados na Etapa 11."),
     ]
+  },
+  11: {
+    "title": "Organizando o trabalho",
+    "deliverable": "Registro de planejamento do TCC",
+    "team": "Equipe exemplo - 3º DS (simulação)",
+    "fields": [
+      ("foco-planejamento", "1. Objetivo, recorte e condições", "Retome a decisão do Registro 10. O que será feito e quais condições faltam confirmar?", "Objetivo: desenvolver e avaliar uma solução tecnológica para facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada.\nRecorte: consulta e atualização do andamento; sem estoque, pagamentos ou diagnóstico. B (protótipo local) é viável com condições; A é comparação para H2. Antes do cronograma, confirmar calendário e recursos; antes de desenvolver, confirmar ferramentas, licença e teste técnico; antes da coleta real, obter autorizações."),
+      ("tarefas-planejamento", "2. Tarefas e entregas", "Divida os objetivos em tarefas. Para cada tarefa, indique o que comprovará sua conclusão.", "Pesquisa/comparação: fontes, registros autorizados e quadro de alternativas (8 h).\nRequisitos e planejamento: lista de funções, limites e plano (8 h).\nDesenvolvimento: protótipo local funcional (14 h).\nTestes: registros de status correto em relação à referência atualizada e fontes consultadas, comparando condições (8 h).\nDocumentação: registros e texto preliminar (6 h). Margem para imprevistos: 4 h. Tudo a realizar; não há resultado real."),
+      ("equipe-planejamento", "3. Responsabilidades da equipe", "Quem acompanha cada tarefa? Qual é a capacidade de cada integrante?", "P: acompanha pesquisa e evidências. T: acompanha desenvolvimento e testes técnicos. C: coordena prazos, documentação e recursos. Todos contribuem nas tarefas e no desenvolvimento. Cada integrante tem 2 h por semana, 16 h em 8 semanas; equipe = 48 horas-pessoa. Confirmar disponibilidade real e responsabilidade por cada entrega."),
+      ("cronograma-planejamento", "4. Cronograma de trabalho", "Liste semana/data, tarefa, responsáveis, esforço e entrega. Verifique dependências e totais.", "Exemplo fictício, 6 horas-pessoa por semana (P, T e C: 2 h cada).\nS1: P/T/C pesquisa 6 h; fontes e verificações iniciais.\nS2: P pesquisa 2 h; T/C requisitos 4 h; quadro comparativo e lista inicial.\nS3: P/T requisitos 4 h; C desenvolvimento 2 h, após requisitos e autorização do ambiente; plano e início do protótipo.\nS4: P/T/C desenvolvimento 6 h; funções de gravação e atualização.\nS5: P/T/C desenvolvimento 6 h; consulta funcional.\nS6: P/T/C testes 6 h; fichas de teste.\nS7: P testes 2 h; T/C documentação 4 h; resultados registrados e texto.\nS8: P documentação 2 h; T/C margem 4 h; registro revisado e reserva.\nTotais: 8+8+14+8+6+4 = 48 h-pessoa. Datas e condições ainda a confirmar; sem coleta real ou início de desenvolvimento sem autorização."),
+      ("recursos-planejamento", "5. Recursos e previsão de gastos", "Quando cada recurso será necessário? Indique gastos previstos, reserva, responsáveis e como acompanhar.", "Registro 10: computador/programas existentes a confirmar antes de desenvolver. Limite simulado R$ 50. Previsão: S2 impressão R$ 5; S8 impressão R$ 5; reserva R$ 10. Total previsto R$ 20; sobram R$ 30 no limite. C acompanha despesas; registrar fonte/data de preços reais e valor efetivo. Nenhum gasto real ou compra autorizada. Não gastar reserva automaticamente."),
+      ("publico-canvas", "6. Canvas - valor, clientes, canais e relacionamento", "Quem usa ou compra? Que benefício oferecemos? Como chegamos até essas pessoas e as atendemos?", "Proposta de valor: facilitar a consulta do status correto, sem prometer resultado ainda.\nSegmentos de clientes: assistências técnicas de informática; possíveis compradores, gestores; usuários, atendentes e responsáveis pela atualização.\nCanais: demonstração autorizada e contato com gestores; acesso local no piloto.\nRelacionamento: orientação aos usuários, suporte e coleta de sugestões. Hipóteses de um negócio, a verificar."),
+      ("operacao-canvas", "7. Canvas - atividades, recursos e parceiros", "O que precisamos fazer, usar e com quem podemos contar?", "Atividades-chave: desenvolver, testar, orientar o uso, corrigir e manter.\nRecursos-chave: pessoas, conhecimento técnico, computador, software licenciado, acesso autorizado.\nParcerias-chave: escola durante o TCC e assistência técnica que aceite avaliar o piloto, se autorizada; no cenário de negócio, possíveis parceiros de implantação. Nenhuma parceria está confirmada."),
+      ("financas-canvas", "8. Canvas - custos e receitas", "Quais gastos o negócio teria? Como poderia receber recursos ou dinheiro? Separe do orçamento do TCC.", "Estrutura de custos do negócio: desenvolvimento, suporte, treinamento, infraestrutura, manutenção e licenças; valores a pesquisar.\nFontes de receita: hipótese de licença ou assinatura paga por assistências interessadas, somente se houver demanda e condições verificadas. Não há clientes nem preço comprovado. O protótipo acadêmico não será vendido; não há receita real. R$ 20 é apenas orçamento simulado do TCC, não custo comercial do negócio.\nFonte de apoio: Sebrae/RJ, Desenvolvimento do Modelo de Negócios (2020), quadro de modelagem, p. 9-10; consulta 22/12/2026."),
+      ("treino-planejamento", "9. Exercício didático - cronograma e Canvas", "Resolva o exercício separado da biblioteca. Registre as contas, a ordem e o valor oferecido.", "Capacidade: 2 pessoas x 3 h/semana x 2 semanas = 12 horas-pessoa. Semana 1: investigação 4 h e requisitos 2 h. Semana 2: protótipo 4 h, testes 2 h. Total 12 h, sem margem: planejar ajuste ou mais tempo autorizado antes de assumir o prazo. Proposta de valor: facilitar a consulta de empréstimos; usuários: responsáveis da biblioteca e estudantes beneficiados. Confirmar necessidade e autorizações; não é um produto ou negócio real."),
+      ("revisao-planejamento", "10. Acompanhamento e próximos passos", "Como você saberá se o plano está em dia? O que fará se houver atraso ou nova informação?", "Ao fim de cada semana, C registra previsto, realizado, evidência, horas e gastos efetivos, pendências, responsável e novo prazo; P/T conferem as entregas. Se algo atrasar, usar margem quando possível ou reorganizar o recorte com o professor, preservando pesquisa, testes, segurança e escrita. Revisar Registros 6-10 se o estudo mudar. A versão é um plano fictício, não compromisso aprovado. Próxima etapa: ampliar fundamentação teórica e definições técnicas; depois detalhar metodologia e cronograma físico-financeiro."),
+    ]
   }
 }
 W,H=A4
@@ -264,6 +281,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 11:
+        groups = [stage["fields"][:3],stage["fields"][3:5],stage["fields"][5:8],stage["fields"][8:]]
     elif n == 10:
         groups = [stage["fields"][:3],stage["fields"][3:5],stage["fields"][5:8],stage["fields"][8:]]
     elif n == 9:
@@ -309,6 +328,9 @@ def create(n,stage,filled):
         if n==10:
             intro = ("CASO FICTÍCIO: valores, horas, condições e decisão simulados; não são cotações nem verificações reais."
                      if filled else "Use os Registros 3 a 9. Registre fontes e datas reais. Se faltar espaço, acrescente páginas em editor de texto.")
+        if n==11:
+            intro = ("CASO FICTÍCIO: plano, prazos, custos e hipóteses de negócio ilustrativos; não executados."
+                     if filled else "Retome os Registros 8 e 10. Preencha por passos; se faltar espaço, acrescente páginas ou planilha e exporte em PDF.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -344,6 +366,11 @@ def create(n,stage,filled):
                         "custos-viabilidade":255,"tempo-viabilidade":220,"normas-viabilidade":145,
                         "seguranca-viabilidade":160,"riscos-viabilidade":160,
                         "treino-viabilidade":195,"decisao-viabilidade":255}[key]
+            if n==11:
+                height={"foco-planejamento":132,"tarefas-planejamento":158,"equipe-planejamento":120,
+                        "cronograma-planejamento":317,"recursos-planejamento":165,
+                        "publico-canvas":171,"operacao-canvas":130,"financas-canvas":167,
+                        "treino-planejamento":185,"revisao-planejamento":230}[key]
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
@@ -362,7 +389,7 @@ def create(n,stage,filled):
                     end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else 1500)
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key=="cronograma-planejamento" else 2000 if n==11 else 1500))
             y=box_y-21
         c.setStrokeColor(BORDER); c.line(M,39,W-M,39)
         c.setFont('Helvetica',9); c.setFillColor(MUTED); c.drawString(M,24,"Caderno do TCC - Professor Ronaldo Lavestein | Mundo bit Byte")

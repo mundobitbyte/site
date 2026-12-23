@@ -3217,5 +3217,33 @@
       ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20organizar%20o%20trabalho"
     ]
+  },
+  "pages/tcc/11-organizando-trabalho.html": {
+    "conteudo_id": "tcc-11",
+    "titulo": "TCC — Etapa 11: Organizando o trabalho",
+    "versao_conteudo": 1,
+    "localizacao_atual": "pages/tcc/11-organizando-trabalho.html",
+    "ancoras": [
+      "planejamento-conceito",
+      ":~:text=Retomando%20a%20Conecta%20(caso%20fict%C3%ADcio)",
+      "planejamento-tarefas",
+      ":~:text=Conecta%20%E2%80%94%20tarefas%20e%20entregas%20previstas",
+      "planejamento-equipe",
+      "planejamento-cronograma",
+      ":~:text=Conecta%20%E2%80%94%20oito%20semanas%20simuladas",
+      "planejamento-recursos",
+      "planejamento-canvas",
+      ":~:text=Parte%20A%20%E2%80%94%20Para%20quem%20e%20qual%20benef%C3%ADcio%3F%20(item%206)",
+      ":~:text=Parte%20B%20%E2%80%94%20Como%20fazer%20funcionar%3F%20(item%207)",
+      ":~:text=Parte%20C%20%E2%80%94%20Como%20sustentar%20a%20solu%C3%A7%C3%A3o%3F%20(item%208)",
+      "planejamento-pratica",
+      "planejamento-acompanhamento",
+      ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20monte%20o%20plano%20de%20trabalho",
+      ":~:text=Checkpoint%20%E2%80%94%20O%20plano%20est%C3%A1%20pronto%3F",
+      "entrega-documento",
+      ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
+      ":~:text=Pr%C3%B3xima%20necessidade%3A%20aprofundar%20a%20fundamenta%C3%A7%C3%A3o%20te%C3%B3rica"
+    ]
   }
 }

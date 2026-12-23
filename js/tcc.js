@@ -104,6 +104,18 @@
     ["treino-viabilidade", "9. Exercício didático - decisão"],
     ["decisao-viabilidade", "10. Decisão provisória e ajustes"]
   ]);
+  configurarRegistro('caderno-planejamento','planejamento-status',11,'Planejamento (rascunho para revisão)',[
+    ["foco-planejamento", "1. Objetivo, recorte e condições"],
+    ["tarefas-planejamento", "2. Tarefas e entregas"],
+    ["equipe-planejamento", "3. Responsabilidades da equipe"],
+    ["cronograma-planejamento", "4. Cronograma de trabalho"],
+    ["recursos-planejamento", "5. Recursos e previsão de gastos"],
+    ["publico-canvas", "6. Canvas - valor, clientes, canais e relacionamento"],
+    ["operacao-canvas", "7. Canvas - atividades, recursos e parceiros"],
+    ["financas-canvas", "8. Canvas - custos e receitas"],
+    ["treino-planejamento", "9. Exercício didático - cronograma e Canvas"],
+    ["revisao-planejamento", "10. Acompanhamento e próximos passos"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -161,4 +173,7 @@
   configurarCheckpoint('conferir-viabilidade','feedback-viabilidade','checkpoint-viabilidade','a',
     'Correto. Prazo e custo não bastam: as condições técnicas, autorizações e cuidados aplicáveis devem ser confirmados antes de executar as atividades que dependem deles.',
     'Reveja: não se deve usar dados reais sem as autorizações e cuidados aplicáveis. Registre as pendências e condicione a execução a sua verificação.');
+  configurarCheckpoint('conferir-planejamento','feedback-planejamento','checkpoint-planejamento','b',
+    'Correto. Confirme a autorização e ajuste o plano para ter margem, preservando as atividades essenciais.',
+    'Reveja: não execute uma tarefa sem autorização nem elimine testes e documentação para caber no prazo. Ajuste o plano.');
 })();
