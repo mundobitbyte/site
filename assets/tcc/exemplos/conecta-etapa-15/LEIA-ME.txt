@@ -1,0 +1,41 @@
+MUNDO BIT BYTE | TCC - ETAPA 15
+CONECTA v0.1.0 - PROTÓTIPO DIDÁTICO (SOMENTE LABORATÓRIO)
+
+Este exemplo demonstra requisitos definidos no Registro 14. A empresa e o
+cronograma são fictícios. O código funciona em terminal: Python 3.10 ou
+superior com o módulo sqlite3 disponível. A interface gráfica Tkinter
+considerada no planejamento fica para uma evolução, se necessária.
+Não há autenticação, autorização por papel, implantação em rede ou dados reais.
+Não use esta demonstração em produção. RNF02 permanece pendente.
+
+1. Em um computador autorizado, extraia o ZIP em uma pasta própria.
+2. Abra um terminal nessa pasta (no Windows, pode usar py em vez de python).
+3. Execute: python --version
+4. Execute: python conecta.py
+5. Escolha 1 e registre TESTE-001; escolha 2 e altere para Em análise;
+   escolha 3 e consulte TESTE-001. Em 4, confira histórico com dois registros.
+   Em 0, saia. Abra novamente e consulte o mesmo código (persistência).
+   Teste código duplicado e consulta de TESTE-999 (se ainda não existir).
+6. Para os testes automatizados, execute: python -m unittest -v test_conecta
+   Eles usam bancos temporários separados. Não apagam seu banco de treino.
+7. O programa normal cria conecta_teste.db na pasta do script, com dados
+   inventados. Para começar outro treino use python conecta.py --banco outro_teste.db.
+   Não coloque bancos, dados pessoais, senhas ou chaves em repositório público.
+8. Compare os resultados com RF01, RF02, RF03 e RNF01. Não são testes de H1/H2.
+   A Etapa 16 abordará avaliação controlada da proposta.
+9. O exemplo modela OrdemServico e Atualizacao; o Repositorio é uma classe
+   técnica introduzida para persistência. A numeração cresce por ordem; datas
+   e horas são registradas em UTC; o histórico é preservado.
+
+Arquivos:
+conecta.py - código original do exemplo.
+test_conecta.py - sete testes técnicos reproduzíveis.
+EVIDENCIA-TESTES.txt - execução do conjunto de testes no ambiente de elaboração.
+LEIA-ME.txt - estas orientações.
+
+Referências técnicas:
+https://docs.python.org/pt-br/3/library/sqlite3.html
+https://docs.python.org/pt-br/3/library/unittest.html
+https://docs.python.org/pt-br/3/license.html
+Consulte as versões e licenças das ferramentas instaladas na sua escola.
+Não copie este projeto como se fosse seu TCC: documente o desenvolvimento próprio.

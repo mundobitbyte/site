@@ -284,6 +284,23 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
       ('revisao-solucao', '10. Conferência, pendências e autorização', 'Verifique vínculo entre requisitos, diagramas, recursos, testes e cronograma. O que precisa confirmar antes de implementar?', 'RF01/02/03 correspondem aos casos de uso e às classes OrdemServico/Atualizacao. Conferir RNF01/02 antes de uso real. Retomar Registro 13 para critérios H1/H2 e dados autorizados. Confirmar disponibilidade, ferramentas, licenças, calendário, responsáveis, orçamento e acesso. Guardar versão do plano e diagramas; registrar alterações e revisar Registros 8, 10, 11 e 13 se necessário. Etapa 15: desenvolver por entregas, acompanhar e documentar. Nenhum resultado real alegado.'),
     ]
   },
+  15: {
+    "title": "Implementação, versões, testes técnicos e acompanhamento",
+    "deliverable": "Registro de desenvolvimento do produto",
+    "team": "Equipe exemplo - 3º DS (simulação)",
+    "fields": [
+      ('foco-produto', '1. Produto, requisitos e condições de execução', 'Retome o Registro 14. Informe a versão, o recorte, os requisitos e as condições confirmadas ou pendentes.', 'Conecta, protótipo local B, v0.1.0 didática. RF01: registrar ordem; RF02: registrar atualização preservando histórico; RF03: consultar última atualização. RNF01: persistir após reabrir. RNF02: acesso autorizado, ainda não implementado/testado. Ambiente de elaboração com Python 3.12.16 e sqlite3/SQLite 3.55.0. Só dados sintéticos TESTE-001 etc. Nenhuma coleta ou autorização de empresa real. Sem estoque, pagamentos, diagnóstico, portal de clientes ou implantação em rede.'),
+      ('entregas-produto', '2. Desenvolvimento por entregas', 'Divida as funções em entregas pequenas e ordenadas; indique responsáveis, dependências, critérios e situação.', 'Ordem prevista do Registro 14: S3, P/T requisitos 4 h; C início desenvolvimento 2 h após confirmação; S4, cadastro e atualização (RF01/RF02), P/T/C; S5, consulta (RF03), P/T/C. No exemplo, RF01/02/03 e persistência foram colocados na única versão demonstrativa v0.1.0; sete verificações técnicas executadas no ambiente de elaboração. RNF02 e interface gráfica ficam pendentes; não há histórico fictício de commits ou execução real das semanas da equipe.'),
+      ('ambiente-produto', '3. Tecnologia, dados e organização do produto', 'Identifique ferramentas, versões, fontes, ambiente, estrutura e mudanças justificadas no modelo técnico.', 'Python + sqlite3, armazenamento local; código e testes em pasta própria. Para primeiro treino, interface de terminal no lugar de Tkinter (candidata do Registro 14), para verificar as funções sem depender de janela gráfica. Classes OrdemServico e Atualizacao seguem os conceitos do diagrama; Repositorio concentra persistência e operações de gravação, mudança técnica a registrar. Tabelas ordem (código único) e atualizacao (código, número sequencial, status, data/hora UTC); ligação 1 para 1..*. Teste só com código TESTE-001. Fontes: docs.python.org/pt-br/3/library/sqlite3.html e docs.python.org/pt-br/3/library/unittest.html. Conferir disponibilidade e licença no ambiente da equipe.'),
+      ('execucao-produto', '4. Registro de implementação e evidências', 'Relacione cada requisito ao que foi desenvolvido, versão, arquivo ou evidência e situação.', 'RF01: Repositorio.registrar_ordem cria código único e atualização Recebido juntos; duplicado recusado. RF02: registrar_atualizacao inclui registro numerado e preserva histórico. RF03: consultar e OrdemServico.consultar_status mostram o último status e data/hora; ausente recebe aviso. RNF01: registros persistem no arquivo SQLite. RNF02: não implementado; só laboratório autorizado. Evidências: conecta.py, test_conecta.py e EVIDENCIA-TESTES.txt no pacote conecta-etapa-15-v0.1.0.zip. São evidências técnicas do exemplo, não coleta real.'),
+      ('teste-produto', '5. Verificações técnicas de desenvolvimento', 'Registre requisito, ação de teste, esperado, observado, situação, correção ou pendência.', 'Demonstração técnica executada: RF01 código novo gera Recebido, duplicado recusado; RF02 TESTE-001 atualizado para Em análise e duas entradas preservadas; RF03 última atualização corresponde à entrada de teste e TESTE-999 ausente recebe aviso; RNF01 saiu/reabriu e manteve Em análise. Sete testes automatizados em banco temporário (todos OK, EVIDENCIA-TESTES.txt). RNF02: não testado, não há contas/papéis. Dados e ambiente de laboratório; não medem H1/H2. Repetir no ambiente próprio, registrar falhas e não mascará-las.'),
+      ('versoes-produto', '6. Controle de versões e guarda de evidências', 'Identifique versão, data, alteração, responsáveis e onde estão código, evidências e cópia segura.', 'v0.1.0: código demonstrativo local, funções RF01/02/03, registro de histórico e testes técnicos; ambiente de elaboração em 22/12/2026 (UTC do sistema pode indicar o dia seguinte). Pacote contém conecta.py, test_conecta.py, LEIA-ME.txt e EVIDENCIA-TESTES.txt. Nenhuma versão anterior ou autoria de equipe inventada. Guardar cópia do código, instruções e resultados, com identificação do responsável pela equipe real. Em Git, conferir arquivos com git status; adicionar somente fonte segura, não banco de dados, chaves ou dados pessoais. Registrar mudanças com mensagem clara.'),
+      ('acompanhamento-produto', '7. Acompanhamento físico-financeiro', 'Compare plano e realizado da semana; indique entrega, horas, custo, evidência, desvio e ação.', 'SIMULAÇÃO DA EQUIPE (não medição real): S5, P/T/C; consulta RF03 prevista, 6 h e R$ 0. Realizado ilustrativo: consulta funcional em 5 h e R$ 0. Desvio: -1 h, R$ 0; não transformar a hora em porcentagem nem remanejar sem confirmação. Evidência de referência do exemplo: código e teste RF03, não comprovação de horas da equipe. C atualizaria o registro com P/T; preserva linha de base: 48 h-pessoa, duas impressões R$ 10 e reserva R$ 10 (R$ 20 previstos, limite R$ 50). Confirmar RNF02 e eventual interface antes de qualquer uso real.'),
+      ('ajustes-produto', '8. Dificuldades, mudanças e proposta de melhoria', 'Descreva dificuldade real ou pendência, causa observada, ação, verificação e impacto no plano. Explique o benefício a investigar.', 'Mudança didática: começar por terminal, pois permite verificar persistência e funções antes de testar a interface gráfica. Não se afirma que Tkinter falhou. Repositorio separa a gravação das classes conceituais; atualizar diagrama na documentação. Pendência: ambiente com controle de acesso/RNF02, requisitos de interface e autorização. Não implantar com dados reais. Proposta de valor segue concentrar a consulta sem perder histórico. H1 (A1 x B) e H2 (A0 x A1, se possível) serão avaliadas com o procedimento do Registro 13, não pelos testes de código.'),
+      ('treino-produto', '9. Exercício didático - falha, versão e acompanhamento', 'Resolva o caso da biblioteca: registre previsto/realizado, falha, correção e situação do requisito.', 'Treino fictício da biblioteca: previsto cadastrar empréstimo e impedir repetição, 4 h e R$ 5; após 4 h e R$ 5, o sistema ainda aceita o mesmo empréstimo em duplicidade. Desvio de tempo/custo = 0, entrega incompleta. Registrar falha e evidência do teste; manter teste que reproduz erro, revisar validação de duplicidade, corrigir e retestar. Salvar próxima versão identificada com o ajuste; atualizar prazo com responsável. Não marcar o requisito concluído enquanto o teste falhar.'),
+      ('revisao-produto', '10. Situação da versão e próximos passos', 'Informe o que funciona, o que falta e onde estão evidências. Retome os critérios de avaliação para a Etapa 16.', 'Versão v0.1.0 demonstra três RF e RNF01 com banco fictício; sete testes técnicos OK no ambiente de elaboração. RNF02 pendente e interface de terminal provisória; nenhum uso real autorizado, nenhum resultado de campo ou eficácia comprovada. Guardar pacote, documentação, evidências, diagrama revisado e acompanhamento. Etapa 16: conferir requisitos pendentes, preparar ambiente adequado e, somente com condições e autorizações, executar plano da H1 A1/B com dados/tarefas equivalentes; H2 separadamente se viável. Deixar registradas divergências e limites.'),
+    ]
+  },
 }
 W,H=A4
 M=43
@@ -476,6 +493,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 15:
+        groups = [stage["fields"][:3],stage["fields"][3:5],stage["fields"][5:8],stage["fields"][8:]]
     elif n == 14:
         groups = [stage["fields"][:3],stage["fields"][3:4],stage["fields"][4:5],stage["fields"][5:7],stage["fields"][7:8],stage["fields"][8:]]
     elif n == 13:
@@ -541,6 +560,9 @@ def create(n,stage,filled):
         if n==14:
             intro = ("CASO FICTÍCIO: requisitos, diagramas e planejamento propostos; não executados."
                      if filled else "Retome os Registros 7, 8, 10, 11 e 13. Anexe os desenhos/planilha; acrescente páginas se necessário.")
+        if n==15:
+            intro = ("CASO FICTÍCIO: código/testes de demonstração executados; cronograma da equipe simulado, sem pesquisa de campo."
+                     if filled else "Retome os Registros 10, 11, 13 e 14. Registre execução real; anexe evidências autorizadas, se necessário.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -587,6 +609,8 @@ def create(n,stage,filled):
                 height={"foco-metodo":151,"tipo-metodo":146,"coleta-metodo":153,"dados-metodo":132,"produto-metodo":135,"avaliacao-metodo":195,"fluxo-metodo":111,"treino-metodo":88,"texto-metodo":305,"revisao-metodo":100}[key]
             if n==14:
                 height={"foco-solucao":151,"rf-solucao":160,"rn-solucao":140,"uso-solucao":135,"classes-solucao":140,"recursos-solucao":235,"producao-solucao":235,"cronograma-solucao":540,"treino-solucao":235,"revisao-solucao":225}[key]
+            if n==15:
+                height={"foco-produto":141,"entregas-produto":138,"ambiente-produto":155,"execucao-produto":246,"teste-produto":240,"versoes-produto":148,"acompanhamento-produto":160,"ajustes-produto":142,"treino-produto":235,"revisao-produto":235}[key]
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
@@ -608,7 +632,7 @@ def create(n,stage,filled):
                     end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key in ("cronograma-planejamento","cronograma-solucao") else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13,14) else 1500))
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key in ("cronograma-planejamento","cronograma-solucao","execucao-produto","teste-produto","acompanhamento-produto") else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13,14,15) else 1500))
             if n==13 and key=="fluxo-metodo":
                 diagram_y=50; diagram_h=box_y-28-diagram_y
                 if diagram_h<440: raise RuntimeError("Espaço insuficiente para fluxograma")
