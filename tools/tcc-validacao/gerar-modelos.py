@@ -318,6 +318,7 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
       ('revisao-validacao', '10. Situação do produto e próximo passo', 'Sintetize o que foi verificado, pendências, evidências e decisão antes de discutir resultados.', 'Seis verificações técnicas passaram; T07 bloqueado. v0.1.0 demonstrável somente em laboratório, não pronta para uso real. H1 e H2 não verificadas em pesquisa real. Guardar roteiro, registro de testes e tabela simulada separados. Resolver RNF02 e condições do Registro 13, preparar instrumentos/amostra e coletar dados próprios quando autorizados. Etapa 17: organizar resultados reais, gerar tabelas/gráficos e discutir limites com fontes do Registro 12; se não houver dados suficientes, explicitar a lacuna e retornar às etapas necessárias.'),
     ],
   },
+  17: {'title': 'Organização, gráficos, interpretação e discussão fundamentada', 'deliverable': 'Registro de análise e discussão dos resultados', 'team': 'Equipe exemplo - 3º DS (simulação)', 'fields': [('foco-resultados', '1. Foco da análise e evidências', 'Retome a pergunta, os objetivos, a versão e os tipos de evidência. Separe testes executados de simulações.', 'Conecta v0.1.0: investigar se a consulta ao andamento de consertos mantém acertos e reduz fontes. Registro 16: seis testes técnicos executados (T01–T06), T07 bloqueado. Sete testes unitários anteriores complementam a evidência. Quatro pares A1/B e suas observações são fictícios. Nenhuma coleta de campo nem avaliação real da hipótese.'), ('dados-resultados', '2. Organização e qualidade dos dados', 'Identifique dados originais, seleção, códigos, tabela e ausências. Explique exclusões sem apagar erros.', 'Arquivo comparacao-simulada.csv (Registro 16): oito linhas, quatro pares equivalentes, A1/B, acertos 1 ou 0 e número de fontes. Todos avaliáveis na simulação; P03 A1 e P04 B são erros mantidos. N-O excluiria o par da análise principal com justificativa, preservando a linha. Dados originais separados do resumo e do Registro 5.'), ('numeros-resultados', '3. Síntese quantitativa', 'Apresente tabela com quantidade, soma, porcentagem e média pertinentes. Mostre os cálculos.', 'Simulação: A1 e B, 4 tarefas cada, 3 acertos e 1 erro; 3 ÷ 4 × 100 = 75% para ambas. A1: 2+2+1+2 = 7 fontes; média 7 ÷ 4 = 1,75. B: 1+1+1+1 = 4; média 1,00. Diferença: 3 fontes (0,75 por tarefa) a menos, 42,9% em relação a A1. Fonte: Registro 16; resumo-simulado.csv.'), ('graficos-resultados', '4. Gráficos e leitura', 'Identifique gráfico, unidade, título, fonte e o que ele mostra. Desenhe ou anexe os gráficos pertinentes.', 'Gráfico 1: 75% de acertos em A1 e B (3/4); escala 0–100%. Gráfico 2: 7 fontes somadas em A1 e 4 em B; escala desde zero. A1: fichas separadas; B: protótipo, mesma rotina. Fonte: quatro pares simulados do Registro 16. As barras ilustram a simulação; não medem a eficácia real.'), ('qualitativos-resultados', '5. Observações e categorias', 'Agrupe observações semelhantes, cite exemplos identificados e separe o que ocorreu de sua interpretação.', 'Observações inventadas do Registro 16: P03 A1 não localizou o status após consultar uma ficha (categoria: localização); P04 B informou o status inicial em vez do atual (categoria: interpretação). A primeira sugere investigar localização; a segunda, clareza do histórico. Não demonstram a causa nem opiniões de usuários. Ambas são falhas mantidas. Na coleta real, registrar ocorrências sem nomes e conferir as categorias com as anotações.'), ('hipoteses-resultados', '6. Objetivos e hipóteses', 'Compare o resultado ao objetivo e critério definidos. Indique apoio, ausência de apoio ou resultado inconclusivo.', 'H1 exige manter ou melhorar acertos e reduzir fontes em A1/B sob mesma rotina. No cenário simulado, o critério seria atendido (75% em ambas, 7 versus 4 fontes). Resultado da pesquisa real: inconclusivo, sem coleta comparável. H2, A0 versus A1, não avaliada. Os testes técnicos demonstraram RF01–03 e RNF01 nas condições de laboratório, não melhoria do atendimento. RNF02 não verificado.'), ('discussao-resultados', '7. Discussão com as fontes', 'Compare seus dados com as ideias das fontes estudadas; explique possíveis interpretações, diferenças e limites.', 'De Sordi e Carandina (2015, p. 155–156) discutem atualidade e acessibilidade da informação. A simulação ilustra a possibilidade de acessar menos fontes sem perder acertos, tema relacionado a essas dimensões. Contudo, P04 B ilustra que reunir registros não basta: é preciso distinguir a informação atual da anterior. A fonte fundamenta a interpretação, mas não comprova a Conecta. Consulte a referência completa no Registro 12.'), ('limites-resultados', '8. Limitações e melhorias', 'Diga o que não pode concluir, por quê, e quais ações/retestes propõe. Retome método, solução e cronograma.', 'Quatro pares fictícios não representam pessoas ou empresas. Não medimos tempo, satisfação ou produtividade; não podemos afirmar ganho real ou causa. RNF02 bloqueado: implementar e verificar controle de acesso (Registros 14–16) antes de avaliar com dados reais. Rever apresentação do status, retestar, obter autorizações e definir amostra e tarefas equivalentes (13). Atualizar o plano quando houver mudanças registradas.'), ('treino-resultados', '9. Exercício didático', 'Resolva o caso da biblioteca e o exercício do histograma. Explique seus resultados.', 'Biblioteca fictícia: fichas 3/3 = 100%; sistema 2/3 = 66,7%. Fontes: 6 e 3 (redução de 3). Como os acertos caíram, o critério não é atendido. Preservar o erro. Histograma separado: 1, 2, 2, 3, 4, 6, 7, 8 min; intervalos de 0 a menos de 3, 3 a menos de 6 e 6 a menos de 9: frequências 3, 2 e 3. Os dois intervalos extremos têm a maior frequência. Nenhum desses tempos foi medido na Conecta.'), ('texto-resultados', '10. Texto preliminar e próximos passos', 'Escreva resultados e discussão em parágrafos: evidências, interpretação com fonte, limites e próximos passos.', 'Na versão v0.1.0, seis verificações técnicas foram aprovadas; a verificação de acesso (T07) permaneceu bloqueada.\nNa simulação didática (quatro pares), ambas as condições alcançaram 75% de acertos e as fontes somadas passaram de 7 para 4 (42,9% a menos). Portanto, H1 teria apoio somente nesse cenário fictício.\nDe Sordi e Carandina (2015, p. 155–156) abordam acessibilidade e atualidade da informação. A falha P04 ilustra a importância de indicar o status atual. Sem coleta real, não é possível concluir sobre H1; H2 não foi avaliada. A equipe deve resolver o acesso e organizar a avaliação autorizada antes de afirmar eficácia. Levar o texto, gráficos e anexos ao Registro 18.')]},
 }
 W,H=A4
 M=43
@@ -510,6 +511,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 17:
+        groups = [stage["fields"][:3],stage["fields"][3:4],stage["fields"][4:6],stage["fields"][6:8],stage["fields"][8:]]
     elif n == 16:
         groups = [stage["fields"][:2],stage["fields"][2:4],stage["fields"][4:6],stage["fields"][6:8],stage["fields"][8:]]
     elif n == 15:
@@ -585,6 +588,8 @@ def create(n,stage,filled):
         if n==16:
             intro = ("CASO FICTÍCIO: seis verificações técnicas executadas; comparação de consultas simulada, sem pesquisa real."
                      if filled else "Retome os Registros 6 a 8, 13, 14 e 15. Anexe evidências autorizadas; separe dados reais de simulações.")
+        if n==17:
+            intro = ("CASO FICTÍCIO: seis testes técnicos executados; consultas simuladas, sem pesquisa real." if filled else "Retome os Registros 6 a 8, 12, 13 e 16. Anexe dados e gráficos; não invente resultados.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -635,6 +640,8 @@ def create(n,stage,filled):
                 height={"foco-produto":141,"entregas-produto":138,"ambiente-produto":155,"execucao-produto":246,"teste-produto":240,"versoes-produto":148,"acompanhamento-produto":160,"ajustes-produto":142,"treino-produto":235,"revisao-produto":235}[key]
             if n==16:
                 height=220 if p==1 else 238
+            if n==17:
+                height={"foco-resultados":130,"dados-resultados":136,"numeros-resultados":140,"graficos-resultados":135}.get(key,238)
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
@@ -656,7 +663,7 @@ def create(n,stage,filled):
                     end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if n==16 else 3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key in ("cronograma-planejamento","cronograma-solucao","execucao-produto","teste-produto","acompanhamento-produto") else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13,14,15) else 1500))
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if n in (16,17) else 3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key in ("cronograma-planejamento","cronograma-solucao","execucao-produto","teste-produto","acompanhamento-produto") else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13,14,15) else 1500))
             if n==13 and key=="fluxo-metodo":
                 diagram_y=50; diagram_h=box_y-28-diagram_y
                 if diagram_h<440: raise RuntimeError("Espaço insuficiente para fluxograma")
@@ -674,6 +681,18 @@ def create(n,stage,filled):
                     c.setStrokeColor(BORDER);c.setLineWidth(1);c.rect(M,diagram_y,CW,diagram_h,fill=0,stroke=1)
                     c.setFillColor(MUTED);c.setFont("Helvetica",10)
                     c.drawString(M+10,diagram_y+diagram_h-16,"Espaço para desenhar em papel ou anexar o diagrama produzido em editor.")
+            if n==17 and key=="graficos-resultados":
+                diagram_y=49; diagram_h=box_y-22-diagram_y
+                if filled:
+                    root=Path(__file__).resolve().parents[2]/"assets/img/tcc"
+                    w=min(CW, (diagram_h-10)/2*7.3/3.6)
+                    h=w*3.6/7.3
+                    for i,name in enumerate(("acertos","fontes")):
+                        c.drawImage(str(root/f"etapa-17-{name}.png"),M+(CW-w)/2,diagram_y+diagram_h-h-i*(h+10),width=w,height=h)
+                else:
+                    c.setStrokeColor(BORDER);c.rect(M,diagram_y,CW,diagram_h,fill=0,stroke=1)
+                    c.setFont("Helvetica",10);c.setFillColor(MUTED)
+                    c.drawString(M+10,diagram_y+diagram_h-16,"Espaço para desenhar ou anexar os gráficos de sua análise.")
             y=box_y-21
         c.setStrokeColor(BORDER); c.line(M,39,W-M,39)
         c.setFont('Helvetica',9); c.setFillColor(MUTED); c.drawString(M,24,"Caderno do TCC - Professor Ronaldo Lavestein | Mundo bit Byte")

@@ -175,6 +175,18 @@
     ["treino-validacao", "9. Exercício didático - interpretar um teste"],
     ["revisao-validacao", "10. Situação do produto e próximo passo"]
   ]);
+  configurarRegistro('caderno-resultados','resultados-status',17,'Registro de análise e discussão dos resultados (rascunho para revisão)',[
+    ["foco-resultados", "1. Foco da análise e evidências"],
+    ["dados-resultados", "2. Organização e qualidade dos dados"],
+    ["numeros-resultados", "3. Síntese quantitativa"],
+    ["graficos-resultados", "4. Gráficos e leitura"],
+    ["qualitativos-resultados", "5. Observações e categorias"],
+    ["hipoteses-resultados", "6. Objetivos e hipóteses"],
+    ["discussao-resultados", "7. Discussão com as fontes"],
+    ["limites-resultados", "8. Limitações e melhorias"],
+    ["treino-resultados", "9. Exercício didático"],
+    ["texto-resultados", "10. Texto preliminar e próximos passos"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -250,4 +262,7 @@
   configurarCheckpoint('conferir-validacao','feedback-validacao','checkpoint-validacao','b',
     'Correto. O critério exige manter ou melhorar os acertos e reduzir fontes; registre ambos os indicadores.',
     'Reveja: menos fontes não compensam a queda de acertos. Preserve erros e registre os limites.');
+  configurarCheckpoint('conferir-resultados','feedback-resultados','checkpoint-resultados','b',
+    'Correto. O cenário fictício atende ao critério, mas sem coleta real não há evidência de eficácia.',
+    'Reveja: o dado simulado não é resultado de pesquisa real; não permite concluir sobre eficácia ou tempo.');
 })();
