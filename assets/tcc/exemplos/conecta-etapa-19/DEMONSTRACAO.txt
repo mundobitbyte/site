@@ -1,0 +1,35 @@
+CONECTA v0.1.0 | Etapa 19 — verificação da demonstração
+Execução técnica em pasta temporária com dados sintéticos, não ensaio oral nem pesquisa real.
+Comando: python conecta.py --banco demo19.db
+Entradas: 1 / TESTE-019; 2 / TESTE-019 / 2; 3 / TESTE-019; 4 / TESTE-019; 0.
+
+SAÍDA OBSERVADA
+Conecta v0.1.0 | Laboratório - somente dados fictícios
+Acesso por papéis não implementado. Não use em produção.
+
+1 Registrar ordem | 2 Atualizar | 3 Consultar | 4 Histórico de teste | 0 Sair
+Opção: Código fictício (ex.: TESTE-001): Ordem registrada com status Recebido.
+
+1 Registrar ordem | 2 Atualizar | 3 Consultar | 4 Histórico de teste | 0 Sair
+Opção: Código fictício (ex.: TESTE-001): 1 Recebido | 2 Em análise | 3 Concluído
+Novo status: Atualização registrada; histórico preservado.
+
+1 Registrar ordem | 2 Atualizar | 3 Consultar | 4 Histórico de teste | 0 Sair
+Opção: Código fictício (ex.: TESTE-001): Status atual: Em análise | Data/hora (UTC): 2026-12-23T14:20:27+00:00
+
+1 Registrar ordem | 2 Atualizar | 3 Consultar | 4 Histórico de teste | 0 Sair
+Opção: Código fictício (ex.: TESTE-001): 1 | Recebido | 2026-12-23T14:20:27+00:00
+2 | Em análise | 2026-12-23T14:20:27+00:00
+
+1 Registrar ordem | 2 Atualizar | 3 Consultar | 4 Histórico de teste | 0 Sair
+Opção: 
+REABERTURA: 3 / TESTE-019; 0.
+Conecta v0.1.0 | Laboratório - somente dados fictícios
+Acesso por papéis não implementado. Não use em produção.
+
+1 Registrar ordem | 2 Atualizar | 3 Consultar | 4 Histórico de teste | 0 Sair
+Opção: Código fictício (ex.: TESTE-001): Status atual: Em análise | Data/hora (UTC): 2026-12-23T14:20:27+00:00
+
+1 Registrar ordem | 2 Atualizar | 3 Consultar | 4 Histórico de teste | 0 Sair
+Opção: 
+Representa somente a versão de laboratório. RNF02 (controle de acesso) pendente. Não demonstra eficácia.

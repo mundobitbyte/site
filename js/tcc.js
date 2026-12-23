@@ -199,6 +199,18 @@
     ["treino-documentacao", "9. Exercício didático: corrigir uma conclusão"],
     ["revisao-documentacao", "10. Revisão, formatação e versão para entrega"]
   ]);
+  configurarRegistro('caderno-defesa','defesa-status',19,'Registro de preparação da apresentação e defesa (rascunho para revisão)',[
+    ["foco-defesa", "1. Condições da apresentação"],
+    ["slides-defesa", "2. Roteiro dos slides"],
+    ["visuais-defesa", "3. Evidências e legibilidade"],
+    ["tempo-defesa", "4. Tempo, divisão da fala e transições"],
+    ["demo-defesa", "5. Demonstração e plano alternativo"],
+    ["fala-defesa", "6. Notas de fala e comunicação"],
+    ["perguntas-defesa", "7. Perguntas da banca e respostas fundamentadas"],
+    ["ensaio-defesa", "8. Ensaios e verificação técnica"],
+    ["treino-defesa", "9. Exercício didático — responder sem exagerar"],
+    ["revisao-defesa", "10. Conferência de entrega e próximos passos"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -280,4 +292,7 @@
   configurarCheckpoint('conferir-documentacao','feedback-documentacao','checkpoint-documentacao','b',
     'Correto. Documente a implementação real, atualize os diagramas e explique as limitações.',
     'Reveja: o manual não deve prometer funções inexistentes, nem substituir a documentação por apenas código.');
+  configurarCheckpoint('conferir-defesa','feedback-defesa','checkpoint-defesa','b',
+    'Correto. Seja claro sobre o que demonstrou, o que simulou e o que ainda precisa avaliar.',
+    'Reveja: código funcionando e simulação não comprovam eficácia em uso real; declare limites.');
 })();

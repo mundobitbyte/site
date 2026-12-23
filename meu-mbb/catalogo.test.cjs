@@ -175,8 +175,8 @@ test('TCC possui unidade pesquisável, visita e identidade estável sem alterar 
   assert.equal(core.progresso(catalogo, {}).total, 12);
 });
 
-test('Etapas 1 a 18 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
-  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12','tcc-13','tcc-14','tcc-15','tcc-16','tcc-17','tcc-18']) {
+test('Etapas 1 a 19 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
+  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12','tcc-13','tcc-14','tcc-15','tcc-16','tcc-17','tcc-18','tcc-19']) {
     const unidade = catalogo.unidades.find(item => item.conteudo_id === id);
     assert.ok(unidade);
     assert.ok(core.pesquisar(catalogo, 'TCC').some(item => item.conteudo_id === id));
@@ -192,11 +192,11 @@ test('Etapas 1 a 18 oferecem entregável em PDF e exemplo, com identidade e ânc
 });
 
 
-test('Revisão circular do TCC: dezoito autoavaliações e retornos com âncoras válidas', () => {
+test('Revisão circular do TCC: dezenove autoavaliações e retornos com âncoras válidas', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const dir = path.join(__dirname,'..','pages','tcc');
-  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12|13|14|15|16|17|18)-.*\.html$/.test(n))) {
+  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12|13|14|15|16|17|18|19)-.*\.html$/.test(n))) {
     const html=fs.readFileSync(path.join(dir,file),'utf8');
     const section=html.split('id="autoavaliacao"')[1].split('<div class="card next-card">')[0];
     assert.equal((section.match(/name="revisao"/g)||[]).length,3,file);
@@ -217,7 +217,7 @@ test('TCC Etapa 7: hipótese e objetivos encadeados; identidade e termos pesquis
   const indice = fs.readFileSync(path.join(dir,'index.html'),'utf8');
   assert.match(anterior,/href="07-construindo-hipoteses.html">Avançar/);
   assert.match(indice,/class="stage-card" href="07-construindo-hipoteses.html"/);
-  assert.match(indice,/class="tcc-roadmap" start="19"><li>Apresentação/);
+  assert.match(indice,/id="trilha-concluida"/);
   assert.match(html,/Próxima necessidade: definir objetivos/);
   assert.ok(core.pesquisar(catalogo, 'hipóteses').some(item=>item.conteudo_id==='tcc-07'));
   assert.equal((html.match(/<textarea /g)||[]).length,8);
@@ -424,4 +424,20 @@ test('TCC Etapa 18: texto, documentação da implementação e manual', () => {
   assert.match(report,/Código duplicado ou registro inválido/);
   assert.match(report,/Ordem não encontrada/);
   for(const termo of ['documentação final','manual de uso','resumo conclusão']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-18'),termo);
+});
+
+test('TCC Etapa 19: apresentação, defesa e fechamento da trilha', () => {
+  const dir=path.join(__dirname,'..','pages','tcc');
+  const html=fs.readFileSync(path.join(dir,'19-apresentacao-defesa.html'),'utf8');
+  assert.match(fs.readFileSync(path.join(dir,'18-documentacao-final.html'),'utf8'),/href="19-apresentacao-defesa.html">Avançar/);
+  assert.match(fs.readFileSync(path.join(dir,'index.html'),'utf8'),/class="stage-card" href="19-apresentacao-defesa.html"/);
+  assert.equal((html.match(/<textarea /g)||[]).length,10);
+  assert.match(html,/10:00/);
+  assert.match(html,/sem dizer que foi ao vivo/);
+  const report=fs.readFileSync(path.join(dir,'../../assets/tcc/exemplos/conecta-etapa-19/DEMONSTRACAO.txt'),'utf8');
+  assert.match(report,/Ordem registrada com status Recebido/);
+  assert.match(report,/histórico preservado/);
+  assert.match(report,/REABERTURA:[\s\S]*Status atual: Em análise/);
+  assert.match(report,/RNF02 .* pendente/);
+  for(const termo of ['apresentação e defesa','banca','demonstração produto']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-19'),termo);
 });
