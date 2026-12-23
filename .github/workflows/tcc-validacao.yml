@@ -41,6 +41,8 @@ jobs:
               assert set(z.namelist()) == names
               assert all(z.read(n) == (root/n).read_bytes() for n in names)
           PYCODE
+      - name: Validate Conecta integrated technical test plan
+        run: python3 assets/tcc/exemplos/conecta-etapa-16/verificar_etapa16.py
       - name: Validate TCC in real Chromium
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/mbb-tcc-http.log 2>&1 &

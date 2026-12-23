@@ -301,6 +301,23 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
       ('revisao-produto', '10. Situação da versão e próximos passos', 'Informe o que funciona, o que falta e onde estão evidências. Retome os critérios de avaliação para a Etapa 16.', 'Versão v0.1.0 demonstra três RF e RNF01 com banco fictício; sete testes técnicos OK no ambiente de elaboração. RNF02 pendente e interface de terminal provisória; nenhum uso real autorizado, nenhum resultado de campo ou eficácia comprovada. Guardar pacote, documentação, evidências, diagrama revisado e acompanhamento. Etapa 16: conferir requisitos pendentes, preparar ambiente adequado e, somente com condições e autorizações, executar plano da H1 A1/B com dados/tarefas equivalentes; H2 separadamente se viável. Deixar registradas divergências e limites.'),
     ]
   },
+  16: {
+    "title": "Roteiro técnico, evidências, dados e avaliação das hipóteses",
+    "deliverable": "Registro de testes e validação do produto",
+    "team": "Equipe exemplo - 3º DS (simulação)",
+    "fields": [
+      ('foco-validacao', '1. Versão, objetivo e condições', 'Identifique versão, objetivo, requisitos, ambiente, dados, pessoas e autorizações. Indique o que está bloqueado.', 'Conecta v0.1.0, protótipo B em Python e SQLite, terminal. Objetivo: facilitar a consulta correta ao andamento de consertos. RF01, RF02, RF03, RNF01 e RNF02; apenas laboratório com banco temporário e códigos TESTE. Roteiro técnico executado no ambiente de elaboração, Python 3.12.16/SQLite 3.55.0. Nenhuma pessoa ou empresa avaliada. RNF02 (acesso autorizado) não implementado: avaliação com dados reais e implantação bloqueadas.'),
+      ('plano-validacao', '2. Roteiro de testes técnicos', 'Para cada requisito, indique teste, entrada, resultado esperado e critério de aprovação. Registre também os casos de erro.', 'T01 RF01: cadastrar TESTE-016; Recebido. T02 RF01: repetir o código; recusar. T03 RF02: mudar para Em análise; histórico Recebido e Em análise. T04 RF03: consultar código existente; Em análise. T05 RF03: consultar TESTE-999; aviso de ausência. T06 RNF01: sair, reabrir e consultar; Em análise e duas entradas preservadas. T07 RNF02: verificar perfis autorizados e recusa de acesso indevido; bloqueado por inexistência do controle.'),
+      ('resultados-validacao', '3. Execução técnica e evidências', 'Registre caso, observado, situação (passou, falhou ou bloqueado), versão e evidência. Não esconda erros.', 'Execução real de demonstração (v0.1.0): T01 Recebido; T02 código duplicado recusado; T03 Em análise e duas entradas; T04 Em análise; T05 ordem não encontrada; T06 após reabrir Em análise e histórico preservado. Cada chamada iniciou processo novo, mantendo banco sintético temporário. T01-T06 passaram; T07 bloqueado e não executado. Evidência: REGISTRO-TESTES.txt e verificar_etapa16.py. Os sete testes unitários da Etapa 15 permanecem evidência complementar, não são sete novos testes de campo.'),
+      ('ajustes-validacao', '4. Falhas, correções e retestes', 'Registre falha ou bloqueio, efeito, correção proposta, versão, reteste e condições para avançar.', 'Nenhuma falha nos seis casos executados; isso não torna o produto completo. T07 bloqueado: RNF02 não implementado. Ação proposta: rever requisitos e definir acesso por papéis, implementar e testar acesso permitido e negado; depois repetir casos afetados. Não houve correção nem nova versão nesta demonstração. Manter v0.1.0 em laboratório com dados fictícios; registrar mudanças no Registro 15 e prazo/custo quando houver dados reais.'),
+      ('metodo-validacao', '5. Plano de avaliação da hipótese', 'Retome pergunta, H1/H2 ou critérios, instrumentos, tarefas, amostra, indicadores, condições comparáveis e regras de contagem.', 'H1: A1 (registros separados com rotina) x B (reunidos, mesma rotina). Tarefas equivalentes com códigos diferentes, mesma referência atualizada e instrução; alternar ordem. Acerto=1 se resposta igual à referência; 0 para errado/não localizado; N-O se faltar referência/observação, declarar exclusão do par comparável. Contar fontes distintas abertas por tarefa, incluindo erros. H1: manter/aumentar acertos e reduzir fontes. H2: A0 x A1 separadamente, se viável. Antes da coleta real, definir e justificar quantidade e duração, seleção, responsáveis e autorização. Ainda pendentes no exemplo.'),
+      ('dados-validacao', '6. Registro das consultas e resultados brutos', 'Liste tarefa/par, ordem, condição, referência, resposta, acerto, fontes e observação. Anexe tabela e registros originais.', 'SIMULAÇÃO DIDÁTICA, não execução com usuários. Tabela comparacao-simulada.csv, oito linhas, quatro pares; A1/B alternados. P01: ambos corretos, 2/1 fontes. P02: ambos corretos, 2/1. P03: A1 não localizado (0), B correto (1), 1/1. P04: A1 correto (1), B errado (0), 2/1. Referências iguais em cada par: Em análise, Concluído, Recebido, Em análise. Códigos diferentes TESTE-101 a 104 e TESTE-201 a 204. Nenhuma observação ausente na simulação. Não misturar com as cinco ocorrências exploratórias do Registro 5.'),
+      ('qualidade-validacao', '7. Observações qualitativas e qualidade dos dados', 'Registre observações, limites, dados ausentes, critérios de exclusão e possíveis influências. Separe fatos de interpretações.', 'Na tabela inventada, P03 A1 não localiza após uma ficha; P04 B confunde status inicial e atual. São observações inventadas para aprender a codificar erros, não relatos de usuários. Possíveis temas: dificuldade para localizar informação e interpretar o status. Sem participantes, tempos ou coleta real. Na execução real, anotar fatos sem nomes, manter falhas avaliáveis, marcar N-O e justificar pares excluídos; preservar origem, data e versão. Não mudar critérios após ver o resultado.'),
+      ('leitura-validacao', '8. Conferência inicial dos indicadores', 'Conte tarefas avaliáveis, acertos e fontes; relacione os números ao critério e declare limites.', 'Na simulação: A1 = 3 acertos em 4 (75%), 7 fontes somadas; B = 3 acertos em 4 (75%), 4 fontes. 3/4 = 0,75; fontes: 2+2+1+2 e 1+1+1+1. Incluídos os erros de P03/P04. H1 receberia apoio nesse cenário fictício (acertos iguais, menos fontes), mas não foi investigada com pessoas nem comprovada no contexto da Conecta. H2: não avaliada. Resultado real da hipótese: inconclusivo por ausência de coleta comparável.'),
+      ('treino-validacao', '9. Exercício didático - interpretar um teste', 'Resolva o caso da biblioteca: conte acertos e fontes, aplique a regra e explique o resultado.', 'Biblioteca fictícia: fichas 3/3 acertos e 6 fontes; sistema 2/3 e 3 fontes. Redução de fontes não basta, pois a exatidão caiu (3/3 = 100%; 2/3 = 66,7%). A hipótese de manter/melhorar acertos e reduzir fontes não recebe apoio nesse treino. Preservar erro, revisar a causa e retestar; não omiti-lo nem alterar retrospectivamente o critério.'),
+      ('revisao-validacao', '10. Situação do produto e próximo passo', 'Sintetize o que foi verificado, pendências, evidências e decisão antes de discutir resultados.', 'Seis verificações técnicas passaram; T07 bloqueado. v0.1.0 demonstrável somente em laboratório, não pronta para uso real. H1 e H2 não verificadas em pesquisa real. Guardar roteiro, registro de testes e tabela simulada separados. Resolver RNF02 e condições do Registro 13, preparar instrumentos/amostra e coletar dados próprios quando autorizados. Etapa 17: organizar resultados reais, gerar tabelas/gráficos e discutir limites com fontes do Registro 12; se não houver dados suficientes, explicitar a lacuna e retornar às etapas necessárias.'),
+    ],
+  },
 }
 W,H=A4
 M=43
@@ -493,6 +510,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 16:
+        groups = [stage["fields"][:2],stage["fields"][2:4],stage["fields"][4:6],stage["fields"][6:8],stage["fields"][8:]]
     elif n == 15:
         groups = [stage["fields"][:3],stage["fields"][3:5],stage["fields"][5:8],stage["fields"][8:]]
     elif n == 14:
@@ -563,6 +582,9 @@ def create(n,stage,filled):
         if n==15:
             intro = ("CASO FICTÍCIO: código/testes de demonstração executados; cronograma da equipe simulado, sem pesquisa de campo."
                      if filled else "Retome os Registros 10, 11, 13 e 14. Registre execução real; anexe evidências autorizadas, se necessário.")
+        if n==16:
+            intro = ("CASO FICTÍCIO: seis verificações técnicas executadas; comparação de consultas simulada, sem pesquisa real."
+                     if filled else "Retome os Registros 6 a 8, 13, 14 e 15. Anexe evidências autorizadas; separe dados reais de simulações.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -611,6 +633,8 @@ def create(n,stage,filled):
                 height={"foco-solucao":151,"rf-solucao":160,"rn-solucao":140,"uso-solucao":135,"classes-solucao":140,"recursos-solucao":235,"producao-solucao":235,"cronograma-solucao":540,"treino-solucao":235,"revisao-solucao":225}[key]
             if n==15:
                 height={"foco-produto":141,"entregas-produto":138,"ambiente-produto":155,"execucao-produto":246,"teste-produto":240,"versoes-produto":148,"acompanhamento-produto":160,"ajustes-produto":142,"treino-produto":235,"revisao-produto":235}[key]
+            if n==16:
+                height=220 if p==1 else 238
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
@@ -632,7 +656,7 @@ def create(n,stage,filled):
                     end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key in ("cronograma-planejamento","cronograma-solucao","execucao-produto","teste-produto","acompanhamento-produto") else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13,14,15) else 1500))
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if n==16 else 3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key in ("cronograma-planejamento","cronograma-solucao","execucao-produto","teste-produto","acompanhamento-produto") else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13,14,15) else 1500))
             if n==13 and key=="fluxo-metodo":
                 diagram_y=50; diagram_h=box_y-28-diagram_y
                 if diagram_h<440: raise RuntimeError("Espaço insuficiente para fluxograma")

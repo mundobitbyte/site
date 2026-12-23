@@ -1,0 +1,11 @@
+Conecta v0.1.0 | Python 3.12.16 | SQLite 3.55.0
+Ambiente temporário; somente códigos sintéticos; sem participantes.
+T01 RF01 | PASSOU | Ordem registrada com status Recebido.
+T02 RF01 | PASSOU | Código duplicado ou registro inválido.
+T03 RF02 | PASSOU | Atualização registrada; histórico preservado. | duas entradas preservadas
+T04 RF03 | PASSOU | Status atual: Em análise
+T05 RF03 | PASSOU | Ordem não encontrada.
+T06 RNF01 | PASSOU | Status atual: Em análise | duas entradas preservadas
+T07 RNF02 | BLOQUEADO | controle de acesso não implementado.
+6 casos passaram; 1 bloqueado. Sem liberação para produção.
+Nenhuma hipótese de pesquisa avaliada por este roteiro.

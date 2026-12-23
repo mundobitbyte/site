@@ -1,0 +1,9 @@
+par;ordem;condicao;codigo_sintetico;referencia;resposta;acerto;fontes_distintas;observacao_simulada
+P01;1;A1;TESTE-101;Em análise;Em análise;1;2;Consultou ficha e atualização
+P01;2;B;TESTE-201;Em análise;Em análise;1;1;Localizou no menu
+P02;1;B;TESTE-202;Concluído;Concluído;1;1;Localizou no menu
+P02;2;A1;TESTE-102;Concluído;Concluído;1;2;Consultou ficha e atualização
+P03;1;A1;TESTE-103;Recebido;Não localizado;0;1;Não localizou após consultar ficha
+P03;2;B;TESTE-203;Recebido;Recebido;1;1;Localizou no menu
+P04;1;B;TESTE-204;Em análise;Recebido;0;1;Confundiu status inicial e atual
+P04;2;A1;TESTE-104;Em análise;Em análise;1;2;Consultou ficha e atualização
