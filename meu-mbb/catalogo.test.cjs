@@ -175,8 +175,8 @@ test('TCC possui unidade pesquisável, visita e identidade estável sem alterar 
   assert.equal(core.progresso(catalogo, {}).total, 12);
 });
 
-test('Etapas 1 a 16 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
-  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12','tcc-13','tcc-14','tcc-15','tcc-16']) {
+test('Etapas 1 a 17 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
+  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12','tcc-13','tcc-14','tcc-15','tcc-16','tcc-17']) {
     const unidade = catalogo.unidades.find(item => item.conteudo_id === id);
     assert.ok(unidade);
     assert.ok(core.pesquisar(catalogo, 'TCC').some(item => item.conteudo_id === id));
@@ -192,11 +192,11 @@ test('Etapas 1 a 16 oferecem entregável em PDF e exemplo, com identidade e ânc
 });
 
 
-test('Revisão circular do TCC: dezesseis autoavaliações e retornos com âncoras válidas', () => {
+test('Revisão circular do TCC: dezessete autoavaliações e retornos com âncoras válidas', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const dir = path.join(__dirname,'..','pages','tcc');
-  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12|13|14|15|16)-.*\.html$/.test(n))) {
+  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12|13|14|15|16|17)-.*\.html$/.test(n))) {
     const html=fs.readFileSync(path.join(dir,file),'utf8');
     const section=html.split('id="autoavaliacao"')[1].split('<div class="card next-card">')[0];
     assert.equal((section.match(/name="revisao"/g)||[]).length,3,file);
@@ -217,7 +217,7 @@ test('TCC Etapa 7: hipótese e objetivos encadeados; identidade e termos pesquis
   const indice = fs.readFileSync(path.join(dir,'index.html'),'utf8');
   assert.match(anterior,/href="07-construindo-hipoteses.html">Avançar/);
   assert.match(indice,/class="stage-card" href="07-construindo-hipoteses.html"/);
-  assert.match(indice,/class="tcc-roadmap" start="17"><li>Resultados e discussão/);
+  assert.match(indice,/class="tcc-roadmap" start="18"><li>Documentação final/);
   assert.match(html,/Próxima necessidade: definir objetivos/);
   assert.ok(core.pesquisar(catalogo, 'hipóteses').some(item=>item.conteudo_id==='tcc-07'));
   assert.equal((html.match(/<textarea /g)||[]).length,8);
@@ -389,4 +389,20 @@ test('TCC Etapa 16: roteiro técnico, comparação simulada e continuidade', () 
     assert.ok(data.every(r=>Number(r[6])===Number(r[4]===r[5])));
   }
   for(const termo of ['testes e validação','dados brutos','teste de regressão']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-16'),termo);
+});
+
+test('TCC Etapa 17: análise, gráficos, discussão e continuidade', () => {
+  const dir=path.join(__dirname,'..','pages','tcc');
+  const html=fs.readFileSync(path.join(dir,'17-resultados-discussao.html'),'utf8');
+  assert.match(fs.readFileSync(path.join(dir,'16-testes-validacao.html'),'utf8'),/href="17-resultados-discussao.html">Avançar/);
+  assert.match(fs.readFileSync(path.join(dir,'index.html'),'utf8'),/class="stage-card" href="17-resultados-discussao.html"/);
+  assert.equal((html.match(/<textarea /g)||[]).length,10);
+  assert.match(html,/resultado real permanece inconclusivo/);
+  for(const name of ['acertos','fontes','histograma']){
+    const img=fs.readFileSync(path.join(dir,'../../assets/img/tcc/etapa-17-'+name+'.png'));
+    assert.equal(img.subarray(1,4).toString(),'PNG');
+  }
+  const rows=fs.readFileSync(path.join(dir,'../../assets/tcc/exemplos/conecta-etapa-17/resumo-simulado.csv'),'utf8').trim().split('\n').slice(1);
+  assert.deepEqual(rows,['A1;4;3;1;75%;7;1,75','B;4;3;1;75%;4;1,00']);
+  for(const termo of ['análise de dados','histograma','resultados e discussão']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-17'),termo);
 });

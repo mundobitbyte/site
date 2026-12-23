@@ -3389,5 +3389,41 @@
       ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20interpretar%20e%20discutir%20resultados"
     ]
+  },
+  "pages/tcc/17-resultados-discussao.html": {
+    "conteudo_id": "tcc-17",
+    "titulo": "TCC — Etapa 17: Análise e discussão dos resultados",
+    "versao_conteudo": 1,
+    "localizacao_atual": "pages/tcc/17-resultados-discussao.html",
+    "ancoras": [
+      ":~:text=Resultado%20e%20discuss%C3%A3o%20s%C3%A3o%20coisas%20diferentes",
+      ":~:text=Resultado%3A%20o%20que%20aconteceu%3F",
+      ":~:text=Discuss%C3%A3o%3A%20o%20que%20isso%20significa%3F",
+      "resultado-foco",
+      ":~:text=Conecta",
+      "resultado-dados",
+      ":~:text=Conecta%20%E2%80%94%20tabela%20de%20origem",
+      "resultado-numeros",
+      ":~:text=Conecta%20%E2%80%94%20SIMULA%C3%87%C3%83O%20DID%C3%81TICA",
+      "resultado-graficos",
+      ":~:text=Conecta%20%E2%80%94%20os%20mesmos%20n%C3%BAmeros%20em%20imagens",
+      ":~:text=Como%20fazer%20em%20uma%20planilha",
+      ":~:text=E%20quando%20os%20dados%20s%C3%A3o%20medidas%3F%20Histograma",
+      "resultado-qualitativos",
+      ":~:text=Conecta%20%E2%80%94%20observa%C3%A7%C3%B5es%20inventadas",
+      "resultado-hipoteses",
+      ":~:text=Conecta%20%E2%80%94%20resposta%20cuidadosa",
+      "resultado-discussao",
+      ":~:text=Conecta%20%E2%80%94%20exemplo%20de%20discuss%C3%A3o",
+      "resultado-limites",
+      "resultado-pratica",
+      ":~:text=Agora%20escreva%20seus%20primeiros%20par%C3%A1grafos",
+      ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20organize%20e%20discuta%20seus%20resultados",
+      ":~:text=Checkpoint%20%E2%80%94%20O%20que%20podemos%20afirmar%3F",
+      "entrega-documento",
+      ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
+      ":~:text=Pr%C3%B3xima%20necessidade%3A%20elaborar%20a%20documenta%C3%A7%C3%A3o%20final"
+    ]
   }
 }
