@@ -319,6 +319,128 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
     ],
   },
   17: {'title': 'Organização, gráficos, interpretação e discussão fundamentada', 'deliverable': 'Registro de análise e discussão dos resultados', 'team': 'Equipe exemplo - 3º DS (simulação)', 'fields': [('foco-resultados', '1. Foco da análise e evidências', 'Retome a pergunta, os objetivos, a versão e os tipos de evidência. Separe testes executados de simulações.', 'Conecta v0.1.0: investigar se a consulta ao andamento de consertos mantém acertos e reduz fontes. Registro 16: seis testes técnicos executados (T01–T06), T07 bloqueado. Sete testes unitários anteriores complementam a evidência. Quatro pares A1/B e suas observações são fictícios. Nenhuma coleta de campo nem avaliação real da hipótese.'), ('dados-resultados', '2. Organização e qualidade dos dados', 'Identifique dados originais, seleção, códigos, tabela e ausências. Explique exclusões sem apagar erros.', 'Arquivo comparacao-simulada.csv (Registro 16): oito linhas, quatro pares equivalentes, A1/B, acertos 1 ou 0 e número de fontes. Todos avaliáveis na simulação; P03 A1 e P04 B são erros mantidos. N-O excluiria o par da análise principal com justificativa, preservando a linha. Dados originais separados do resumo e do Registro 5.'), ('numeros-resultados', '3. Síntese quantitativa', 'Apresente tabela com quantidade, soma, porcentagem e média pertinentes. Mostre os cálculos.', 'Simulação: A1 e B, 4 tarefas cada, 3 acertos e 1 erro; 3 ÷ 4 × 100 = 75% para ambas. A1: 2+2+1+2 = 7 fontes; média 7 ÷ 4 = 1,75. B: 1+1+1+1 = 4; média 1,00. Diferença: 3 fontes (0,75 por tarefa) a menos, 42,9% em relação a A1. Fonte: Registro 16; resumo-simulado.csv.'), ('graficos-resultados', '4. Gráficos e leitura', 'Identifique gráfico, unidade, título, fonte e o que ele mostra. Desenhe ou anexe os gráficos pertinentes.', 'Gráfico 1: 75% de acertos em A1 e B (3/4); escala 0–100%. Gráfico 2: 7 fontes somadas em A1 e 4 em B; escala desde zero. A1: fichas separadas; B: protótipo, mesma rotina. Fonte: quatro pares simulados do Registro 16. As barras ilustram a simulação; não medem a eficácia real.'), ('qualitativos-resultados', '5. Observações e categorias', 'Agrupe observações semelhantes, cite exemplos identificados e separe o que ocorreu de sua interpretação.', 'Observações inventadas do Registro 16: P03 A1 não localizou o status após consultar uma ficha (categoria: localização); P04 B informou o status inicial em vez do atual (categoria: interpretação). A primeira sugere investigar localização; a segunda, clareza do histórico. Não demonstram a causa nem opiniões de usuários. Ambas são falhas mantidas. Na coleta real, registrar ocorrências sem nomes e conferir as categorias com as anotações.'), ('hipoteses-resultados', '6. Objetivos e hipóteses', 'Compare o resultado ao objetivo e critério definidos. Indique apoio, ausência de apoio ou resultado inconclusivo.', 'H1 exige manter ou melhorar acertos e reduzir fontes em A1/B sob mesma rotina. No cenário simulado, o critério seria atendido (75% em ambas, 7 versus 4 fontes). Resultado da pesquisa real: inconclusivo, sem coleta comparável. H2, A0 versus A1, não avaliada. Os testes técnicos demonstraram RF01–03 e RNF01 nas condições de laboratório, não melhoria do atendimento. RNF02 não verificado.'), ('discussao-resultados', '7. Discussão com as fontes', 'Compare seus dados com as ideias das fontes estudadas; explique possíveis interpretações, diferenças e limites.', 'De Sordi e Carandina (2015, p. 155–156) discutem atualidade e acessibilidade da informação. A simulação ilustra a possibilidade de acessar menos fontes sem perder acertos, tema relacionado a essas dimensões. Contudo, P04 B ilustra que reunir registros não basta: é preciso distinguir a informação atual da anterior. A fonte fundamenta a interpretação, mas não comprova a Conecta. Consulte a referência completa no Registro 12.'), ('limites-resultados', '8. Limitações e melhorias', 'Diga o que não pode concluir, por quê, e quais ações/retestes propõe. Retome método, solução e cronograma.', 'Quatro pares fictícios não representam pessoas ou empresas. Não medimos tempo, satisfação ou produtividade; não podemos afirmar ganho real ou causa. RNF02 bloqueado: implementar e verificar controle de acesso (Registros 14–16) antes de avaliar com dados reais. Rever apresentação do status, retestar, obter autorizações e definir amostra e tarefas equivalentes (13). Atualizar o plano quando houver mudanças registradas.'), ('treino-resultados', '9. Exercício didático', 'Resolva o caso da biblioteca e o exercício do histograma. Explique seus resultados.', 'Biblioteca fictícia: fichas 3/3 = 100%; sistema 2/3 = 66,7%. Fontes: 6 e 3 (redução de 3). Como os acertos caíram, o critério não é atendido. Preservar o erro. Histograma separado: 1, 2, 2, 3, 4, 6, 7, 8 min; intervalos de 0 a menos de 3, 3 a menos de 6 e 6 a menos de 9: frequências 3, 2 e 3. Os dois intervalos extremos têm a maior frequência. Nenhum desses tempos foi medido na Conecta.'), ('texto-resultados', '10. Texto preliminar e próximos passos', 'Escreva resultados e discussão em parágrafos: evidências, interpretação com fonte, limites e próximos passos.', 'Na versão v0.1.0, seis verificações técnicas foram aprovadas; a verificação de acesso (T07) permaneceu bloqueada.\nNa simulação didática (quatro pares), ambas as condições alcançaram 75% de acertos e as fontes somadas passaram de 7 para 4 (42,9% a menos). Portanto, H1 teria apoio somente nesse cenário fictício.\nDe Sordi e Carandina (2015, p. 155–156) abordam acessibilidade e atualidade da informação. A falha P04 ilustra a importância de indicar o status atual. Sem coleta real, não é possível concluir sobre H1; H2 não foi avaliada. A equipe deve resolver o acesso e organizar a avaliação autorizada antes de afirmar eficácia. Levar o texto, gráficos e anexos ao Registro 18.')]},
+  18: {'title': 'Texto preliminar, documentação técnica, manual e revisão',
+ 'deliverable': 'Registro de preparação da documentação final',
+ 'team': 'Equipe exemplo - 3º DS (simulação)',
+ 'fields': [('foco-documentacao',
+             '1. Inventário e estrutura do trabalho',
+             'Defina título, documentos revisados, mapa dos capítulos, arquivos e lacunas.',
+             'Título provisório: Protótipo para consulta ao andamento de consertos em assistência técnica. Introdução: '
+             'Registros 1–3, 5–10. Fundamentação: 4 e 12. Metodologia: 5, 7, 8 e 13. Desenvolvimento: 10, 11, 14 e 15. '
+             'Resultados e discussão: 16 e 17. Conclusão: 6–8, 16–17. Resumo ao final da escrita; referências, '
+             'figuras, instrumentos e evidências. Manual e especificações acompanham o texto. Lacunas: coleta empírica '
+             'real, RNF02, avaliação de H1/H2 e modelo definitivo da escola.'),
+            ('introducao-documentacao',
+             '2. Introdução: contexto, problema e objetivos',
+             'Escreva o texto de abertura: contexto, pergunta, objetivo, importância, hipóteses e recorte.',
+             'No caso fictício da assistência técnica Conecta, consultar o andamento de consertos pode exigir '
+             'registros separados. Pergunta: como facilitar a consulta a informações atualizadas sobre o andamento de '
+             'consertos no atendimento estudado? O objetivo é desenvolver e avaliar uma solução tecnológica que '
+             'facilite essa consulta. Os objetivos específicos são identificar informações e rotinas, comparar '
+             'alternativas, definir requisitos viáveis, desenvolver o protótipo e avaliar acertos e fontes. Uma '
+             'consulta mais organizada pode ajudar o atendimento; trata-se de possibilidade, não resultado. H1: reunir '
+             'registros mantendo a rotina; H2: estudar a influência da rotina separadamente. O recorte é a consulta de '
+             'status, sem implantação real.'),
+            ('corpo-documentacao',
+             '3. Desenvolvimento: texto articulado',
+             'Redija trechos da fundamentação, metodologia, construção, resultados e discussão. Identifique as '
+             'evidências e referências.',
+             'Fundamentação teórica\n'
+             'Marins e Guarienti (2019, p. 9-11) tratam da organização de dados e registros. De Sordi e Carandina '
+             '(2015, p. 155-156) discutem atualidade e acesso à informação. A Samsung (2026) descreve acompanhamento '
+             'de reparo: exemplo de procedimento, não validação da Conecta.\n'
+             'Metodologia\n'
+             'O projeto é aplicado, com pesquisa bibliográfica e documental, desenvolvimento e testes. Foram previstas '
+             'consultas equivalentes entre fichas com rotina (A1) e protótipo com a mesma rotina (B); H2 compara '
+             'ausência de rotina clara (A0) e A1. A pesquisa empírica real não foi realizada neste caso fictício; as '
+             'consultas são simulação didática, não coleta.\n'
+             'Desenvolvimento do produto\n'
+             'O Registro 14 definiu os requisitos. Construiu-se a v0.1.0 local em Python e SQLite, com terminal, '
+             'cadastro, atualização, consulta e persistência. Os diagramas foram revistos conforme a implementação; o '
+             'controle de acesso (RNF02) não foi implementado. O planejamento previa 48 horas-pessoa e R$ 20 incluindo '
+             'reserva; são estimativas fictícias, não gasto comprovado.\n'
+             'Resultados e discussão\n'
+             'Seis verificações integradas passaram e T07 ficou bloqueado. Sete testes unitários são evidência técnica '
+             'complementar. Na comparação simulada (quatro pares), A1 e B tiveram 3/4 acertos (75%); fontes somadas: 7 '
+             'e 4. A redução relativa de 42,9% seria compatível com H1 no cenário simulado. O erro P04 indica a '
+             'necessidade de distinguir status atual e anterior, em diálogo com De Sordi e Carandina (2015, p. '
+             '155-156). Sem coleta, H1 é inconclusiva e H2 não foi avaliada. Ver gráficos e dados do Registro 17.'),
+            ('conclusao-documentacao',
+             '4. Conclusão: resposta, alcance e limites',
+             'Responda à pergunta com as evidências. Diga quais objetivos avançaram, os limites e ações futuras.',
+             'O protótipo local demonstrou cadastro, atualização, consulta e persistência com dados sintéticos, '
+             'atendendo parcialmente ao objetivo de desenvolver e avaliar uma solução. Os testes técnicos não '
+             'demonstram melhoria real do atendimento. Como a comparação foi simulada e RNF02 segue pendente, não é '
+             'possível concluir se a Conecta facilita efetivamente as consultas no contexto estudado. H1 permanece '
+             'inconclusiva; H2 não foi avaliada. Falta implementar e testar acesso, confirmar condições e realizar '
+             'pesquisa empírica autorizada conforme a metodologia.'),
+            ('resumo-documentacao',
+             '5. Resumo e palavras-chave',
+             'Escreva um único parágrafo com tema, objetivo, método, resultados, conclusão e palavras-chave, conforme '
+             'a escola.',
+             'Este exemplo didático aborda a consulta ao andamento de consertos em uma assistência técnica fictícia. '
+             'Objetiva desenvolver e avaliar uma solução tecnológica. Foram estudadas fontes, definidos requisitos e '
+             'implementado um protótipo de terminal em Python e SQLite, com testes de laboratório. Seis casos '
+             'integrados passaram e a verificação de acesso ficou bloqueada. Uma comparação fictícia de quatro pares '
+             'apresentou 75% de acertos em ambas as condições e 7 contra 4 fontes. A ausência de coleta real impede '
+             'avaliar a eficácia; são necessárias condições de segurança e pesquisa autorizada.\n'
+             'Palavras-chave: ordem de serviço; banco de dados; protótipo; qualidade da informação.'),
+            ('tecnica-documentacao',
+             '6. Documentação técnica e UML atualizada',
+             'Identifique versão, arquivos, ambiente, requisitos, dados, mudanças e diagramas como construído. Anexe '
+             'diagramas.',
+             'Conecta v0.1.0, Python 3.10+ com sqlite3, terminal local. conecta.py: menu, OrdemServico (código, '
+             'atualizações), Atualizacao (número, status, data/hora UTC), Repositorio (SQL). Banco: ordem(codigo) e '
+             'atualizacao(codigo, numero, status, data_hora); cada ordem tem 1..* atualizações; consulta usa maior '
+             'número. RF01–03 e RNF01 demonstrados; RNF02 pendente; sem rede nem login. Diagramas abaixo atualizados: '
+             'ator único de laboratório, histórico de teste e classe Repositorio. Somente dados sintéticos; não '
+             'publicar bancos, senhas ou dados pessoais.'),
+            ('manual-documentacao',
+             '7. Manual de uso: instalação, operação e limites',
+             'Escreva para outra pessoa executar a versão: recursos, instruções, resultados, erros e encerramento.',
+             'Conecta v0.1.0, somente demonstração local. Em computador autorizado com Python 3.10+ (sqlite3), extraia '
+             'o ZIP da Etapa 15; abra o terminal da pasta. Confira python --version. Execute python conecta.py --banco '
+             'treino18.db (arquivo novo; no Windows, py se necessário). O banco é criado na pasta.\n'
+             '1: registre TESTE-018; retorno Recebido. 2: informe TESTE-018 e escolha novo status 2 (Em análise). 3: '
+             'consulte TESTE-018 e confirme Em análise. 4: confira duas atualizações. 0: saia. Abra com o mesmo '
+             'comando e consulte o código para verificar persistência. Se duplicado, use novo código fictício; se não '
+             'localizado, confira se digitou o código e abriu o banco correto. Não apague registros para ocultar erro. '
+             'Não use dados reais, rede ou produção. Verificação em pasta limpa em 23/12/2026: cadastro, atualização, consulta, histórico, reabertura, duplicado e ausente corresponderam às instruções (VERIFICACAO-MANUAL.txt).'),
+            ('referencias-documentacao',
+             '8. Referências, figuras e materiais complementares',
+             'Liste referências das citações, fontes das figuras/tabelas e materiais próprios ou de terceiros '
+             'identificados.',
+             'Referências preliminares (Registro 12):\n'
+             'DE SORDI, José Osvaldo; CARANDINA, Thiago. Comportamento informacional: proposição de artefato para '
+             'reflexão de interdependências entre dimensões de qualidade da informação. Perspectivas em Ciência da '
+             'Informação, v. 20, n. 3, p. 152-177, 2015. DOI: 10.1590/1981-5344/2389.\n'
+             'MARINS, Joyce Aline de Oliveira; GUARIENTI, Gracyeli Santos Souza. Introdução a Banco de Dados. UFMT, '
+             '2019. https://educapes.capes.gov.br/handle/capes/564494\n'
+             'SAMSUNG. Como usar Garantia e cuidados em seus dispositivos Samsung Galaxy. 1 set. 2026. '
+             'https://www.samsung.com/br/support/mobile-devices/use-warranty-and-care-on-samsung-galaxy-devices/\n'
+             'Consultas em 22/12/2026. Fontes técnicas do código: Python, documentação sqlite3 e unittest, links no '
+             'LEIA-ME (Etapa 15).\n'
+             'Materiais próprios: diagramas revisados e VERIFICACAO-MANUAL.txt (Registro 18); gráficos e tabela simulada (Registro 17); '
+             'roteiro/log de teste (16); ZIP, testes e instruções (15). Identificar autoria própria e simulação; não '
+             'anexar documentos de terceiros sem necessidade/permissão.'),
+            ('treino-documentacao',
+             '9. Exercício didático: corrigir uma conclusão',
+             'Revise a afirmação da biblioteca, relacione com evidências e explique o que mudaria no manual.',
+             'Biblioteca fictícia: em 3 consultas, fichas acertaram 3 (100%) e sistema acertou 2 (66,7%); fontes 6 e '
+             '3. Não é correto afirmar que a biblioteca melhorou e ficou mais rápida: o critério de manter acertos não '
+             'foi atendido e o tempo não foi medido. No manual, informar que a função é experimental, ensinar a '
+             'conferir o status e registrar/retestar o erro. Não prometer desempenho ou ocultar limitações.'),
+            ('revisao-documentacao',
+             '10. Revisão, formatação e versão para entrega',
+             'Registre a conferência do texto, versão, referências, diagramas, manual, arquivos e o que falta antes da '
+             'entrega.',
+             'Rascunho didático v1: estrutura, parágrafos e referências dos itens 1–8 reunidos. As figuras e tabelas '
+             'devem ser numeradas e citadas conforme modelo escolar; referências conferidas com Reg. 12; manual '
+             'executável com códigos fictícios. Usar estilos de títulos, sumário automático e revisão de paginação no '
+             'editor. Modelo oficial da escola ainda não recebido; não declarar trabalho formatado/aprovado. '
+             'Pendências: pesquisa empírica, RNF02, H1/H2 e conferência docente. Arquivos: texto editável + PDF, '
+             'manual/documentação, código e evidências separadas, sem banco real. A próxima etapa prepara a exposição '
+             'oral e demonstração de laboratório.')]},
 }
 W,H=A4
 M=43
@@ -511,6 +633,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 18:
+        groups = [stage["fields"][:2],stage["fields"][2:3],stage["fields"][3:5],stage["fields"][5:6],stage["fields"][6:7],stage["fields"][7:8],stage["fields"][8:]]
     elif n == 17:
         groups = [stage["fields"][:3],stage["fields"][3:4],stage["fields"][4:6],stage["fields"][6:8],stage["fields"][8:]]
     elif n == 16:
@@ -590,6 +714,8 @@ def create(n,stage,filled):
                      if filled else "Retome os Registros 6 a 8, 13, 14 e 15. Anexe evidências autorizadas; separe dados reais de simulações.")
         if n==17:
             intro = ("CASO FICTÍCIO: seis testes técnicos executados; consultas simuladas, sem pesquisa real." if filled else "Retome os Registros 6 a 8, 12, 13 e 16. Anexe dados e gráficos; não invente resultados.")
+        if n==18:
+            intro = ("CASO FICTÍCIO: texto preliminar, testes de laboratório e simulações; não é TCC final em ABNT." if filled else "Retome os Registros 1 a 17. Anexe textos, diagramas e manual; siga o modelo escolar para o TCC final.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -642,6 +768,8 @@ def create(n,stage,filled):
                 height=220 if p==1 else 238
             if n==17:
                 height={"foco-resultados":130,"dados-resultados":136,"numeros-resultados":140,"graficos-resultados":135}.get(key,238)
+            if n==18:
+                height={"foco-documentacao":200,"introducao-documentacao":226,"corpo-documentacao":540,"tecnica-documentacao":148,"manual-documentacao":500,"referencias-documentacao":500}.get(key,238)
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
@@ -663,7 +791,7 @@ def create(n,stage,filled):
                     end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if n in (16,17) else 3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key in ("cronograma-planejamento","cronograma-solucao","execucao-produto","teste-produto","acompanhamento-produto") else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13,14,15) else 1500))
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=4000 if n==18 else 3000 if n in (16,17) else 3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key in ("cronograma-planejamento","cronograma-solucao","execucao-produto","teste-produto","acompanhamento-produto") else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13,14,15) else 1500))
             if n==13 and key=="fluxo-metodo":
                 diagram_y=50; diagram_h=box_y-28-diagram_y
                 if diagram_h<440: raise RuntimeError("Espaço insuficiente para fluxograma")
@@ -693,6 +821,18 @@ def create(n,stage,filled):
                     c.setStrokeColor(BORDER);c.rect(M,diagram_y,CW,diagram_h,fill=0,stroke=1)
                     c.setFont("Helvetica",10);c.setFillColor(MUTED)
                     c.drawString(M+10,diagram_y+diagram_h-16,"Espaço para desenhar ou anexar os gráficos de sua análise.")
+            if n==18 and key=="tecnica-documentacao":
+                diagram_y=49; diagram_h=box_y-22-diagram_y
+                if filled:
+                    root=Path(__file__).resolve().parents[2]/"assets/img/tcc"
+                    w=min(CW, (diagram_h-10)/2*9/4.4)
+                    h=w*4.4/9
+                    for i,name in enumerate(("casos-uso","classes")):
+                        c.drawImage(str(root/f"etapa-18-{name}.png"),M+(CW-w)/2,diagram_y+diagram_h-h-i*(h+10),width=w,height=h)
+                else:
+                    c.setStrokeColor(BORDER);c.rect(M,diagram_y,CW,diagram_h,fill=0,stroke=1)
+                    c.setFont("Helvetica",10);c.setFillColor(MUTED)
+                    c.drawString(M+10,diagram_y+diagram_h-16,"Espaço para desenhar ou anexar os diagramas atualizados.")
             y=box_y-21
         c.setStrokeColor(BORDER); c.line(M,39,W-M,39)
         c.setFont('Helvetica',9); c.setFillColor(MUTED); c.drawString(M,24,"Caderno do TCC - Professor Ronaldo Lavestein | Mundo bit Byte")

@@ -175,8 +175,8 @@ test('TCC possui unidade pesquisável, visita e identidade estável sem alterar 
   assert.equal(core.progresso(catalogo, {}).total, 12);
 });
 
-test('Etapas 1 a 17 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
-  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12','tcc-13','tcc-14','tcc-15','tcc-16','tcc-17']) {
+test('Etapas 1 a 18 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
+  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12','tcc-13','tcc-14','tcc-15','tcc-16','tcc-17','tcc-18']) {
     const unidade = catalogo.unidades.find(item => item.conteudo_id === id);
     assert.ok(unidade);
     assert.ok(core.pesquisar(catalogo, 'TCC').some(item => item.conteudo_id === id));
@@ -192,11 +192,11 @@ test('Etapas 1 a 17 oferecem entregável em PDF e exemplo, com identidade e ânc
 });
 
 
-test('Revisão circular do TCC: dezessete autoavaliações e retornos com âncoras válidas', () => {
+test('Revisão circular do TCC: dezoito autoavaliações e retornos com âncoras válidas', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const dir = path.join(__dirname,'..','pages','tcc');
-  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12|13|14|15|16|17)-.*\.html$/.test(n))) {
+  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12|13|14|15|16|17|18)-.*\.html$/.test(n))) {
     const html=fs.readFileSync(path.join(dir,file),'utf8');
     const section=html.split('id="autoavaliacao"')[1].split('<div class="card next-card">')[0];
     assert.equal((section.match(/name="revisao"/g)||[]).length,3,file);
@@ -217,7 +217,7 @@ test('TCC Etapa 7: hipótese e objetivos encadeados; identidade e termos pesquis
   const indice = fs.readFileSync(path.join(dir,'index.html'),'utf8');
   assert.match(anterior,/href="07-construindo-hipoteses.html">Avançar/);
   assert.match(indice,/class="stage-card" href="07-construindo-hipoteses.html"/);
-  assert.match(indice,/class="tcc-roadmap" start="18"><li>Documentação final/);
+  assert.match(indice,/class="tcc-roadmap" start="19"><li>Apresentação/);
   assert.match(html,/Próxima necessidade: definir objetivos/);
   assert.ok(core.pesquisar(catalogo, 'hipóteses').some(item=>item.conteudo_id==='tcc-07'));
   assert.equal((html.match(/<textarea /g)||[]).length,8);
@@ -405,4 +405,23 @@ test('TCC Etapa 17: análise, gráficos, discussão e continuidade', () => {
   const rows=fs.readFileSync(path.join(dir,'../../assets/tcc/exemplos/conecta-etapa-17/resumo-simulado.csv'),'utf8').trim().split('\n').slice(1);
   assert.deepEqual(rows,['A1;4;3;1;75%;7;1,75','B;4;3;1;75%;4;1,00']);
   for(const termo of ['análise de dados','histograma','resultados e discussão']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-17'),termo);
+});
+
+test('TCC Etapa 18: texto, documentação da implementação e manual', () => {
+  const dir=path.join(__dirname,'..','pages','tcc');
+  const html=fs.readFileSync(path.join(dir,'18-documentacao-final.html'),'utf8');
+  assert.match(fs.readFileSync(path.join(dir,'17-resultados-discussao.html'),'utf8'),/href="18-documentacao-final.html">Avançar/);
+  assert.match(fs.readFileSync(path.join(dir,'index.html'),'utf8'),/class="stage-card" href="18-documentacao-final.html"/);
+  assert.equal((html.match(/<textarea /g)||[]).length,10);
+  assert.match(html,/não é o TCC definitivo/);
+  assert.match(html,/python conecta.py --banco treino18.db/);
+  for(const name of ['casos-uso','classes']){
+    const img=fs.readFileSync(path.join(dir,'../../assets/img/tcc/etapa-18-'+name+'.png'));
+    assert.equal(img.subarray(1,4).toString(),'PNG');
+  }
+  const report=fs.readFileSync(path.join(dir,'../../assets/tcc/exemplos/conecta-etapa-18/VERIFICACAO-MANUAL.txt'),'utf8');
+  assert.match(report,/Status atual: Em análise/);
+  assert.match(report,/Código duplicado ou registro inválido/);
+  assert.match(report,/Ordem não encontrada/);
+  for(const termo of ['documentação final','manual de uso','resumo conclusão']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-18'),termo);
 });
