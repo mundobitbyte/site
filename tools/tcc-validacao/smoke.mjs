@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15']) {
+    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -402,6 +402,33 @@ try {
           for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-produto','#produto-status',[/REGISTRO 15/,/RF01 registrar empréstimo/,/Duplicado recusado/,/Quatro horas-pessoa/,/Avaliar hipóteses depois/]);
+      } else if(stage==='15'){
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-16');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 16: '+width);
+        assert.equal(await page.$eval('#validacao-pratica ~ .tcc-example',n=>n.open),false);
+        await clicar('#validacao-pratica ~ .tcc-example summary');
+        assert.equal(await page.$eval('#validacao-pratica ~ .tcc-example',n=>n.open),true);
+        const root=base+'/assets/tcc/exemplos/conecta-etapa-16/';
+        for (const filename of ['REGISTRO-TESTES.txt','verificar_etapa16.py','modelo-comparacao.csv','comparacao-simulada.csv']){
+          const file=await fetch(root+filename);assert.ok(file.ok,filename);
+          assert.ok((await file.text()).length>20);
+        }
+        await clicar('#conferir-validacao');
+        assert.match(await page.$eval('#feedback-validacao',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-validacao"][value="a"]');
+        await clicar('#conferir-validacao');
+        assert.equal(await page.$eval('#feedback-validacao',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-validacao"][value="b"]');
+        await clicar('#conferir-validacao');
+        assert.equal(await page.$eval('#feedback-validacao',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'foco-validacao':'Versão e condições','plano-validacao':'T01 cadastro','resultados-validacao':'Seis casos passaram','ajustes-validacao':'Um caso bloqueado','metodo-validacao':'Comparação equivalente','dados-validacao':'Quatro pares','qualidade-validacao':'Preservar erros','leitura-validacao':'Três acertos','treino-validacao':'Menos acertos','revisao-validacao':'Não comprovar antes da coleta'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-validacao','#validacao-status',[/REGISTRO 16/,/T01 cadastro/,/Um caso bloqueado/,/Quatro pares/,/Não comprovar antes da coleta/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -424,6 +451,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/13-metodologia.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/14-planejamento-solucao.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/15-desenvolvimento-produto.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/16-testes-validacao.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }

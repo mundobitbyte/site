@@ -163,6 +163,18 @@
     ["treino-produto", "9. Exercício didático - falha, versão e acompanhamento"],
     ["revisao-produto", "10. Situação da versão e próximos passos"]
   ]);
+  configurarRegistro('caderno-validacao','validacao-status',16,'Registro de testes e validação do produto (rascunho para revisão)',[
+    ["foco-validacao", "1. Versão, objetivo e condições"],
+    ["plano-validacao", "2. Roteiro de testes técnicos"],
+    ["resultados-validacao", "3. Execução técnica e evidências"],
+    ["ajustes-validacao", "4. Falhas, correções e retestes"],
+    ["metodo-validacao", "5. Plano de avaliação da hipótese"],
+    ["dados-validacao", "6. Registro das consultas e resultados brutos"],
+    ["qualidade-validacao", "7. Observações qualitativas e qualidade dos dados"],
+    ["leitura-validacao", "8. Conferência inicial dos indicadores"],
+    ["treino-validacao", "9. Exercício didático - interpretar um teste"],
+    ["revisao-validacao", "10. Situação do produto e próximo passo"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -235,4 +247,7 @@
   configurarCheckpoint('conferir-produto','feedback-produto','checkpoint-produto','b',
     'Correto. Os testes verificam funções; a hipótese exige a avaliação metodológica prevista e condições comparáveis.',
     'Reveja: uma função que funciona não comprova melhoria do atendimento; registre limites e execute a avaliação planejada.');
+  configurarCheckpoint('conferir-validacao','feedback-validacao','checkpoint-validacao','b',
+    'Correto. O critério exige manter ou melhorar os acertos e reduzir fontes; registre ambos os indicadores.',
+    'Reveja: menos fontes não compensam a queda de acertos. Preserve erros e registre os limites.');
 })();

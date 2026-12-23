@@ -3357,5 +3357,37 @@
       ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20testar%20e%20validar%20o%20produto"
     ]
+  },
+  "pages/tcc/16-testes-validacao.html": {
+    "conteudo_id": "tcc-16",
+    "titulo": "TCC — Etapa 16: Testes e validação do produto",
+    "versao_conteudo": 1,
+    "localizacao_atual": "pages/tcc/16-testes-validacao.html",
+    "ancoras": [
+      "validacao-conceito",
+      ":~:text=Teste%20t%C3%A9cnico%3A%20funciona%3F",
+      ":~:text=Valida%C3%A7%C3%A3o%3A%20atende%20%C3%A0%20necessidade%3F",
+      "validacao-foco",
+      ":~:text=Conecta%20%E2%80%94%20o%20que%20est%C3%A1%20pronto%20para%20testar%3F",
+      "validacao-plano",
+      ":~:text=Conecta%20%E2%80%94%20roteiro%20t%C3%A9cnico",
+      "validacao-execucao",
+      ":~:text=Conecta%20%E2%80%94%20resultado%20t%C3%A9cnico%20executado",
+      "validacao-ajustes",
+      "validacao-metodo",
+      ":~:text=Conecta%20%E2%80%94%20compara%C3%A7%C3%A3o%20para%20H1",
+      "validacao-dados",
+      ":~:text=Conecta%20%E2%80%94%20quatro%20pares%20de%20consultas%20inventadas%20para%20treino",
+      "validacao-qualidade",
+      "validacao-leitura",
+      ":~:text=Conecta%20%E2%80%94%20c%C3%A1lculo%20no%20cen%C3%A1rio%20simulado",
+      "validacao-pratica",
+      ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20registre%20os%20testes%20e%20a%20avalia%C3%A7%C3%A3o",
+      ":~:text=Checkpoint%20%E2%80%94%20Menos%20fontes%2C%20mais%20erros%3F",
+      "entrega-documento",
+      ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
+      ":~:text=Pr%C3%B3xima%20necessidade%3A%20interpretar%20e%20discutir%20resultados"
+    ]
   }
 }

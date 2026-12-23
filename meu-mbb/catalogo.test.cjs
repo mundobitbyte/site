@@ -175,8 +175,8 @@ test('TCC possui unidade pesquisável, visita e identidade estável sem alterar 
   assert.equal(core.progresso(catalogo, {}).total, 12);
 });
 
-test('Etapas 1 a 15 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
-  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12','tcc-13','tcc-14','tcc-15']) {
+test('Etapas 1 a 16 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
+  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12','tcc-13','tcc-14','tcc-15','tcc-16']) {
     const unidade = catalogo.unidades.find(item => item.conteudo_id === id);
     assert.ok(unidade);
     assert.ok(core.pesquisar(catalogo, 'TCC').some(item => item.conteudo_id === id));
@@ -192,11 +192,11 @@ test('Etapas 1 a 15 oferecem entregável em PDF e exemplo, com identidade e ânc
 });
 
 
-test('Revisão circular do TCC: quinze autoavaliações e retornos com âncoras válidas', () => {
+test('Revisão circular do TCC: dezesseis autoavaliações e retornos com âncoras válidas', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const dir = path.join(__dirname,'..','pages','tcc');
-  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12|13|14|15)-.*\.html$/.test(n))) {
+  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12|13|14|15|16)-.*\.html$/.test(n))) {
     const html=fs.readFileSync(path.join(dir,file),'utf8');
     const section=html.split('id="autoavaliacao"')[1].split('<div class="card next-card">')[0];
     assert.equal((section.match(/name="revisao"/g)||[]).length,3,file);
@@ -217,7 +217,7 @@ test('TCC Etapa 7: hipótese e objetivos encadeados; identidade e termos pesquis
   const indice = fs.readFileSync(path.join(dir,'index.html'),'utf8');
   assert.match(anterior,/href="07-construindo-hipoteses.html">Avançar/);
   assert.match(indice,/class="stage-card" href="07-construindo-hipoteses.html"/);
-  assert.match(indice,/class="tcc-roadmap" start="16"><li>Testes e validação/);
+  assert.match(indice,/class="tcc-roadmap" start="17"><li>Resultados e discussão/);
   assert.match(html,/Próxima necessidade: definir objetivos/);
   assert.ok(core.pesquisar(catalogo, 'hipóteses').some(item=>item.conteudo_id==='tcc-07'));
   assert.equal((html.match(/<textarea /g)||[]).length,8);
@@ -362,4 +362,31 @@ test('TCC Etapa 15: desenvolvimento versionado, evidências técnicas e limites'
   assert.match(evidence,/Ran 7 tests/);
   assert.match(evidence,/OK/);
   for(const termo of ['desenvolvimento do produto','persistência','versionamento']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-15'),termo);
+});
+
+test('TCC Etapa 16: roteiro técnico, comparação simulada e continuidade', () => {
+  const dir=path.join(__dirname,'..','pages','tcc');
+  const html=fs.readFileSync(path.join(dir,'16-testes-validacao.html'),'utf8');
+  const anterior=fs.readFileSync(path.join(dir,'15-desenvolvimento-produto.html'),'utf8');
+  const indice=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+  assert.match(anterior,/href="16-testes-validacao.html">Avançar/);
+  assert.match(indice,/class="stage-card" href="16-testes-validacao.html"/);
+  assert.equal((html.match(/<textarea /g)||[]).length,10);
+  assert.match(html,/SIMULAÇÃO DIDÁTICA/);
+  assert.match(html,/T07 permanece bloqueado/);
+  assert.match(html,/2\+2\+1\+2 = 7/);
+  assert.match(html,/1\+1\+1\+1 = 4/);
+  const base=path.join(dir,'../../assets/tcc/exemplos/conecta-etapa-16');
+  const report=fs.readFileSync(path.join(base,'REGISTRO-TESTES.txt'),'utf8');
+  assert.match(report,/6 casos passaram; 1 bloqueado/);
+  const rows=fs.readFileSync(path.join(base,'comparacao-simulada.csv'),'utf8').trim().split('\n').slice(1).map(s=>s.split(';'));
+  assert.equal(rows.length,8);
+  for(const [cond,fontes] of [['A1',7],['B',4]]) {
+    const data=rows.filter(r=>r[2]===cond);
+    assert.equal(data.length,4);
+    assert.equal(data.reduce((sum,r)=>sum+Number(r[6]),0),3);
+    assert.equal(data.reduce((sum,r)=>sum+Number(r[7]),0),fontes);
+    assert.ok(data.every(r=>Number(r[6])===Number(r[4]===r[5])));
+  }
+  for(const termo of ['testes e validação','dados brutos','teste de regressão']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-16'),termo);
 });
