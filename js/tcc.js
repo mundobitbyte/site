@@ -116,6 +116,17 @@
     ["treino-planejamento", "9. Exercício didático - cronograma e Canvas"],
     ["revisao-planejamento", "10. Acompanhamento e próximos passos"]
   ]);
+  configurarRegistro('caderno-teoria','teoria-status',12,'Fundamentação teórica (rascunho para revisão)',[
+    ["foco-teoria", "1. Tema, pergunta e assuntos do texto"],
+    ["livro-teoria", "2. Fonte bibliográfica - conceito"],
+    ["artigo-teoria", "3. Fonte científica - pesquisa"],
+    ["documento-teoria", "4. Fonte técnica ou documental - aplicação"],
+    ["conceitos-teoria", "5. Definições técnicas e relação com o projeto"],
+    ["treino-teoria", "6. Exercício didático - citação e aplicação"],
+    ["texto-teoria", "7. Texto preliminar de fundamentação teórica"],
+    ["referencias-teoria", "8. Referências provisórias das fontes"],
+    ["revisao-teoria", "9. Conferência e próximos passos"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -176,4 +187,7 @@
   configurarCheckpoint('conferir-planejamento','feedback-planejamento','checkpoint-planejamento','b',
     'Correto. Confirme a autorização e ajuste o plano para ter margem, preservando as atividades essenciais.',
     'Reveja: não execute uma tarefa sem autorização nem elimine testes e documentação para caber no prazo. Ajuste o plano.');
+  configurarCheckpoint('conferir-teoria','feedback-teoria','checkpoint-teoria','b',
+    'Correto. A fonte dá base à explicação e pode orientar o projeto; ainda é preciso investigar e testar.',
+    'Reveja: cite a origem e explique com suas palavras. Um artigo de outro contexto não comprova os resultados do seu produto.');
 })();
