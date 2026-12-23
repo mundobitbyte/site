@@ -175,8 +175,8 @@ test('TCC possui unidade pesquisável, visita e identidade estável sem alterar 
   assert.equal(core.progresso(catalogo, {}).total, 12);
 });
 
-test('Etapas 1 a 12 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
-  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12']) {
+test('Etapas 1 a 13 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
+  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12','tcc-13']) {
     const unidade = catalogo.unidades.find(item => item.conteudo_id === id);
     assert.ok(unidade);
     assert.ok(core.pesquisar(catalogo, 'TCC').some(item => item.conteudo_id === id));
@@ -192,11 +192,11 @@ test('Etapas 1 a 12 oferecem entregável em PDF e exemplo, com identidade e ânc
 });
 
 
-test('Revisão circular do TCC: doze autoavaliações e retornos com âncoras válidas', () => {
+test('Revisão circular do TCC: treze autoavaliações e retornos com âncoras válidas', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const dir = path.join(__dirname,'..','pages','tcc');
-  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12)-.*\.html$/.test(n))) {
+  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12|13)-.*\.html$/.test(n))) {
     const html=fs.readFileSync(path.join(dir,file),'utf8');
     const section=html.split('id="autoavaliacao"')[1].split('<div class="card next-card">')[0];
     assert.equal((section.match(/name="revisao"/g)||[]).length,3,file);
@@ -217,7 +217,7 @@ test('TCC Etapa 7: hipótese e objetivos encadeados; identidade e termos pesquis
   const indice = fs.readFileSync(path.join(dir,'index.html'),'utf8');
   assert.match(anterior,/href="07-construindo-hipoteses.html">Avançar/);
   assert.match(indice,/class="stage-card" href="07-construindo-hipoteses.html"/);
-  assert.match(indice,/class="tcc-roadmap" start="13"><li>Metodologia/);
+  assert.match(indice,/class="tcc-roadmap" start="14"><li>Planejamento da solução/);
   assert.match(html,/Próxima necessidade: definir objetivos/);
   assert.ok(core.pesquisar(catalogo, 'hipóteses').some(item=>item.conteudo_id==='tcc-07'));
   assert.equal((html.match(/<textarea /g)||[]).length,8);
@@ -309,4 +309,21 @@ test('TCC Etapa 12: fundamentos, fontes, escrita, citações e referências enca
   assert.match(html,/periodicos.ufmg.br\/index.php\/pci\/article\/download\/23013\/18596/);
   assert.match(html,/Os resultados da pesquisa desses autores pertencem ao contexto que investigaram, não à Conecta/);
   assert.match(html,/modelo ABNT definitivo será definido pelo professor/);
+});
+
+test('TCC Etapa 13: procedimentos, fluxograma, hipótese e avaliação encadeados', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = path.join(__dirname,'..','pages','tcc');
+  const html = fs.readFileSync(path.join(dir,'13-metodologia.html'),'utf8');
+  const anterior = fs.readFileSync(path.join(dir,'12-fundamentacao-teorica.html'),'utf8');
+  const indice = fs.readFileSync(path.join(dir,'index.html'),'utf8');
+  assert.match(anterior,/href="13-metodologia.html">Avançar/);
+  assert.match(indice,/class="stage-card" href="13-metodologia.html"/);
+  assert.equal((html.match(/<textarea /g)||[]).length,10);
+  assert.match(html,/acertos iguais ou maiores e menos fontes/);
+  assert.match(html,/incluindo os erros/);
+  assert.match(html,/flowchart-panel-v3/);
+  assert.equal(fs.readFileSync(path.join(dir,'../../assets/img/tcc/etapa-13-fluxograma.png')).subarray(1,4).toString(),'PNG');
+  for (const termo of ['metodologia','fluxograma','codificação']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-13'),termo);
 });

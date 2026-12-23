@@ -127,6 +127,18 @@
     ["referencias-teoria", "8. Referências provisórias das fontes"],
     ["revisao-teoria", "9. Conferência e próximos passos"]
   ]);
+  configurarRegistro('caderno-metodo','metodo-status',13,'Metodologia (rascunho para revisão)',[
+    ["foco-metodo", "1. Pergunta, objetivo e hipóteses"],
+    ["tipo-metodo", "2. Tipo de pesquisa e fontes"],
+    ["coleta-metodo", "3. Coleta - seleção, instrumento e autorização"],
+    ["dados-metodo", "4. Organização e análise dos dados"],
+    ["produto-metodo", "5. Procedimentos para desenvolver o produto"],
+    ["avaliacao-metodo", "6. Plano de avaliação e critérios"],
+    ["fluxo-metodo", "7. Fluxograma do processo"],
+    ["treino-metodo", "8. Exercício didático - avaliação"],
+    ["texto-metodo", "9. Texto preliminar da metodologia"],
+    ["revisao-metodo", "10. Conferência e pendências"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -190,4 +202,7 @@
   configurarCheckpoint('conferir-teoria','feedback-teoria','checkpoint-teoria','b',
     'Correto. A fonte dá base à explicação e pode orientar o projeto; ainda é preciso investigar e testar.',
     'Reveja: cite a origem e explique com suas palavras. Um artigo de outro contexto não comprova os resultados do seu produto.');
+  configurarCheckpoint('conferir-metodo','feedback-metodo','checkpoint-metodo','b',
+    'Correto. Menos fontes não basta se houver mais erros. Registre os resultados e os limites.',
+    'Reveja: não altere os dados nem use apenas o indicador favorável. Compare os acertos e as fontes consultadas nas mesmas condições.');
 })();

@@ -3271,5 +3271,32 @@
       ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20definir%20a%20metodologia"
     ]
+  },
+  "pages/tcc/13-metodologia.html": {
+    "conteudo_id": "tcc-13",
+    "titulo": "TCC — Etapa 13: Metodologia e fluxograma",
+    "versao_conteudo": 1,
+    "localizacao_atual": "pages/tcc/13-metodologia.html",
+    "ancoras": [
+      "metodo-conceito",
+      "metodo-foco",
+      "metodo-tipos",
+      "metodo-coleta",
+      ":~:text=Conecta%20%E2%80%94%20plano%20explorat%C3%B3rio",
+      "metodo-dados",
+      "metodo-produto",
+      "metodo-avaliacao",
+      ":~:text=Conecta%20%E2%80%94%20compara%C3%A7%C3%A3o%20prevista%20para%20H1",
+      "metodo-fluxograma",
+      "metodo-pratica",
+      "metodo-escrita",
+      ":~:text=Conecta%20%E2%80%94%20exemplo%20de%20texto%20preliminar",
+      ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20organize%20seus%20procedimentos",
+      ":~:text=Checkpoint%20%E2%80%94%20Uma%20compara%C3%A7%C3%A3o%20justa",
+      "entrega-documento",
+      ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
+      ":~:text=Pr%C3%B3xima%20necessidade%3A%20planejar%20a%20solu%C3%A7%C3%A3o"
+    ]
   }
 }
