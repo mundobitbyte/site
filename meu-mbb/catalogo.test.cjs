@@ -455,9 +455,28 @@ test('TCC integral: engrenagem, passagem de semestre e rastreabilidade', () => {
   assert.match(read('17'),/situação dos cinco objetivos específicos/);
   assert.match(read('18'),/item 6 do Registro 17/);
   assert.match(read('19'),/P \(pesquisa\)/);
-  for(const n of ['07','11','14','17','19']) {
+  for(const n of ['07','11','14','17','18','19']) {
     for(const kind of ['modelo','exemplo-preenchido']) {
-      assert.ok(read(n).includes('etapa-'+n+'-'+kind+'.pdf?v=2'), n+' '+kind);
+      assert.ok(read(n).includes('etapa-'+n+'-'+kind+'.pdf?v='+(n==='19'?3:2)), n+' '+kind);
     }
   }
+});
+
+
+test('TCC: 19 registros alimentam a monografia e entrega atualizada do RIC', () => {
+  const dir=path.join(__dirname,'..','pages','tcc');
+  const index=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+  assert.match(index,/id="modelo-monografia"/);
+  assert.ok(fs.existsSync(path.join(dir,'../../assets/tcc/modelos/Modelo_Monografia_MTec_DS.docx')));
+  const etapas=fs.readdirSync(dir).filter(n=>/^\d{2}-.*\.html$/.test(n));
+  assert.equal(etapas.length,19);
+  for(const f of etapas) {
+    const pagina=fs.readFileSync(path.join(dir,f),'utf8');
+    assert.match(pagina,/No texto final/);
+    assert.match(pagina,/index.html#modelo-monografia/);
+  }
+  const final=fs.readFileSync(path.join(dir,'18-documentacao-final.html'),'utf8');
+  assert.match(final,/4\.069\/2024/);
+  assert.match(final,/PDF\/A/);
+  assert.match(final,/abstract e keywords/);
 });

@@ -329,7 +329,7 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
              'Registros 1–3, 5–10. Fundamentação: 4 e 12. Metodologia: 5, 7, 8 e 13. Desenvolvimento: 10, 11, 14 e 15. '
              'Resultados e discussão: 16 e 17. Conclusão: 6–8, 16–17. Resumo ao final da escrita; referências, '
              'figuras, instrumentos e evidências. Manual e especificações acompanham o texto. Lacunas: coleta empírica '
-             'real, RNF02, avaliação de H1/H2 e modelo definitivo da escola.'),
+             'real, RNF02, avaliação de H1/H2 e validação da formatação pela escola.'),
             ('introducao-documentacao',
              '2. Introdução: contexto, problema e objetivos',
              'Escreva o texto de abertura: contexto, pergunta, objetivo, importância, hipóteses e recorte.',
@@ -375,16 +375,17 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
              'inconclusiva; H2 não foi avaliada. Falta implementar e testar acesso, confirmar condições e realizar '
              'pesquisa empírica autorizada conforme a metodologia.'),
             ('resumo-documentacao',
-             '5. Resumo e palavras-chave',
-             'Escreva um único parágrafo com tema, objetivo, método, resultados, conclusão e palavras-chave, conforme '
-             'a escola.',
+             '5. Resumo, palavras-chave, abstract e keywords',
+             'Escreva o resumo, as palavras-chave, a versão em inglês (abstract) e as keywords.',
              'Este exemplo didático aborda a consulta ao andamento de consertos em uma assistência técnica fictícia. '
              'Objetiva desenvolver e avaliar uma solução tecnológica. Foram estudadas fontes, definidos requisitos e '
              'implementado um protótipo de terminal em Python e SQLite, com testes de laboratório. Seis casos '
              'integrados passaram e a verificação de acesso ficou bloqueada. Uma comparação fictícia de quatro pares '
              'apresentou 75% de acertos em ambas as condições e 7 contra 4 fontes. A ausência de coleta real impede '
              'avaliar a eficácia; são necessárias condições de segurança e pesquisa autorizada.\n'
-             'Palavras-chave: ordem de serviço; banco de dados; protótipo; qualidade da informação.'),
+             'Palavras-chave: ordem de serviço; banco de dados; protótipo; qualidade da informação.\n'
+             'Abstract: This teaching example concerns repair status queries in a fictional repair shop. It aims to develop and assess a technological solution through source research, requirements, a Python/SQLite prototype and laboratory tests. Six integration tests passed; access verification was blocked. Four simulated pairs showed 75% correct answers in both conditions and 7 versus 4 sources. Without real data, effectiveness cannot be established; security and authorized research remain necessary.\n'
+             'Keywords: service order; database; prototype; information quality.'),
             ('tecnica-documentacao',
              '6. Documentação técnica e UML atualizada',
              'Identifique versão, arquivos, ambiente, requisitos, dados, mudanças e diagramas como construído. Anexe '
@@ -432,15 +433,12 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
              'conferir o status e registrar/retestar o erro. Não prometer desempenho ou ocultar limitações.'),
             ('revisao-documentacao',
              '10. Revisão, formatação e versão para entrega',
-             'Registre a conferência do texto, versão, referências, diagramas, manual, arquivos e o que falta antes da '
-             'entrega.',
+             'Confira texto, referências, manual, versão, PDF/A, ZIP e termo conforme a escola; registre pendências.',
              'Rascunho didático v1: estrutura, parágrafos e referências dos itens 1–8 reunidos. As figuras e tabelas '
              'devem ser numeradas e citadas conforme modelo escolar; referências conferidas com Reg. 12; manual '
              'executável com códigos fictícios. Usar estilos de títulos, sumário automático e revisão de paginação no '
-             'editor. Modelo oficial da escola ainda não recebido; não declarar trabalho formatado/aprovado. '
-             'Pendências: pesquisa empírica, RNF02, H1/H2 e conferência docente. Arquivos: texto editável + PDF, '
-             'manual/documentação, código e evidências separadas, sem banco real. A próxima etapa prepara a exposição '
-             'oral e demonstração de laboratório.')]},
+             'editor, usando o modelo adaptado de monografia. Não declarar aprovação. Pendências: pesquisa empírica, RNF02, H1/H2 e revisão docente. '
+             'Antes da entrega final ao RIC: texto PDF/A, ZIP do produto com manual, código e evidências sem dados reais; termo Anexo A em PDF/A e assinaturas conforme escola. Professor encaminha à biblioteca. A próxima etapa prepara a apresentação.')]},
   19: {'title': 'Roteiro de slides, demonstração, ensaio e resposta à banca',
  'deliverable': 'Registro de preparação da apresentação e defesa',
  'team': 'Equipe exemplo - 3º DS (simulação)',
@@ -528,13 +526,12 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
              'autorizado) e registrar para correção; não fingir que foi ao vivo.'),
             ('revisao-defesa',
              '10. Conferência de entrega e próximos passos',
-             'Registre arquivos, responsáveis, pendências, revisão após banca e condição de encerramento.',
+             'Registre PDF/A, ZIP, termo, responsáveis, pendências, revisão após apresentação e condição de encerramento.',
              'Roteiro v1: oito slides planejados, fala P/T/C, tempo de treino, fontes, demonstração verificada, plano '
              'alternativo e perguntas. Preparar slides editáveis e PDF com os visuais dos Registros 17–18; testar os '
              'arquivos antes da apresentação. Manter texto preliminar do Registro 18, manual, código e evidências '
-             'separados. Pendências reais do exemplo: ABNT/modelo institucional, coleta empírica, RNF02, H1/H2. '
-             'Apresentação não equivale a aprovação. Após a banca, anotar sugestões, revisar com orientador e arquivar '
-             'versão final conforme a escola.')]},
+             'separados. Pendências: revisão da formatação, coleta empírica, RNF02, H1/H2. Para entrega ao RIC, preparar PDF/A do texto, ZIP do produto e termo Anexo A em PDF/A conforme escola. '
+             'Apresentação não equivale a aprovação. Após a apresentação/banca, registrar sugestões e revisar com orientador; professor encaminha à biblioteca conforme calendário.')]},
 }
 W,H=A4
 M=43
@@ -730,7 +727,7 @@ def create(n,stage,filled):
     elif n == 19:
         groups = [stage["fields"][:2],stage["fields"][2:4],stage["fields"][4:6],stage["fields"][6:8],stage["fields"][8:]]
     elif n == 18:
-        groups = [stage["fields"][:2],stage["fields"][2:3],stage["fields"][3:5],stage["fields"][5:6],stage["fields"][6:7],stage["fields"][7:8],stage["fields"][8:]]
+        groups = [stage["fields"][:2],stage["fields"][2:3],stage["fields"][3:4],stage["fields"][4:5],stage["fields"][5:6],stage["fields"][6:7],stage["fields"][7:8],stage["fields"][8:]]
     elif n == 17:
         groups = [stage["fields"][:3],stage["fields"][3:4],stage["fields"][4:6],stage["fields"][6:8],stage["fields"][8:]]
     elif n == 16:
@@ -867,7 +864,7 @@ def create(n,stage,filled):
             if n==17:
                 height={"foco-resultados":130,"dados-resultados":136,"numeros-resultados":140,"graficos-resultados":135}.get(key,238)
             if n==18:
-                height={"foco-documentacao":200,"introducao-documentacao":226,"corpo-documentacao":540,"tecnica-documentacao":148,"manual-documentacao":500,"referencias-documentacao":500}.get(key,238)
+                height={"foco-documentacao":200,"introducao-documentacao":226,"corpo-documentacao":540,"resumo-documentacao":455,"tecnica-documentacao":148,"manual-documentacao":500,"referencias-documentacao":500}.get(key,238)
             if n==19:
                 height={"foco-defesa":125,"slides-defesa":315}.get(key,238)
             box_y=y-height
