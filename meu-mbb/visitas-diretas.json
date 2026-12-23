@@ -3327,5 +3327,35 @@
       ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20desenvolver%20o%20produto"
     ]
+  },
+  "pages/tcc/15-desenvolvimento-produto.html": {
+    "conteudo_id": "tcc-15",
+    "titulo": "TCC — Etapa 15: Desenvolvimento do produto",
+    "versao_conteudo": 1,
+    "localizacao_atual": "pages/tcc/15-desenvolvimento-produto.html",
+    "ancoras": [
+      "produto-conceito",
+      "produto-foco",
+      ":~:text=Conecta%20%E2%80%94%20primeira%20vers%C3%A3o",
+      "produto-entregas",
+      ":~:text=Conecta%20%E2%80%94%20sequ%C3%AAncia%20do%20Registro%2014",
+      "produto-ambiente",
+      ":~:text=Conecta%20%E2%80%94%20demonstra%C3%A7%C3%A3o%20execut%C3%A1vel",
+      "produto-execucao",
+      ":~:text=Conecta%20%E2%80%94%20parte%20da%20implementa%C3%A7%C3%A3o",
+      "produto-testes",
+      ":~:text=Conecta%20%E2%80%94%20verifica%C3%A7%C3%A3o%20t%C3%A9cnica%20realmente%20executada",
+      "produto-versoes",
+      "produto-acompanhamento",
+      ":~:text=Conecta%20%E2%80%94%20exemplo%20de%20controle%20semanal%20(simula%C3%A7%C3%A3o)",
+      "produto-ajustes",
+      "produto-pratica",
+      ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20registre%20seu%20desenvolvimento",
+      ":~:text=Checkpoint%20%E2%80%94%20Funcionar%20%C3%A9%20diferente%20de%20comprovar",
+      "entrega-documento",
+      ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
+      ":~:text=Pr%C3%B3xima%20necessidade%3A%20testar%20e%20validar%20o%20produto"
+    ]
   }
 }

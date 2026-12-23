@@ -151,6 +151,18 @@
     ["treino-solucao", "9. Exercício didático - UML e acompanhamento"],
     ["revisao-solucao", "10. Conferência, pendências e autorização"]
   ]);
+  configurarRegistro('caderno-produto','produto-status',15,'Registro de desenvolvimento do produto (rascunho para revisão)',[
+    ["foco-produto", "1. Produto, requisitos e condições de execução"],
+    ["entregas-produto", "2. Desenvolvimento por entregas"],
+    ["ambiente-produto", "3. Tecnologia, dados e organização do produto"],
+    ["execucao-produto", "4. Registro de implementação e evidências"],
+    ["teste-produto", "5. Verificações técnicas de desenvolvimento"],
+    ["versoes-produto", "6. Controle de versões e guarda de evidências"],
+    ["acompanhamento-produto", "7. Acompanhamento físico-financeiro"],
+    ["ajustes-produto", "8. Dificuldades, mudanças e proposta de melhoria"],
+    ["treino-produto", "9. Exercício didático - falha, versão e acompanhamento"],
+    ["revisao-produto", "10. Situação da versão e próximos passos"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -220,4 +232,7 @@
   configurarCheckpoint('conferir-solucao','feedback-solucao','checkpoint-solucao','b',
     'Correto. Compare entrega e evidência, horas e custos; registre o desvio e revise o plano com justificativa.',
     'Reveja: horas usadas não garantem entrega concluída; registre a falha e ajuste o plano, sem apagar evidências.');
+  configurarCheckpoint('conferir-produto','feedback-produto','checkpoint-produto','b',
+    'Correto. Os testes verificam funções; a hipótese exige a avaliação metodológica prevista e condições comparáveis.',
+    'Reveja: uma função que funciona não comprova melhoria do atendimento; registre limites e execute a avaliação planejada.');
 })();

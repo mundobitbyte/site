@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11','12','13','14']) {
+    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -375,6 +375,33 @@ try {
           for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-solucao','#solucao-status',[/REGISTRO 14/,/RF01 registrar empréstimo/,/Leitor e Emprestimo/,/Seis horas-pessoa/,/Confirmar acesso/]);
+      } else if(stage==='14'){
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-15');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 15: '+width);
+        assert.equal(await page.$eval('#produto-pratica ~ .tcc-example',n=>n.open),false);
+        await clicar('#produto-pratica ~ .tcc-example summary');
+        assert.equal(await page.$eval('#produto-pratica ~ .tcc-example',n=>n.open),true);
+        const pkg=await fetch(base+'/assets/tcc/exemplos/conecta-etapa-15-v0.1.0.zip');
+        assert.ok(pkg.ok);
+        assert.equal(Buffer.from(await pkg.arrayBuffer()).subarray(0,2).toString(),'PK');
+        const ev=await fetch(base+'/assets/tcc/exemplos/conecta-etapa-15/EVIDENCIA-TESTES.txt');
+        assert.ok(ev.ok); assert.match(await ev.text(),/Ran 7 tests/);
+        await clicar('#conferir-produto');
+        assert.match(await page.$eval('#feedback-produto',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-produto"][value="a"]');
+        await clicar('#conferir-produto');
+        assert.equal(await page.$eval('#feedback-produto',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-produto"][value="b"]');
+        await clicar('#conferir-produto');
+        assert.equal(await page.$eval('#feedback-produto',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'foco-produto':'Consulta de empréstimos','entregas-produto':'RF01 registrar empréstimo','ambiente-produto':'SQLite local','execucao-produto':'Código e evidências','teste-produto':'Duplicado recusado','versoes-produto':'v0.1.0','acompanhamento-produto':'Quatro horas-pessoa','ajustes-produto':'Corrigir duplicidade','treino-produto':'Entrega incompleta','revisao-produto':'Avaliar hipóteses depois'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-produto','#produto-status',[/REGISTRO 15/,/RF01 registrar empréstimo/,/Duplicado recusado/,/Quatro horas-pessoa/,/Avaliar hipóteses depois/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -396,6 +423,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/12-fundamentacao-teorica.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/13-metodologia.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/14-planejamento-solucao.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/15-desenvolvimento-produto.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }

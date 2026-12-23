@@ -1,0 +1,28 @@
+Conecta v0.1.0 | demonstração técnica reproduzível
+Nenhum dado real; banco temporário; RNF02 e H1/H2 não avaliados.
+Python 3.12.16
+SQLite 3.55.0
+test_rejeita_codigo_ou_status_invalidos (test_conecta.TesteConecta.test_rejeita_codigo_ou_status_invalidos) ... ok
+test_rf01_duplicado (test_conecta.TesteConecta.test_rf01_duplicado) ... ok
+test_rf01_registro_inicial (test_conecta.TesteConecta.test_rf01_registro_inicial) ... ok
+test_rf02_preserva_historico (test_conecta.TesteConecta.test_rf02_preserva_historico) ... ok
+test_rf03_codigo_inexistente (test_conecta.TesteConecta.test_rf03_codigo_inexistente) ... ok
+test_rf03_consulta_ultima (test_conecta.TesteConecta.test_rf03_consulta_ultima) ... ok
+test_rnf01_persistencia (test_conecta.TesteConecta.test_rnf01_persistencia) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.008s
+
+OK
+
+Execução adicional do menu em outro banco temporário (trechos da saída):
+Opção: Código fictício (ex.: TESTE-001): Ordem registrada com status Recebido.
+Novo status: Atualização registrada; histórico preservado.
+Opção: Código fictício (ex.: TESTE-001): Status atual: Em análise | Data/hora (UTC): 2026-12-23T02:50:50+00:00
+Opção: Código fictício (ex.: TESTE-001): 1 | Recebido | 2026-12-23T02:50:50+00:00
+2 | Em análise | 2026-12-23T02:50:50+00:00
+Opção: Código fictício (ex.: TESTE-001): Código duplicado ou registro inválido.
+Opção: Código fictício (ex.: TESTE-001): Ordem não encontrada.
+
+Após sair e reabrir o menu, no mesmo banco temporário:
+Opção: Código fictício (ex.: TESTE-001): Status atual: Em análise | Data/hora (UTC): 2026-12-23T02:50:50+00:00

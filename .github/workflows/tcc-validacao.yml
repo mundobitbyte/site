@@ -5,6 +5,8 @@ on:
     paths:
       - 'pages/tcc/**'
       - 'assets/pdf/tcc/**'
+      - 'assets/tcc/**'
+      - 'assets/img/tcc/**'
       - 'css/tcc.css'
       - 'css/analise-sistemas.css'
       - 'js/tcc.js'
@@ -27,6 +29,18 @@ jobs:
           node-version: '22'
       - name: Install browser validation tool
         run: npm install --no-save --no-package-lock puppeteer-core@24
+      - name: Validate Conecta demonstrative prototype
+        run: |
+          python3 -m unittest discover -s assets/tcc/exemplos/conecta-etapa-15 -p 'test_*.py' -v
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          from zipfile import ZipFile
+          root = Path('assets/tcc/exemplos/conecta-etapa-15')
+          with ZipFile(str(root)+'-v0.1.0.zip') as z:
+              names = {'conecta.py', 'test_conecta.py', 'LEIA-ME.txt', 'EVIDENCIA-TESTES.txt'}
+              assert set(z.namelist()) == names
+              assert all(z.read(n) == (root/n).read_bytes() for n in names)
+          PYCODE
       - name: Validate TCC in real Chromium
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/mbb-tcc-http.log 2>&1 &
