@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11']) {
+    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11','12']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -304,6 +304,28 @@ try {
           for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-planejamento','#planejamento-status',[/REGISTRO 11/,/48 horas-pessoa/,/Canvas/,/Revisar cronograma/]);
+      } else if (stage==='11') {
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-12');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 12: '+width);
+        assert.equal(await page.$eval('#teoria-pratica ~ .tcc-example',n=>n.open),false);
+        await clicar('#teoria-pratica ~ .tcc-example summary');
+        assert.equal(await page.$eval('#teoria-pratica ~ .tcc-example',n=>n.open),true);
+        await clicar('#conferir-teoria');
+        assert.match(await page.$eval('#feedback-teoria',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-teoria"][value="a"]');
+        await clicar('#conferir-teoria');
+        assert.equal(await page.$eval('#feedback-teoria',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-teoria"][value="b"]');
+        await clicar('#conferir-teoria');
+        assert.equal(await page.$eval('#feedback-teoria',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'foco-teoria':'Consulta de empréstimos e pergunta','livro-teoria':'Livro: registros e dados','artigo-teoria':'Artigo: atualidade da informação','documento-teoria':'Manual: procedimento de consulta','conceitos-teoria':'Registro, atualização e consulta','treino-teoria':'Paráfrase atribuída ao artigo','texto-teoria':'Texto fundamentado, com fonte e limites','referencias-teoria':'Referências conferidas e datas','revisao-teoria':'Levar os conceitos à metodologia'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-teoria','#teoria-status',[/REGISTRO 12/,/Paráfrase atribuída/,/Texto fundamentado/,/Referências conferidas/,/metodologia/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -322,6 +344,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/09-justificando-projeto.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/10-avaliando-viabilidade.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/11-organizando-trabalho.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/12-fundamentacao-teorica.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }

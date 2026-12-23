@@ -233,6 +233,22 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
       ("treino-planejamento", "9. Exercício didático - cronograma e Canvas", "Resolva o exercício separado da biblioteca. Registre as contas, a ordem e o valor oferecido.", "Capacidade: 2 pessoas x 3 h/semana x 2 semanas = 12 horas-pessoa. Semana 1: investigação 4 h e requisitos 2 h. Semana 2: protótipo 4 h, testes 2 h. Total 12 h, sem margem: planejar ajuste ou mais tempo autorizado antes de assumir o prazo. Proposta de valor: facilitar a consulta de empréstimos; usuários: responsáveis da biblioteca e estudantes beneficiados. Confirmar necessidade e autorizações; não é um produto ou negócio real."),
       ("revisao-planejamento", "10. Acompanhamento e próximos passos", "Como você saberá se o plano está em dia? O que fará se houver atraso ou nova informação?", "Ao fim de cada semana, C registra previsto, realizado, evidência, horas e gastos efetivos, pendências, responsável e novo prazo; P/T conferem as entregas. Se algo atrasar, usar margem quando possível ou reorganizar o recorte com o professor, preservando pesquisa, testes, segurança e escrita. Revisar Registros 6-10 se o estudo mudar. A versão é um plano fictício, não compromisso aprovado. Próxima etapa: ampliar fundamentação teórica e definições técnicas; depois detalhar metodologia e cronograma físico-financeiro."),
     ]
+  },
+  12: {
+    "title": "Fundamentação teórica e definições técnicas",
+    "deliverable": "Registro de fundamentação teórica",
+    "team": "Equipe exemplo - 3º DS (simulação)",
+    "fields": [
+      ('foco-teoria', '1. Tema, pergunta e assuntos do texto', 'Retome o Registro 6 e os objetivos. Liste os assuntos que precisa explicar e por quê.', 'Tema: organização e consulta das informações sobre o andamento de consertos no atendimento de uma assistência técnica de informática.\nPergunta: como facilitar a consulta a informações atualizadas sobre o andamento de consertos no atendimento da assistência técnica estudada?\nAssuntos: organização de registros; qualidade e atualização da informação; acompanhamento de reparos. Ajudam a entender o problema, os indicadores e as possibilidades de solução.'),
+      ('livro-teoria', '2. Fonte bibliográfica - conceito', 'Identifique livro/obra, autor, ano e páginas. Resuma a ideia e explique utilidade e limites.', 'Marins e Guarienti (2019), Introdução a Banco de Dados, Unidade 1, p. 9-11. Registros reúnem dados relacionados; estruturar esses dados pode facilitar a consulta. Ajuda a entender o que organizar no conserto; não comprova que um banco específico seja necessário. Fonte relida, com referência no item 8.'),
+      ('artigo-teoria', '3. Fonte científica - pesquisa', 'Identifique artigo, autoria, ano, seção ou página. Explique o que sustenta e o que não comprova.', 'De Sordi e Carandina (2015), artigo sobre comportamento e qualidade da informação, seção 2, p. 155-156. A qualidade inclui dimensões como atualização e disponibilidade. Ajuda a pensar em informação atual e acessível; o estudo investigou outro contexto e não testou a solução da Conecta. Referência no item 8.'),
+      ('documento-teoria', '4. Fonte técnica ou documental - aplicação', 'Identifique manual, glossário, catálogo ou documento técnico. Indique ideia, utilidade e limites.', 'Samsung (2026), Como usar Garantia e cuidados em seus dispositivos Samsung Galaxy, seção Acompanhar o status do reparo e histórico. Descreve a consulta do progresso do serviço pelo dispositivo; indica variações por região. É exemplo de procedimento de outro fabricante, não prova da rotina da Conecta. Referência no item 8.'),
+      ('conceitos-teoria', '5. Definições técnicas e relação com o projeto', 'Defina pelo menos três termos, com fonte e exemplo. Indique o que pode orientar a solução.', 'Registro: conjunto de dados referentes a algo (Marins; Guarienti, 2019, p. 9-10). Ex.: código do conserto e andamento.\nBanco de dados: coleção de dados relacionados a um contexto (Marins; Guarienti, 2019, p. 10-11). Ex.: reunir registros para consulta; tecnologia ainda a avaliar.\nAtualidade: adequação entre o momento de atualização e a necessidade de quem usa a informação (De Sordi; Carandina, 2015, p. 155). Ex.: verificar se o andamento corresponde à referência atualizada.\nAcompanhamento de reparo: consulta do progresso de um serviço (Samsung, 2026, seção Acompanhar o status do reparo). Ex.: localizar o status pelo código. Funções e permissões serão detalhadas depois; são possibilidades, não resultados.'),
+      ('treino-teoria', '6. Exercício didático - citação e aplicação', 'Faça uma paráfrase atribuída ao artigo e aplique a ideia à biblioteca fictícia, sem inventar resultados.', 'De Sordi e Carandina (2015, p. 155) associam a atualidade da informação à adequação do momento em que os dados são produzidos ou atualizados à necessidade do usuário. Na biblioteca fictícia, um sistema deveria permitir verificar se um empréstimo ainda está aberto, consultando a situação de referência. A ideia orienta um teste; não diz que a biblioteca já usa esse sistema ou que ele funciona.'),
+      ('texto-teoria', '7. Texto preliminar de fundamentação teórica', 'Escreva três ou mais parágrafos ligados: conceito, fonte, relação com o tema e limites. Use citações.', 'Organização de registros\nMarins e Guarienti (2019, p. 9-11) explicam a diferença entre dado, informação e registro. Um banco de dados reúne dados relacionados a determinado contexto, permitindo organizá-los para consulta. Para o caso fictício da Conecta, faz sentido estudar como reunir os dados de um conserto de forma que o atendente identifique o serviço correto. A organização de registros será considerada na comparação de alternativas, sem determinar antecipadamente o software.\n\nQualidade e atualização da informação\nOrganizar registros, porém, não basta se a informação estiver desatualizada. De Sordi e Carandina (2015, p. 155-156) relacionam a qualidade da informação ao momento de sua atualização e à possibilidade de acessá-la quando necessária. No projeto, a consulta será considerada correta quando o andamento encontrado corresponder à referência atualizada do conserto. Também será registrada a quantidade de fontes consultadas. Esses critérios serão usados para avaliar as hipóteses, e não representam resultados já obtidos.\n\nAcompanhamento de reparos\nEsses conceitos também ajudam a examinar procedimentos de atendimento. A Samsung (2026), em material de suporte, descreve o acompanhamento do andamento do reparo pelo dispositivo e a consulta do histórico, com restrições regionais. O documento serve como exemplo de comunicação do andamento de um serviço, mas não demonstra que esse procedimento é adequado a qualquer assistência técnica. A equipe investigará quais informações e permissões são necessárias no contexto estudado antes de detalhar o protótipo local.'),
+      ('referencias-teoria', '8. Referências provisórias das fontes', 'Registre autoria, título, publicação, ano, endereço/DOI e data de acesso. Confira cada citação.', 'DE SORDI, José Osvaldo; CARANDINA, Thiago. Comportamento informacional: proposição de artefato para reflexão de interdependências entre dimensões de qualidade da informação. Perspectivas em Ciência da Informação, v. 20, n. 3, p. 152-177, 2015. DOI: 10.1590/1981-5344/2389.\nhttps://periodicos.ufmg.br/index.php/pci/article/view/23013\nAcesso: 22/12/2026.\n\nMARINS, Joyce Aline de Oliveira; GUARIENTI, Gracyeli Santos Souza. Introdução a Banco de Dados. Universidade Federal de Mato Grosso, Secretaria de Tecnologia Educacional, 2019.\nhttps://educapes.capes.gov.br/bitstream/capes/564494/2/FASCICULO_Introducao_Banco_Dados_30_08.pdf\nAcesso: 22/12/2026.\n\nSAMSUNG. Como usar Garantia e cuidados em seus dispositivos Samsung Galaxy. Atualizado em 1 set. 2026.\nhttps://www.samsung.com/br/support/mobile-devices/use-warranty-and-care-on-samsung-galaxy-devices/\nAcesso: 22/12/2026.\nReferências preliminares; padrão definitivo conforme a escola.'),
+      ('revisao-teoria', '9. Conferência e próximos passos', 'Confira se as fontes sustentam o texto. O que ainda falta investigar? O que levar à metodologia?', 'As três fontes são reais; a Conecta e o cronograma anterior são fictícios. O texto diferencia conceitos/ideias de resultados da equipe. Não escolhe um banco de dados nem promete eficácia. Falta confirmar rotina, dados, acesso autorizado e requisitos do ambiente. Na metodologia, detalhar como coletar dados, comparar alternativas e avaliar acertos e fontes consultadas; revisar Registros 6-11 se as evidências exigirem.'),
+    ]
   }
 }
 W,H=A4
@@ -281,6 +297,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 12:
+        groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:7],stage["fields"][7:]]
     elif n == 11:
         groups = [stage["fields"][:3],stage["fields"][3:5],stage["fields"][5:8],stage["fields"][8:]]
     elif n == 10:
@@ -331,6 +349,9 @@ def create(n,stage,filled):
         if n==11:
             intro = ("CASO FICTÍCIO: plano, prazos, custos e hipóteses de negócio ilustrativos; não executados."
                      if filled else "Retome os Registros 8 e 10. Preencha por passos; se faltar espaço, acrescente páginas ou planilha e exporte em PDF.")
+        if n==12:
+            intro = ("FONTES REAIS; caso Conecta fictício. Texto preliminar, não resultado do produto."
+                     if filled else "Retome os registros 4, 6, 8 e 11. Use fontes reais. Se faltar espaço, acrescente páginas em editor de texto e salve em PDF.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -371,11 +392,13 @@ def create(n,stage,filled):
                         "cronograma-planejamento":317,"recursos-planejamento":165,
                         "publico-canvas":171,"operacao-canvas":130,"financas-canvas":167,
                         "treino-planejamento":185,"revisao-planejamento":230}[key]
+            if n==12:
+                height={"foco-teoria":155,"livro-teoria":130,"artigo-teoria":140,"documento-teoria":135,"conceitos-teoria":195,"treino-teoria":140,"texto-teoria":490,"referencias-teoria":360,"revisao-teoria":145}[key]
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
                 c.setFillColor(PALE); c.setStrokeColor(BORDER); c.roundRect(M,box_y,CW,height,6,fill=1,stroke=1)
-                end=answer_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20,paragraph_gap=8 if key=="texto-justificativa" else 0)
+                end=answer_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20,paragraph_gap=8 if key in ("texto-justificativa","texto-teoria","referencias-teoria") else 0)
                 if n==5 and key=="leitura-campo":
                     # Gráfico com escala comum de cinco consultas e valores exatos.
                     c.setFillColor(INK); c.setFont("Helvetica-Bold",10)
@@ -389,7 +412,7 @@ def create(n,stage,filled):
                     end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key=="cronograma-planejamento" else 2000 if n==11 else 1500))
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key=="cronograma-planejamento" else 4000 if key in ("texto-teoria","referencias-teoria") else 2000 if n in (11,12) else 1500))
             y=box_y-21
         c.setStrokeColor(BORDER); c.line(M,39,W-M,39)
         c.setFont('Helvetica',9); c.setFillColor(MUTED); c.drawString(M,24,"Caderno do TCC - Professor Ronaldo Lavestein | Mundo bit Byte")
