@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18']) {
+    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -479,6 +479,30 @@ try {
           document.querySelectorAll('#caderno-documentacao textarea').forEach((n,i)=>n.value=values[i]);
         });
         await conferirRegistro('#caderno-documentacao','#documentacao-status',[/REGISTRO 18/,/Diagramas atualizados/,/Manual de uso/,/Modelo escolar pendente/]);
+      } else if(stage==='18'){
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-19');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 19: '+width);
+        assert.equal(await page.$eval('#defesa-pratica ~ .tcc-example',n=>n.open),false);
+        await clicar('#defesa-pratica ~ .tcc-example summary');
+        assert.equal(await page.$eval('#defesa-pratica ~ .tcc-example',n=>n.open),true);
+        const file=await fetch(base+'/assets/tcc/exemplos/conecta-etapa-19/DEMONSTRACAO.txt');
+        assert.ok(file.ok);assert.match(await file.text(),/Status atual: Em análise/);
+        await clicar('#conferir-defesa');
+        assert.match(await page.$eval('#feedback-defesa',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-defesa"][value="a"]');
+        await clicar('#conferir-defesa');
+        assert.equal(await page.$eval('#feedback-defesa',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-defesa"][value="b"]');
+        await clicar('#conferir-defesa');
+        assert.equal(await page.$eval('#feedback-defesa',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values=['Condições','Slide de abertura','Evidência','Tempo e transição','Demonstração','Fala','Perguntas','Ensaio','Exercício','Revisar com orientador'];
+          document.querySelectorAll('#caderno-defesa textarea').forEach((n,i)=>n.value=values[i]);
+        });
+        await conferirRegistro('#caderno-defesa','#defesa-status',[/REGISTRO 19/,/Slide de abertura/,/Demonstração/,/Revisar com orientador/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -504,6 +528,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/16-testes-validacao.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/17-resultados-discussao.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/18-documentacao-final.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/19-apresentacao-defesa.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }

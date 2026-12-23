@@ -3459,5 +3459,38 @@
       ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20apresentar%20e%20defender%20o%20trabalho"
     ]
+  },
+  "pages/tcc/19-apresentacao-defesa.html": {
+    "conteudo_id": "tcc-19",
+    "titulo": "TCC — Etapa 19: Apresentação e defesa do TCC",
+    "versao_conteudo": 1,
+    "localizacao_atual": "pages/tcc/19-apresentacao-defesa.html",
+    "ancoras": [
+      ":~:text=Apresentar%20n%C3%A3o%20%C3%A9%20ler%20o%20TCC%20inteiro",
+      ":~:text=Apresenta%C3%A7%C3%A3o",
+      ":~:text=Defesa",
+      "defesa-foco",
+      "defesa-slides",
+      ":~:text=Conecta%20%E2%80%94%20roteiro%20de%20oito%20slides",
+      "defesa-visuais",
+      ":~:text=Exemplo%3A%20como%20comunicar%20o%20resultado%20sem%20enganar",
+      "defesa-tempo",
+      ":~:text=Conecta%20%E2%80%94%20exemplo%20de%20dez%20minutos",
+      "defesa-demo",
+      ":~:text=Conecta%20%E2%80%94%20demonstra%C3%A7%C3%A3o%20local%20(dois%20minutos%20previstos)",
+      "defesa-fala",
+      ":~:text=Conecta%20%E2%80%94%20exemplos%20de%20fala",
+      "defesa-perguntas",
+      ":~:text=Perguntas%20poss%C3%ADveis%20%E2%80%94%20Conecta",
+      "defesa-ensaio",
+      "defesa-pratica",
+      "defesa-revisao",
+      ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20prepare%20a%20defesa",
+      ":~:text=Checkpoint%20%E2%80%94%20O%20que%20afirmar%20para%20a%20banca%3F",
+      "entrega-documento",
+      ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20estou%20preparado%3F",
+      ":~:text=Concluindo%20a%20trilha%20do%20Caderno%20do%20TCC"
+    ]
   }
 }

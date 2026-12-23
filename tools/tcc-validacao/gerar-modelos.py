@@ -441,6 +441,100 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
              'Pendências: pesquisa empírica, RNF02, H1/H2 e conferência docente. Arquivos: texto editável + PDF, '
              'manual/documentação, código e evidências separadas, sem banco real. A próxima etapa prepara a exposição '
              'oral e demonstração de laboratório.')]},
+  19: {'title': 'Roteiro de slides, demonstração, ensaio e resposta à banca',
+ 'deliverable': 'Registro de preparação da apresentação e defesa',
+ 'team': 'Equipe exemplo - 3º DS (simulação)',
+ 'fields': [('foco-defesa',
+             '1. Condições da apresentação',
+             'Defina título, público, objetivo da fala, tempo, formato e regras a confirmar.',
+             'Conecta: protótipo para consulta ao andamento de consertos em assistência técnica fictícia. Público: '
+             'banca e turma. Objetivo: explicar investigação, versão e limites. Treino: 10 minutos de exposição, '
+             'perguntas à parte; duração e regras oficiais a confirmar. Apresentar somente laboratório com dados '
+             'fictícios; entregar texto conforme o modelo da escola, ainda pendente.'),
+            ('slides-defesa',
+             '2. Roteiro dos slides',
+             'Escreva título, conteúdo breve e visual ou evidência para cada slide. Adapte a quantidade ao tempo.',
+             '1. Conecta — título, equipe fictícia, 3º DS.\n'
+             '2. Problema e objetivo — fontes separadas; facilitar consulta correta do status; H1 manter acertos e '
+             'reduzir fontes; H2 rotina (investigação separada).\n'
+             '3. Método e fontes — registros e qualidade da informação (Marins e Guarienti, 2019; De Sordi e '
+             'Carandina, 2015); A1 x B, mesma rotina; H2 A0 x A1; sem coleta real.\n'
+             '4. Produto — v0.1.0 Python/SQLite, terminal; diagrama de classes atualizado; RNF02 pendente.\n'
+             '5. Demonstração — cadastrar TESTE-019, atualizar, consultar e mostrar histórico. Somente laboratório.\n'
+             '6. Resultados — T01–T06 passaram; T07 bloqueado. Simulação: 3/4 (75%) em A1 e B, 7 e 4 fontes. Dois '
+             'gráficos do Registro 17. Nenhuma eficácia real demonstrada.\n'
+             '7. Conclusão — versão demonstrável; H1 inconclusiva sem coleta, H2 não avaliada. Próximos passos: '
+             'segurança, autorizações e avaliação.\n'
+             '8. Fontes e perguntas — referências do Registro 12 e documentação técnica; agradecimento.'),
+            ('visuais-defesa',
+             '3. Evidências e legibilidade',
+             'Indique o que mostrar, de onde veio, como tornar legível e o formato de cópia de segurança.',
+             'Slide 4: diagrama da versão do Registro 18, com classe Repositorio, sem papéis implementados. Slide 6: '
+             'dois gráficos da Etapa 17, rotulados como simulação (4 pares); escalas 0–100% e soma de fontes; erros '
+             'incluídos. Usar títulos curtos, contraste escuro/claro e fonte suficiente para ler de longe. Citar fonte '
+             'perto do visual. Arquivo de apresentação editável e cópia PDF; abrir antes da banca, conferir gráficos, '
+             'acentos e fontes.'),
+            ('tempo-defesa',
+             '4. Tempo, divisão da fala e transições',
+             'Distribua slides, responsáveis, duração e reserva. Registre como passar a palavra.',
+             'Treino de 10 minutos (não regra da escola): A apresenta slides 1 (0:30), 2 (1:00), 3 (1:30) = 3:00. B '
+             'apresenta slides 4 (1:00) e 5 (2:00) = 3:00. C apresenta slides 6 (2:00), 7 (1:00) e 8 (0:30) = 3:30. '
+             'Total 9:30 + 0:30 de margem. A passa a B: “Com esses critérios, vamos mostrar o protótipo.” B passa a C: '
+             '“Agora, o que as verificações permitem dizer?” Perguntas conforme orientação.'),
+            ('demo-defesa',
+             '5. Demonstração e plano alternativo',
+             'Descreva versão, ambiente, entrada, ação, resultado conferido e alternativa se algo falhar.',
+             'v0.1.0, Python 3.10+ com sqlite3, pasta autorizada. Executar python conecta.py --banco demo19.db em '
+             'banco novo. 1: TESTE-019, Recebido; 2: mesmo código, status 2 (Em análise); 3: consulta Em análise; 4: '
+             'histórico com 2 entradas; 0: sair. Reabertura/consulta se houver tempo. Execução técnica em pasta '
+             'temporária confirmou os resultados (DEMONSTRACAO.txt). Se falhar, explicar o ocorrido; mostrar saída '
+             'registrada e diagrama, identificando evidência anterior. Não afirmar execução ao vivo nem usar dados '
+             'reais.'),
+            ('fala-defesa',
+             '6. Notas de fala e comunicação',
+             'Prepare frases de abertura, explicação de evidência, transição e fechamento.',
+             'Abertura: “Nosso caso fictício investiga como facilitar a consulta ao andamento de consertos. Antes de '
+             'propor o produto, estudamos a situação e as fontes.”\n'
+             'Evidência: “No laboratório, seis casos passaram e o acesso está pendente. Nas quatro consultas '
+             'simuladas, os acertos foram iguais; as fontes diminuíram. Não são resultados de campo.”\n'
+             'Fechamento: “A versão demonstra funções básicas, mas não comprova eficácia. Precisamos resolver o acesso '
+             'e realizar a avaliação autorizada.” Falar em ritmo claro, alternar olhar entre público e visual, '
+             'explicar siglas e não ler o documento inteiro.'),
+            ('perguntas-defesa',
+             '7. Perguntas da banca e respostas fundamentadas',
+             'Antecipe perguntas sobre problema, método, tecnologia, resultados e limites. Responda com evidência.',
+             'Por que Python/SQLite? Permitiu protótipo local com persistência; não é a única alternativa (14–15).\n'
+             'O sistema resolve a dificuldade? Só há evidência técnica; H1 real é inconclusiva.\n'
+             'Por que não houve pesquisa real? Caso didático fictício e condições de segurança/autorização pendentes; '
+             'não substitui a coleta exigida (13, 16–17).\n'
+             'Por que 75% nos dois? Três de quatro pares simulados em cada condição, erros mantidos; fontes 7 e 4.\n'
+             'O cliente pode usar agora? Não; RNF02 ainda não implementado, terminal local, dados sintéticos somente.\n'
+             'Se não souber: “Não verificamos esse ponto; precisamos investigá-lo pelo método previsto.”'),
+            ('ensaio-defesa',
+             '8. Ensaios e verificação técnica',
+             'Registre ensaios da equipe: tempo, dificuldade, correção e novo teste; confira os arquivos e o ambiente.',
+             'Exemplo de registro de ensaio oral SIMULADO (não realizado com alunos): 1º treino 10:40, excesso de '
+             'leitura na metodologia; cortar repetição e praticar as transições. 2º treino 9:25, reservar 35 s; '
+             'revisar explicação dos gráficos. Na prática, preencher com tempos medidos. Verificação técnica efetiva '
+             'separada: demonstração TESTE-019, cadastro, atualização, consulta, histórico e reabertura OK, log '
+             'anexado. Antes da banca: abrir apresentação/PDF, testar projetor, fonte, terminal, arquivo do banco '
+             'sintético e cópia de segurança; confirmar regras.'),
+            ('treino-defesa',
+             '9. Exercício didático — responder sem exagerar',
+             'Responda à pergunta da banca da biblioteca e descreva o que fazer se a demonstração falhar.',
+             'Biblioteca fictícia: fichas 3/3 acertos; sistema 2/3; fontes 6 e 3. Não afirmar que ficou mais rápido: '
+             'tempo não medido. Houve menos fontes, mas queda de acertos (100% a 66,7%); critério não atendido. Se a '
+             'demonstração falhar, informar a falha, usar uma evidência anterior identificada (registro ou vídeo '
+             'autorizado) e registrar para correção; não fingir que foi ao vivo.'),
+            ('revisao-defesa',
+             '10. Conferência de entrega e próximos passos',
+             'Registre arquivos, responsáveis, pendências, revisão após banca e condição de encerramento.',
+             'Roteiro v1: oito slides planejados, fala A/B/C, tempo de treino, fontes, demonstração verificada, plano '
+             'alternativo e perguntas. Preparar slides editáveis e PDF com os visuais dos Registros 17–18; testar os '
+             'arquivos antes da apresentação. Manter texto preliminar do Registro 18, manual, código e evidências '
+             'separados. Pendências reais do exemplo: ABNT/modelo institucional, coleta empírica, RNF02, H1/H2. '
+             'Apresentação não equivale a aprovação. Após a banca, anotar sugestões, revisar com orientador e arquivar '
+             'versão final conforme a escola.')]},
 }
 W,H=A4
 M=43
@@ -633,6 +727,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 19:
+        groups = [stage["fields"][:2],stage["fields"][2:4],stage["fields"][4:6],stage["fields"][6:8],stage["fields"][8:]]
     elif n == 18:
         groups = [stage["fields"][:2],stage["fields"][2:3],stage["fields"][3:5],stage["fields"][5:6],stage["fields"][6:7],stage["fields"][7:8],stage["fields"][8:]]
     elif n == 17:
@@ -716,6 +812,8 @@ def create(n,stage,filled):
             intro = ("CASO FICTÍCIO: seis testes técnicos executados; consultas simuladas, sem pesquisa real." if filled else "Retome os Registros 6 a 8, 12, 13 e 16. Anexe dados e gráficos; não invente resultados.")
         if n==18:
             intro = ("CASO FICTÍCIO: texto preliminar, testes de laboratório e simulações; não é TCC final em ABNT." if filled else "Retome os Registros 1 a 17. Anexe textos, diagramas e manual; siga o modelo escolar para o TCC final.")
+        if n==19:
+            intro = ("CASO FICTÍCIO: roteiro e ensaio oral simulados; execução técnica verificada." if filled else "Retome os Registros 1 a 18. Confirme regras da escola; ensaie, registre e revise.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -770,6 +868,8 @@ def create(n,stage,filled):
                 height={"foco-resultados":130,"dados-resultados":136,"numeros-resultados":140,"graficos-resultados":135}.get(key,238)
             if n==18:
                 height={"foco-documentacao":200,"introducao-documentacao":226,"corpo-documentacao":540,"tecnica-documentacao":148,"manual-documentacao":500,"referencias-documentacao":500}.get(key,238)
+            if n==19:
+                height={"foco-defesa":125,"slides-defesa":315}.get(key,238)
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
@@ -791,7 +891,7 @@ def create(n,stage,filled):
                     end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=4000 if n==18 else 3000 if n in (16,17) else 3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key in ("cronograma-planejamento","cronograma-solucao","execucao-produto","teste-produto","acompanhamento-produto") else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13,14,15) else 1500))
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=4000 if n in (18,19) else 3000 if n in (16,17) else 3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key in ("cronograma-planejamento","cronograma-solucao","execucao-produto","teste-produto","acompanhamento-produto") else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13,14,15) else 1500))
             if n==13 and key=="fluxo-metodo":
                 diagram_y=50; diagram_h=box_y-28-diagram_y
                 if diagram_h<440: raise RuntimeError("Espaço insuficiente para fluxograma")
