@@ -187,6 +187,18 @@
     ["treino-resultados", "9. Exercício didático"],
     ["texto-resultados", "10. Texto preliminar e próximos passos"]
   ]);
+  configurarRegistro('caderno-documentacao','documentacao-status',18,'Registro de preparação da documentação final (rascunho para revisão)',[
+    ["foco-documentacao", "1. Inventário e estrutura do trabalho"],
+    ["introducao-documentacao", "2. Introdução: contexto, problema e objetivos"],
+    ["corpo-documentacao", "3. Desenvolvimento: texto articulado"],
+    ["conclusao-documentacao", "4. Conclusão: resposta, alcance e limites"],
+    ["resumo-documentacao", "5. Resumo e palavras-chave"],
+    ["tecnica-documentacao", "6. Documentação técnica e UML atualizada"],
+    ["manual-documentacao", "7. Manual de uso: instalação, operação e limites"],
+    ["referencias-documentacao", "8. Referências, figuras e materiais complementares"],
+    ["treino-documentacao", "9. Exercício didático: corrigir uma conclusão"],
+    ["revisao-documentacao", "10. Revisão, formatação e versão para entrega"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -265,4 +277,7 @@
   configurarCheckpoint('conferir-resultados','feedback-resultados','checkpoint-resultados','b',
     'Correto. O cenário fictício atende ao critério, mas sem coleta real não há evidência de eficácia.',
     'Reveja: o dado simulado não é resultado de pesquisa real; não permite concluir sobre eficácia ou tempo.');
+  configurarCheckpoint('conferir-documentacao','feedback-documentacao','checkpoint-documentacao','b',
+    'Correto. Documente a implementação real, atualize os diagramas e explique as limitações.',
+    'Reveja: o manual não deve prometer funções inexistentes, nem substituir a documentação por apenas código.');
 })();

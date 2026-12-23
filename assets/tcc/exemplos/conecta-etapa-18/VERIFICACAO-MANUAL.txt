@@ -1,0 +1,23 @@
+CONECTA v0.1.0 | Registro 18 — conferência das instruções do manual
+Data: 23/12/2026. Execução de demonstração em pasta temporária nova.
+Não houve usuário real, empresa, dados reais ou validação de eficácia.
+
+Com o conecta.py original da Etapa 15, executou-se:
+python conecta.py --banco treino18.db
+
+Sequência de entradas e saídas observadas:
+1 / TESTE-018 -> Ordem registrada com status Recebido.
+2 / TESTE-018 / 2 -> Atualização registrada; histórico preservado.
+3 / TESTE-018 -> Status atual: Em análise.
+4 / TESTE-018 -> 1 | Recebido; 2 | Em análise (com data/hora UTC).
+0 -> encerramento.
+Nova execução com o mesmo banco, 3 / TESTE-018:
+Status atual: Em análise.
+Nova execução:
+1 / TESTE-018 -> Código duplicado ou registro inválido.
+3 / TESTE-999 -> Ordem não encontrada.
+0 -> encerramento.
+
+A pasta de treino foi descartada após a conferência. É uma verificação das
+instruções do manual da versão de laboratório, não novos dados da pesquisa.
+RNF02 segue pendente; sem autorização de uso real ou implantação.
