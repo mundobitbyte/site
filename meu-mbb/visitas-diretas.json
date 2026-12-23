@@ -3298,5 +3298,34 @@
       ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
       ":~:text=Pr%C3%B3xima%20necessidade%3A%20planejar%20a%20solu%C3%A7%C3%A3o"
     ]
+  },
+  "pages/tcc/14-planejamento-solucao.html": {
+    "conteudo_id": "tcc-14",
+    "titulo": "TCC — Etapa 14: Planejamento da solução e UML",
+    "versao_conteudo": 1,
+    "localizacao_atual": "pages/tcc/14-planejamento-solucao.html",
+    "ancoras": [
+      "solucao-conceito",
+      "solucao-foco",
+      ":~:text=Conecta%20%E2%80%94%20o%20que%20vamos%20construir%3F",
+      "solucao-rf",
+      ":~:text=Conecta%20%E2%80%94%20fun%C3%A7%C3%B5es%20e%20testes%20previstos",
+      "solucao-rnf",
+      ":~:text=Conecta%20%E2%80%94%20exemplos",
+      "solucao-uso",
+      "solucao-classes",
+      "solucao-recursos",
+      ":~:text=Conecta%20%E2%80%94%20previs%C3%A3o%20fict%C3%ADcia",
+      "solucao-producao",
+      "solucao-cronograma",
+      ":~:text=Conecta%20%E2%80%94%20linha%20de%20base%20de%20oito%20semanas",
+      "solucao-pratica",
+      ":~:text=Agora%20%C3%A9%20sua%20vez%3A%20planeje%20sua%20solu%C3%A7%C3%A3o",
+      ":~:text=Checkpoint%20%E2%80%94%20Acompanhe%20entregas%2C%20n%C3%A3o%20s%C3%B3%20horas",
+      "entrega-documento",
+      ":~:text=Como%20fazer%20e%20entregar",
+      ":~:text=Autoavalia%C3%A7%C3%A3o%20%E2%80%94%20posso%20avan%C3%A7ar%3F",
+      ":~:text=Pr%C3%B3xima%20necessidade%3A%20desenvolver%20o%20produto"
+    ]
   }
 }

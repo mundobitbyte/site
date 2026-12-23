@@ -175,8 +175,8 @@ test('TCC possui unidade pesquisável, visita e identidade estável sem alterar 
   assert.equal(core.progresso(catalogo, {}).total, 12);
 });
 
-test('Etapas 1 a 13 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
-  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12','tcc-13']) {
+test('Etapas 1 a 14 oferecem entregável em PDF e exemplo, com identidade e âncora no catálogo', () => {
+  for (const id of ['tcc-01','tcc-02','tcc-03','tcc-04','tcc-05','tcc-06','tcc-07','tcc-08','tcc-09','tcc-10','tcc-11','tcc-12','tcc-13','tcc-14']) {
     const unidade = catalogo.unidades.find(item => item.conteudo_id === id);
     assert.ok(unidade);
     assert.ok(core.pesquisar(catalogo, 'TCC').some(item => item.conteudo_id === id));
@@ -192,11 +192,11 @@ test('Etapas 1 a 13 oferecem entregável em PDF e exemplo, com identidade e ânc
 });
 
 
-test('Revisão circular do TCC: treze autoavaliações e retornos com âncoras válidas', () => {
+test('Revisão circular do TCC: quatorze autoavaliações e retornos com âncoras válidas', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const dir = path.join(__dirname,'..','pages','tcc');
-  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12|13)-.*\.html$/.test(n))) {
+  for (const file of fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10|11|12|13|14)-.*\.html$/.test(n))) {
     const html=fs.readFileSync(path.join(dir,file),'utf8');
     const section=html.split('id="autoavaliacao"')[1].split('<div class="card next-card">')[0];
     assert.equal((section.match(/name="revisao"/g)||[]).length,3,file);
@@ -217,7 +217,7 @@ test('TCC Etapa 7: hipótese e objetivos encadeados; identidade e termos pesquis
   const indice = fs.readFileSync(path.join(dir,'index.html'),'utf8');
   assert.match(anterior,/href="07-construindo-hipoteses.html">Avançar/);
   assert.match(indice,/class="stage-card" href="07-construindo-hipoteses.html"/);
-  assert.match(indice,/class="tcc-roadmap" start="14"><li>Planejamento da solução/);
+  assert.match(indice,/class="tcc-roadmap" start="15"><li>Desenvolvimento do produto/);
   assert.match(html,/Próxima necessidade: definir objetivos/);
   assert.ok(core.pesquisar(catalogo, 'hipóteses').some(item=>item.conteudo_id==='tcc-07'));
   assert.equal((html.match(/<textarea /g)||[]).length,8);
@@ -326,4 +326,23 @@ test('TCC Etapa 13: procedimentos, fluxograma, hipótese e avaliação encadeado
   assert.match(html,/flowchart-panel-v3/);
   assert.equal(fs.readFileSync(path.join(dir,'../../assets/img/tcc/etapa-13-fluxograma.png')).subarray(1,4).toString(),'PNG');
   for (const termo of ['metodologia','fluxograma','codificação']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-13'),termo);
+});
+
+test('TCC Etapa 14: requisitos, UML, recursos e acompanhamento físico-financeiro', () => {
+  const dir = path.join(__dirname,'..','pages','tcc');
+  const html = fs.readFileSync(path.join(dir,'14-planejamento-solucao.html'),'utf8');
+  const anterior = fs.readFileSync(path.join(dir,'13-metodologia.html'),'utf8');
+  const indice = fs.readFileSync(path.join(dir,'index.html'),'utf8');
+  assert.match(anterior,/href="14-planejamento-solucao.html">Avançar/);
+  assert.match(indice,/class="stage-card" href="14-planejamento-solucao.html"/);
+  assert.equal((html.match(/<textarea /g)||[]).length,10);
+  assert.equal((html.match(/flowchart-panel-v3/g)||[]).length,2);
+  assert.match(html,/48 horas-pessoa/);
+  assert.match(html,/R\$ 10 \+ R\$ 10 = R\$ 20/);
+  assert.match(html,/entrega realizada: não executada/);
+  assert.match(html,/RF01/);
+  assert.match(html,/RF03/);
+  assert.match(html,/multiplicidade/);
+  for(const name of ['casos-uso','classes']) assert.equal(fs.readFileSync(path.join(dir,'../../assets/img/tcc/etapa-14-'+name+'.png')).subarray(1,4).toString(),'PNG');
+  for(const termo of ['requisitos funcionais','diagrama de classes','cronograma físico-financeiro','UML','multiplicidade']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-14'),termo);
 });

@@ -266,7 +266,24 @@ A: 3 acertos de 3; 4 fontes consultadas no total. B: 3 acertos de 3; 3 fontes. O
       ('texto-metodo', '9. Texto preliminar da metodologia', 'Escreva os procedimentos em ordem, com critérios, fontes, evidências previstas e limites.', 'Segundo a classificação de Prodanov e Freitas (2013, seção 3.4), será realizada uma pesquisa aplicada, inicialmente exploratória e descritiva, com consulta bibliográfica e documental e investigação empírica autorizada. Serão examinadas fontes sobre organização de registros, qualidade da informação e acompanhamento de reparos. A ficha do Registro 5 será revisada e pré-testada antes de eventual coleta complementar. A seleção e o período serão confirmados conforme o acesso real; as cinco ocorrências simuladas não são dados de campo.\n\nA partir dos dados organizados, serão comparadas as alternativas e definidos os requisitos do protótipo local, respeitando as condições de viabilidade. Após confirmar recursos, licenças e autorizações, a equipe planejará, construirá e testará a solução. As tarefas, prazos e gastos serão acompanhados conforme o Registro 11 e revistos quando necessário.\n\nA avaliação prevista para H1 comparará registros separados com rotina de atualização (A1) e registros reunidos no protótipo (B), usando tarefas equivalentes, informações igualmente atualizadas e critérios iguais. Serão registrados os acertos em relação à referência e o número de fontes consultadas por tarefa. A comparação de H2 entre A0 e A1 dependerá das condições e não prejudicará o serviço real. Os dados serão organizados em planilha e as observações analisadas; conclusões favoráveis, contrárias ou inconclusivas serão registradas com seus limites.'),
       ('revisao-metodo', '10. Conferência e pendências', 'O que está planejado e o que foi de fato realizado? Que ajustes e autorizações ainda são necessários?', 'As fontes foram consultadas; todos os dados de campo e planos da Conecta são fictícios. Confirmar acesso, seleção, instrumentos, referência atualizada, tarefas pareadas, quantidade, responsáveis e condições técnicas. Revisar Registros 5-12 se necessário. Na Etapa 14 definir requisitos, recursos, UML e controle físico-financeiro. Nenhuma eficácia foi demonstrada.'),
     ]
-  }
+  },
+  14: {
+    "title": "Requisitos, UML, recursos e cronograma físico-financeiro",
+    "deliverable": "Plano técnico da solução",
+    "team": "Equipe exemplo - 3º DS (simulação)",
+    "fields": [
+      ('foco-solucao', '1. Necessidade, usuários e limites', 'Retome a pergunta, H1/H2 e o objetivo. Indique usuários, produto mínimo e o que ficará de fora.', 'Conecta (caso fictício): facilitar a consulta a informações atualizadas sobre o andamento de consertos. Atendente consulta e registra; responsável pela atualização registra mudanças. B é o protótipo local escolhido com condições; A1 é o comparador com registros separados e mesma rotina. H1: manter/melhorar acertos e reduzir fontes; H2: rotina clara pode melhorar acertos (A0 x A1, se viável). Sem estoque, pagamentos, diagnóstico, portal de clientes ou dados pessoais reais.'),
+      ('rf-solucao', '2. Requisitos funcionais e critérios', 'Numere as funções essenciais. Escreva como verificar cada uma com dados de teste, inclusive uma falha.', 'RF01 - Registrar ordem por código único e criar atualização inicial (Recebido). Teste: código novo registra; duplicado é recusado.\nRF02 - Registrar novo status e data/hora na ordem existente, preservando o histórico. Teste: atualizar para Em análise; registro inicial permanece.\nRF03 - Consultar por código e exibir último status e data/hora; código inexistente informa que não foi encontrado. Teste: comparar com a referência, inclusive código inválido.'),
+      ('rn-solucao', '3. Qualidade, restrições e escolha técnica', 'Defina limites, critérios verificáveis e tecnologia candidata. Indique evidências, licenças e permissões pendentes.', 'RNF01 - Após fechar e reabrir o protótipo, ordens e atualizações de teste devem permanecer. RNF02 - Verificar acesso restrito com tentativa não autorizada em ambiente de teste; dados sintéticos. Sem hospedagem paga. Candidata: Python, Tkinter para interface e SQLite para persistência local. Fonte: docs.python.org/pt-br/3/library/tkinter.html; docs.python.org/pt-br/3/library/sqlite3.html; docs.python.org/pt-br/3/license.html (22/12/2026). Confirmar versões, licença, competência da equipe e teste local; escolha ainda não definitiva.'),
+      ('uso-solucao', '4. Casos de uso - descrição e diagrama', 'Identifique atores, suas ações e limite do sistema. Descreva um cenário principal e uma exceção; desenhe o diagrama.', 'Atendente: Registrar ordem (RF01), Consultar andamento (RF03). Responsável pela atualização: Atualizar andamento (RF02). Cenário RF03: atendente informa código; sistema procura a ordem, obtém atualização de maior número sequencial e mostra status/data. Exceção: código não existe; informar que não foi encontrado. O cliente não opera o protótipo.'),
+      ('classes-solucao', '5. Classes - descrição e diagrama', 'Identifique classes, atributos, operações e relações. Explique as multiplicidades; desenhe o diagrama.', 'OrdemServico: codigo: String; criar ordem (construtor), registrarAtualizacao(status), consultarStatus(). Atualizacao: numero: Integer, status: String, dataHora: DateTime; obterStatus(). Associação: cada atualização pertence a 1 ordem; cada ordem tem 1..* atualizações (inclui a inicial). O número é sequencial por ordem; o maior número indica o último registro. A classe não é a tela nem a tabela do banco. Apoio: Novotec/Univesp, apps.univesp.br/novotec/diagramas-uml/.'),
+      ('recursos-solucao', '6. Recursos, fontes e condições', 'Classifique pessoas, infraestrutura, software, informações e dinheiro; indique quantidade, fonte, custo e confirmação.', 'Pessoas: P, T e C, 2 h/pessoa/semana, 8 semanas = 48 h-pessoa. Hardware: 1 computador (escola/equipe; disponibilidade e autorização a confirmar). Software: editor, Python/Tkinter/SQLite candidatos; T verifica licença e funcionamento, sem custo adicional se disponíveis. Dados: exemplos sintéticos, ficha e referência autorizada. Dinheiro: equipe/escola conforme autorização; limite R$ 50, R$ 10 em impressões e R$ 10 de reserva = R$ 20 previstos, valores fictícios do Registro 10; sem gastos reais. P confirma acesso aos dados; C confirma recursos e orçamento.'),
+      ('producao-solucao', '7. Plano de produção, uso e inovação', 'Organize as entregas; explique quem usará a solução, como e qual melhoria pretende testar.', 'Após confirmar requisitos e condições, construir cadastro/atualização (RF01/02), depois consulta (RF03); testar persistência, acesso e casos normais/erros; aplicar avaliação H1 do Registro 13 em tarefas equivalentes. H2 depende das condições. Documentar instalação, uso e limites. A melhoria proposta é concentrar a consulta com rotina definida, não afirmar que é inédita nem eficaz. Uso local por pessoas autorizadas; manutenção e demanda ainda a verificar com usuários.'),
+      ('cronograma-solucao', '8. Cronograma físico-financeiro e controle', 'Retome o Registro 11. Liste semanas, responsáveis, horas, entregas, custos planejados e campos de realizado.', 'Linha de base fictícia (h-pessoa):\nS1 P/T/C: pesquisa 6 h, R$ 0.\nS2 P: pesquisa 2 h; T/C: requisitos 4 h; R$ 5 impressão.\nS3 P/T: requisitos 4 h; C: desenvolvimento 2 h após confirmação; R$ 0.\nS4 P/T/C: desenvolvimento 6 h, cadastro/atualização; R$ 0.\nS5 P/T/C: desenvolvimento 6 h, consulta; R$ 0.\nS6 P/T/C: testes 6 h; R$ 0.\nS7 P: testes 2 h; T/C: documentação 4 h; R$ 0.\nS8 P: documentação 2 h; T/C: margem 4 h; R$ 5 impressão.\nTotal: 48 h-pessoa; R$ 10 previstos + R$ 10 de reserva não comprometida = R$ 20; limite R$ 50. Cada semana: registrar entrega e evidência, h realizadas, gasto real, desvio, responsável e novo prazo. Realizado: não executado/não medido.\n\nModelo de acompanhamento (sem execução): S3, requisitos 4 h + início desenvolvimento 2 h; gasto previsto R$ 0. Entrega: não executada; evidência: nenhuma; horas/gasto reais: não medidos; desvio: ainda não calculado; pendência: confirmar condições; responsável pelo controle: C. Atualizar com evidências da semana real.'),
+      ('treino-solucao', '9. Exercício didático - UML e acompanhamento', 'Resolva o caso da biblioteca. Identifique ator, função e multiplicidade; interprete o desvio e proponha ajuste.', 'Bibliotecário -> Registrar empréstimo (caso de uso). Leitor é classe, não ator neste cenário; cada empréstimo tem 1 leitor e cada leitor pode ter 0..* empréstimos. Planejado: requisitos completos em 4 h e R$ 5. Treino: 3 h usadas, R$ 5 gastos, falta um requisito. Não dizer que 75% das funções estão prontas: horas não medem entrega. Registrar pendência; reorganizar o saldo de tempo ou revisar prazo; não gastar a reserva sem necessidade/autorização.'),
+      ('revisao-solucao', '10. Conferência, pendências e autorização', 'Verifique vínculo entre requisitos, diagramas, recursos, testes e cronograma. O que precisa confirmar antes de implementar?', 'RF01/02/03 correspondem aos casos de uso e às classes OrdemServico/Atualizacao. Conferir RNF01/02 antes de uso real. Retomar Registro 13 para critérios H1/H2 e dados autorizados. Confirmar disponibilidade, ferramentas, licenças, calendário, responsáveis, orçamento e acesso. Guardar versão do plano e diagramas; registrar alterações e revisar Registros 8, 10, 11 e 13 se necessário. Etapa 15: desenvolver por entregas, acompanhar e documentar. Nenhum resultado real alegado.'),
+    ]
+  },
 }
 W,H=A4
 M=43
@@ -355,6 +372,103 @@ def draw_metodo_flowchart(c,x,y,w,h):
     c.setFont("Helvetica",10);c.setFillColor(MUTED);c.drawCentredString(b,49,"Retomar após resolver pendências.")
     c.restoreState()
 
+def _uml_begin(c,x,y,w,h):
+    # Same aspect ratio in the site image and the PDF, with centered fit.
+    factor=min(w/520,h/380)
+    c.saveState()
+    c.translate(x+(w-520*factor)/2,y+(h-380*factor)/2)
+    c.scale(factor,factor)
+    c.setStrokeColor(INK);c.setLineWidth(1.45)
+
+def draw_uso(c,x,y,w,h):
+    _uml_begin(c,x,y,w,h)
+    def actor(cx,cy,label):
+        c.setStrokeColor(INK);c.setLineWidth(1.55);c.setFillColor(white)
+        c.circle(cx,cy+31,10,fill=1,stroke=1)
+        c.line(cx,cy+21,cx,cy-7);c.line(cx-18,cy+11,cx+18,cy+11)
+        c.line(cx,cy-7,cx-13,cy-28);c.line(cx,cy-7,cx+13,cy-28)
+        c.setFillColor(INK);c.setFont("Helvetica-Bold",11)
+        for i,t in enumerate(label): c.drawCentredString(cx,cy-45-i*13,t)
+    c.setStrokeColor(BLUE);c.setFillColor(white)
+    c.roundRect(145,34,360,319,7,fill=1,stroke=1)
+    c.setFont("Helvetica-Bold",14);c.setFillColor(BLUE);c.drawCentredString(325,331,"Protótipo Conecta")
+    actor(57,267,["Atendente"])
+    actor(57,105,["Responsável pela","atualização"])
+    def case(cy,t,rf):
+        c.setFillColor(PALE);c.setStrokeColor(BLUE);c.setLineWidth(1.5)
+        c.ellipse(202,cy-30,448,cy+30,fill=1,stroke=1)
+        c.setFillColor(INK);c.setFont("Helvetica-Bold",13);c.drawCentredString(325,cy+3,t)
+        c.setFont("Helvetica",11);c.drawCentredString(325,cy-12,rf)
+    c.setStrokeColor(INK);c.setLineWidth(1.4)
+    c.line(75,278,202,276);c.line(75,278,202,191);c.line(75,116,202,106)
+    case(276,"Registrar ordem","RF01")
+    case(191,"Consultar andamento","RF03")
+    case(106,"Atualizar andamento","RF02")
+    c.setFillColor(MUTED);c.setFont("Helvetica",10.5)
+    c.drawCentredString(260,11,"Atores externos • funções internas • ligações de participação")
+    c.restoreState()
+
+def draw_classes(c,x,y,w,h):
+    _uml_begin(c,x,y,w,h)
+    def cls(left,bottom,width,height,name,attrs,ops):
+        top=bottom+height
+        c.setFillColor(PALE);c.setStrokeColor(BLUE);c.setLineWidth(1.5)
+        c.rect(left,bottom,width,height,fill=1,stroke=1)
+        c.setFillColor(HexColor("#e0ebf9"));c.rect(left,top-38,width,38,fill=1,stroke=1)
+        c.setFillColor(INK);c.setFont("Helvetica-Bold",14);c.drawCentredString(left+width/2,top-24,name)
+        c.setFont("Helvetica",11);yy=top-56
+        for row in attrs: c.drawString(left+9,yy,row); yy-=19
+        separator=top-116
+        c.setStrokeColor(BLUE);c.line(left,separator,left+width,separator)
+        c.setFillColor(INK);yy=separator-19
+        for row in ops: c.drawString(left+9,yy,row);yy-=19
+    cls(7,92,230,205,"OrdemServico",["- codigo: String"],["+ OrdemServico(codigo: String)","+ registrarAtualizacao(status: String)","+ consultarStatus(): String"])
+    cls(285,92,228,205,"Atualizacao",["- numero: Integer","- status: String","- dataHora: DateTime"],["+ obterStatus(): String"])
+    c.setStrokeColor(INK);c.setLineWidth(1.5);c.line(237,200,285,200)
+    c.setFillColor(INK);c.setFont("Helvetica-Bold",12);c.drawString(242,210,"1");c.drawRightString(281,210,"1..*")
+    c.setFont("Helvetica",11);c.drawCentredString(260,323,"Uma ordem possui uma ou mais atualizações.")
+    c.drawCentredString(260,64,"Cada atualização pertence a uma única ordem.")
+    c.setFont("Helvetica",10.5);c.setFillColor(MUTED)
+    c.drawCentredString(260,42,"A primeira atualização nasce no cadastro; a maior sequência indica o status atual.")
+    c.drawCentredString(260,24,"- atributo privado    + operação pública")
+    c.restoreState()
+
+def draw_cronograma_solucao(c,x,y,w):
+    c.setFillColor(INK);c.setFont("Helvetica-Bold",11)
+    c.drawString(x,y,"Linha de base fictícia - 8 semanas (não executada)")
+    y-=14
+    cols=[43,w-43-48-85,48,85]
+    rows=[
+        ("Sem.", "Tarefa / responsável", "Horas", "Previsto"),
+        ("1","Pesquisa P/T/C","6","R$ 0"),
+        ("2","Pesquisa P (2 h); requisitos T/C (4 h)","6","R$ 5"),
+        ("3","Requisitos P/T (4 h); início desenvolvimento C (2 h, se confirmado)","6","R$ 0"),
+        ("4","Cadastro e atualização P/T/C","6","R$ 0"),
+        ("5","Consulta P/T/C","6","R$ 0"),
+        ("6","Testes P/T/C","6","R$ 0"),
+        ("7","Testes P (2 h); documentação T/C (4 h)","6","R$ 0"),
+        ("8","Documentação P (2 h); margem T/C (4 h)","6","R$ 5"),
+        ("Total","Despesas previstas (sem reserva)","48","R$ 10")]
+    for i,row in enumerate(rows):
+        font="Helvetica-Bold" if i in (0,len(rows)-1) else "Helvetica"
+        lines=[wrap(t,font,10.5,col-12) for t,col in zip(row,cols)]
+        rh=max(23,12*max(map(len,lines))+10)
+        c.setFillColor(HexColor("#dce9fa") if i in (0,len(rows)-1) else white)
+        c.setStrokeColor(BORDER);c.rect(x,y-rh,w,rh,fill=1,stroke=1)
+        xx=x
+        for ll,cw in zip(lines,cols):
+            c.setStrokeColor(BORDER);c.line(xx,y,xx,y-rh)
+            c.setFillColor(INK);c.setFont(font,10.5)
+            for j,t in enumerate(ll):c.drawString(xx+6,y-15-j*12,t)
+            xx+=cw
+        y-=rh
+    y-=15
+    y=text_lines(c,"R$ 10 em impressões (S2 e S8) + R$ 10 de reserva não comprometida = R$ 20 previstos; limite R$ 50. Horas-pessoa: 48; 6 por semana.",x,y,size=11,leading=14,maxw=w)-13
+    c.setFillColor(INK);c.setFont("Helvetica-Bold",11);c.drawString(x,y,"Modelo de acompanhamento semanal - sem execução")
+    y-=17
+    y=text_lines(c,"S3: requisitos 4 h + início desenvolvimento 2 h; gasto previsto R$ 0. Entrega: não executada; evidência: nenhuma; horas/gastos reais: não medidos; desvio: ainda não calculado; pendência: confirmar condições; controle: C. Atualizar com evidências, horas, gasto, desvio e novo prazo reais de cada semana.",x,y,size=11,leading=14,maxw=w)-5
+    return y
+
 def create(n,stage,filled):
     fname=f"etapa-{n:02d}-"+("exemplo-preenchido" if filled else "modelo")+".pdf"
     c=canvas.Canvas(str(OUT/fname),pagesize=A4)
@@ -362,6 +476,8 @@ def create(n,stage,filled):
     c.setAuthor("Mundo bit Byte - Professor Ronaldo Lavestein")
     if n == 5:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:8],stage["fields"][8:]]
+    elif n == 14:
+        groups = [stage["fields"][:3],stage["fields"][3:4],stage["fields"][4:5],stage["fields"][5:7],stage["fields"][7:8],stage["fields"][8:]]
     elif n == 13:
         groups = [stage["fields"][:3],stage["fields"][3:6],stage["fields"][6:7],stage["fields"][7:]]
     elif n == 12:
@@ -422,6 +538,9 @@ def create(n,stage,filled):
         if n==13:
             intro = ("CASO FICTÍCIO: procedimentos e critérios planejados; sem coleta ou teste real de produto."
                      if filled else "Retome os registros 5, 7, 8, 10, 11 e 12. Anexe instrumento e fluxograma; acrescente páginas se necessário.")
+        if n==14:
+            intro = ("CASO FICTÍCIO: requisitos, diagramas e planejamento propostos; não executados."
+                     if filled else "Retome os Registros 7, 8, 10, 11 e 13. Anexe os desenhos/planilha; acrescente páginas se necessário.")
         y=text_lines(c,intro,M,y,size=10.5,leading=14)-13
         # Alturas adequadas para respostas curtas, com espaço maior na escrita do parágrafo.
         baseh = 87 if n==1 else (94 if n==4 and p==3 else 111)
@@ -466,11 +585,16 @@ def create(n,stage,filled):
                 height={"foco-teoria":155,"livro-teoria":130,"artigo-teoria":140,"documento-teoria":135,"conceitos-teoria":195,"treino-teoria":140,"texto-teoria":490,"referencias-teoria":360,"revisao-teoria":145}[key]
             if n==13:
                 height={"foco-metodo":151,"tipo-metodo":146,"coleta-metodo":153,"dados-metodo":132,"produto-metodo":135,"avaliacao-metodo":195,"fluxo-metodo":111,"treino-metodo":88,"texto-metodo":305,"revisao-metodo":100}[key]
+            if n==14:
+                height={"foco-solucao":151,"rf-solucao":160,"rn-solucao":140,"uso-solucao":135,"classes-solucao":140,"recursos-solucao":235,"producao-solucao":235,"cronograma-solucao":540,"treino-solucao":235,"revisao-solucao":225}[key]
             box_y=y-height
             if box_y<42: raise RuntimeError(f"Overflow: {fname}, {key}, {box_y}")
             if filled:
                 c.setFillColor(PALE); c.setStrokeColor(BORDER); c.roundRect(M,box_y,CW,height,6,fill=1,stroke=1)
-                end=answer_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20,paragraph_gap=8 if key in ("texto-justificativa","texto-teoria","referencias-teoria","texto-metodo") else 0)
+                if n==14 and key=="cronograma-solucao":
+                    end=draw_cronograma_solucao(c,M+10,y-17,CW-20)
+                else:
+                    end=answer_lines(c,answer,M+10,y-17,size=11,leading=15,maxw=CW-20,paragraph_gap=8 if key in ("texto-justificativa","texto-teoria","referencias-teoria","texto-metodo") else 0)
                 if n==5 and key=="leitura-campo":
                     # Gráfico com escala comum de cinco consultas e valores exatos.
                     c.setFillColor(INK); c.setFont("Helvetica-Bold",10)
@@ -484,7 +608,7 @@ def create(n,stage,filled):
                     end-=69
                 if end<box_y+4: raise RuntimeError(f"Answer overflow: {fname}, {key}")
             else:
-                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key=="cronograma-planejamento" else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13) else 1500))
+                c.acroForm.textfield(name=key,tooltip=label,x=M,y=box_y,width=CW,height=height,borderColor=BORDER,fillColor=white,textColor=INK,fontName='Helvetica',fontSize=11,borderWidth=1,fieldFlags='multiline',forceBorder=True,maxlen=3000 if key in ("dados-campo","texto-justificativa","custos-viabilidade","normas-viabilidade","riscos-viabilidade") else (3000 if key in ("cronograma-planejamento","cronograma-solucao") else 4000 if key in ("texto-teoria","referencias-teoria","texto-metodo") else 3000 if key=="avaliacao-metodo" else 2000 if n in (11,12,13,14) else 1500))
             if n==13 and key=="fluxo-metodo":
                 diagram_y=50; diagram_h=box_y-28-diagram_y
                 if diagram_h<440: raise RuntimeError("Espaço insuficiente para fluxograma")
@@ -493,6 +617,15 @@ def create(n,stage,filled):
                     c.setStrokeColor(BORDER);c.setLineWidth(1);c.rect(M,diagram_y,CW,diagram_h,fill=0,stroke=1)
                     c.setFillColor(MUTED);c.setFont("Helvetica",10)
                     c.drawString(M+10,diagram_y+diagram_h-16,"Espaço para desenhar em papel ou anexar o fluxograma produzido em editor.")
+            if n==14 and key in ("uso-solucao","classes-solucao"):
+                diagram_y=50;diagram_h=box_y-28-diagram_y
+                if diagram_h<315: raise RuntimeError("Espaço insuficiente para diagrama UML")
+                if filled:
+                    (draw_uso if key=="uso-solucao" else draw_classes)(c,M,diagram_y,CW,diagram_h)
+                else:
+                    c.setStrokeColor(BORDER);c.setLineWidth(1);c.rect(M,diagram_y,CW,diagram_h,fill=0,stroke=1)
+                    c.setFillColor(MUTED);c.setFont("Helvetica",10)
+                    c.drawString(M+10,diagram_y+diagram_h-16,"Espaço para desenhar em papel ou anexar o diagrama produzido em editor.")
             y=box_y-21
         c.setStrokeColor(BORDER); c.line(M,39,W-M,39)
         c.setFont('Helvetica',9); c.setFillColor(MUTED); c.drawString(M,24,"Caderno do TCC - Professor Ronaldo Lavestein | Mundo bit Byte")

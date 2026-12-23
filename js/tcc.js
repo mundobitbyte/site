@@ -139,6 +139,18 @@
     ["texto-metodo", "9. Texto preliminar da metodologia"],
     ["revisao-metodo", "10. Conferência e pendências"]
   ]);
+  configurarRegistro('caderno-solucao','solucao-status',14,'Plano técnico da solução (rascunho para revisão)',[
+    ["foco-solucao", "1. Necessidade, usuários e limites"],
+    ["rf-solucao", "2. Requisitos funcionais e critérios"],
+    ["rn-solucao", "3. Qualidade, restrições e escolha técnica"],
+    ["uso-solucao", "4. Casos de uso - descrição e diagrama"],
+    ["classes-solucao", "5. Classes - descrição e diagrama"],
+    ["recursos-solucao", "6. Recursos, fontes e condições"],
+    ["producao-solucao", "7. Plano de produção, uso e inovação"],
+    ["cronograma-solucao", "8. Cronograma físico-financeiro e controle"],
+    ["treino-solucao", "9. Exercício didático - UML e acompanhamento"],
+    ["revisao-solucao", "10. Conferência, pendências e autorização"]
+  ]);
   // Apenas uma conferência do próprio aluno, sem gravar dados ou emitir nota.
   for (const review of document.querySelectorAll('.tcc-autoreview')) {
     const checks=Array.from(review.querySelectorAll('input[type="checkbox"]'));
@@ -205,4 +217,7 @@
   configurarCheckpoint('conferir-metodo','feedback-metodo','checkpoint-metodo','b',
     'Correto. Menos fontes não basta se houver mais erros. Registre os resultados e os limites.',
     'Reveja: não altere os dados nem use apenas o indicador favorável. Compare os acertos e as fontes consultadas nas mesmas condições.');
+  configurarCheckpoint('conferir-solucao','feedback-solucao','checkpoint-solucao','b',
+    'Correto. Compare entrega e evidência, horas e custos; registre o desvio e revise o plano com justificativa.',
+    'Reveja: horas usadas não garantem entrega concluída; registre a falha e ajuste o plano, sem apagar evidências.');
 })();
