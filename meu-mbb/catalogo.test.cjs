@@ -441,3 +441,23 @@ test('TCC Etapa 19: apresentação, defesa e fechamento da trilha', () => {
   assert.match(report,/RNF02 .* pendente/);
   for(const termo of ['apresentação e defesa','banca','demonstração produto']) assert.ok(core.pesquisar(catalogo,termo).some(item=>item.conteudo_id==='tcc-19'),termo);
 });
+
+test('TCC integral: engrenagem, passagem de semestre e rastreabilidade', () => {
+  const dir=path.join(__dirname,'..','pages','tcc');
+  const read=prefix=>fs.readFileSync(path.join(dir,fs.readdirSync(dir).find(n=>n.startsWith(prefix))),'utf8');
+  assert.match(read('index'),/id="engrenagem"/);
+  assert.match(read('11'),/id="passagem-semestres"/);
+  assert.match(read('11'),/quadro de tarefas/);
+  assert.match(read('07'),/fontes distintas consultadas/);
+  assert.match(read('13'),/alternativa A do Registro 10/);
+  assert.match(read('14'),/RF03 consultar último status/);
+  assert.match(read('15'),/quadro de tarefas do Registro 11/);
+  assert.match(read('17'),/situação dos cinco objetivos específicos/);
+  assert.match(read('18'),/item 6 do Registro 17/);
+  assert.match(read('19'),/P \(pesquisa\)/);
+  for(const n of ['07','11','14','17','19']) {
+    for(const kind of ['modelo','exemplo-preenchido']) {
+      assert.ok(read(n).includes('etapa-'+n+'-'+kind+'.pdf?v=2'), n+' '+kind);
+    }
+  }
+});
