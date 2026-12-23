@@ -69,7 +69,7 @@ try {
       for(const [id,value] of Object.entries({contexto:'Biblioteca',observacao:'Empréstimos em papel',pessoas:'Estudantes',duvida:'Como são registrados?'})) document.getElementById(id).value=value;
     });
     await conferirRegistro('#caderno','#registro-status',[/Empréstimos em papel/,/Como são registrados/]);
-    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11','12','13']) {
+    for (const stage of ['01','02','03','04','05','06','07','08','09','10','11','12','13','14']) {
       assert.equal(await page.$eval('#entregavel details', n=>n.open),false);
       assert.equal(await page.$$eval('#entregavel a[download]',n=>n.length),2);
       for (const type of ['modelo','exemplo-preenchido']) {
@@ -350,6 +350,31 @@ try {
           for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
         });
         await conferirRegistro('#caderno-metodo','#metodo-status',[/REGISTRO 13/,/Pesquisa aplicada/,/Fluxograma com decisões/,/Hipótese não apoiada/,/Confirmar condições/]);
+      } else if(stage==='13'){
+        await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),clicar('.next-card a.tcc-button')]);
+        assert.equal(await page.$eval('body',n=>n.dataset.conteudoId),'tcc-14');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow Etapa 14: '+width);
+        await page.waitForSelector('figure.flowchart-panel-v3[data-mbb-ampliavel]');
+        assert.equal(await page.$$eval('figure.flowchart-panel-v3[data-mbb-ampliavel]',n=>n.length),2);
+        assert.ok(await page.$$eval('figure.flowchart-panel-v3 img',n=>n.every(i=>i.complete&&i.naturalWidth>0)));
+        assert.equal(await page.$eval('#solucao-pratica ~ .tcc-example',n=>n.open),false);
+        await clicar('#solucao-pratica ~ .tcc-example summary');
+        assert.equal(await page.$eval('#solucao-pratica ~ .tcc-example',n=>n.open),true);
+        await clicar('#conferir-solucao');
+        assert.match(await page.$eval('#feedback-solucao',n=>n.textContent),/Escolha/);
+        await clicar('input[name="checkpoint-solucao"][value="a"]');
+        await clicar('#conferir-solucao');
+        assert.equal(await page.$eval('#feedback-solucao',n=>n.dataset.result),'incorrect');
+        await clicar('input[name="checkpoint-solucao"][value="b"]');
+        await clicar('#conferir-solucao');
+        assert.equal(await page.$eval('#feedback-solucao',n=>n.dataset.result),'correct');
+        await page.evaluate(()=>{
+          const original=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>{window.registroTeste=blob.text();return original(blob);};
+          const values={'foco-solucao':'Consulta de empréstimos','rf-solucao':'RF01 registrar empréstimo','rn-solucao':'Persistir registros','uso-solucao':'Bibliotecário registra empréstimo','classes-solucao':'Leitor e Emprestimo','recursos-solucao':'Computador e licenças','producao-solucao':'Cadastro, consulta, testes','cronograma-solucao':'Seis horas-pessoa e custo previsto','treino-solucao':'Entrega incompleta; rever prazo','revisao-solucao':'Confirmar acesso'};
+          for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value;
+        });
+        await conferirRegistro('#caderno-solucao','#solucao-status',[/REGISTRO 14/,/RF01 registrar empréstimo/,/Leitor e Emprestimo/,/Seis horas-pessoa/,/Confirmar acesso/]);
       }
     }
     console.log('TCC aprovado em '+width+'px');
@@ -370,6 +395,7 @@ try {
   await page.waitForSelector('#resultados a[href*="pages/tcc/11-organizando-trabalho.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/12-fundamentacao-teorica.html"]');
   await page.waitForSelector('#resultados a[href*="pages/tcc/13-metodologia.html"]');
+  await page.waitForSelector('#resultados a[href*="pages/tcc/14-planejamento-solucao.html"]');
   assert.deepEqual(errors,[]);
   console.log('Home e pesquisa global aprovadas.');
 } finally { await browser.close(); }
