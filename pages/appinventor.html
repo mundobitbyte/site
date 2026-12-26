@@ -1905,11 +1905,11 @@
             <p>Prepara o aplicativo quando a tela é aberta.</p>
             <ul>
               <li>Configura o estado inicial dos componentes.</li>
-              <li>Garante que o botão OK esteja disponível para uso.</li>
+              <li>Garante que o botão OK esteja disponível para uso e inicializa o contador de tentativas em zero.</li>
               <li>Deixa a tela pronta para receber usuário e senha.</li>
             </ul>
           </div>
-          <figure><img src="../img/appinventor/login_screen1_inicializar.webp" alt="Blocos de inicialização do sistema de login" loading="lazy" decoding="async"></figure>
+          <figure><img src="../img/appinventor/login_screen1_inicializar_corrigido.svg" alt="Blocos de inicialização do sistema de login" loading="lazy" decoding="async"></figure>
         </article>
 
         <article class="block-card">
@@ -1953,12 +1953,12 @@
             <p>Este é o bloco principal do aplicativo. Ele valida campos vazios, verifica usuário e senha, controla as tentativas e bloqueia o acesso quando o limite é atingido.</p>
             <ul>
               <li>Se algum campo estiver vazio, exibe uma mensagem de aviso.</li>
-              <li>Se usuário e senha estiverem corretos, libera o acesso.</li>
-              <li>Se estiverem incorretos, soma uma tentativa.</li>
+              <li>Se usuário e senha estiverem corretos, libera o acesso e zera o contador de tentativas.</li>
+              <li>Se estiverem incorretos, soma uma tentativa antes de comparar o contador com o limite de três erros.</li>
               <li>Ao atingir o limite, desabilita o botão e encerra o aplicativo.</li>
             </ul>
           </div>
-          <figure><img src="../img/appinventor/login_procedimento_verificarcredencial.webp" alt="Procedimento VerificarCredencial" loading="lazy" decoding="async"></figure>
+          <figure><img src="../img/appinventor/login_procedimento_verificarcredencial_corrigido.svg" alt="Procedimento VerificarCredencial" loading="lazy" decoding="async"></figure>
         </article>
       </div>
 
